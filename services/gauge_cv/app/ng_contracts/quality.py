@@ -61,6 +61,10 @@ INVALID_REASON_CLASS: dict[str, ReasonClass] = {
     "geometry_ambiguous": "geometry",
     "geometry_identity_unverified": "geometry",
     "geometry_out_of_view": "geometry",
+    # GaugeVision 5.0 P0: сдвиг камеры, фильтр скорости изменения, окклюзия
+    "camera_shifted": "geometry",
+    "rejected_rate": "confidence",
+    "occluded": "optical",
 }
 
 

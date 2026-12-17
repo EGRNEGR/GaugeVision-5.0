@@ -1,0 +1,16 @@
+# Core runtime (works on Windows without .gguf or heavy HuggingFace weights)
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.10
+python-dotenv>=1.0
+httpx==0.28.1
+aiosqlite>=0.20
+numpy>=2.0
+pytest>=8.0
+
+# Optional enhanced backends (pure-Python/NumPy fallbacks are built in if omitted):
+# pydantic-settings>=2.6
+# qdrant-client>=1.12
+# rank-bm25>=0.2.2
+# PyMuPDF>=1.24
+# python-docx>=1.1

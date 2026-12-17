@@ -37,6 +37,7 @@ import tempfile
 import threading
 import time
 import zipfile
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,18 @@ import cv2
 import numpy as np
 
 from . import config
+from .postprocess import (
+    STATUS_CONFIRMED_JUMP,
+    STATUS_OCCLUDED,
+    STATUS_REJECTED_RATE,
+    PhysicalFilterConfig,
+    PhysicalPostProcessor,
+)
+from .vision_engine.alignment import (
+    STATUS_CAMERA_SHIFTED,
+    AlignmentConfig,
+    FrameAligner,
+)
 
 logger = logging.getLogger("gaugevision.vision")
 
@@ -1444,7 +1457,15 @@ class GaugePipeline:
     Для одного экземпляра вызовы сериализуются внутренним Lock.
     """
 
-    def __init__(self, cam_id: str) -> None:
+    def __init__(
+        self,
+        cam_id: str,
+        *,
+        alignment_enabled: bool | None = None,
+        alignment_config: AlignmentConfig | None = None,
+        postprocess_enabled: bool | None = None,
+        postprocess_config: PhysicalFilterConfig | None = None,
+    ) -> None:
         self.cam_id = cam_id
         self.ema = EmaFilter(config.EMA_ALPHA)
         self.roi: DialROI | None = None
@@ -1453,10 +1474,31 @@ class GaugePipeline:
         self._lock = threading.Lock()
         self._calib_sig: str | None = None
         self._last_level = "normal"
+        self._alignment_enabled = alignment_enabled
+        self._alignment_config = alignment_config
+        self.aligner: FrameAligner | None = FrameAligner(alignment_config) if alignment_enabled else None
+        self._postprocess_enabled = postprocess_enabled
+        self._postprocess_config = postprocess_config
+        self.postprocessor: PhysicalPostProcessor | None = (
+            PhysicalPostProcessor(postprocess_config) if postprocess_enabled else None
+        )
+
+    def set_reference_frame(
+        self,
+        ref_frame_bgr: np.ndarray,
+        fiducials: Sequence[tuple[int, int, int, int]] | None = None,
+    ) -> None:
+        """Задаёт эталонный кадр (и реперы) для автовыравнивания камеры."""
+        with self._lock:
+            if self.aligner is None:
+                self.aligner = FrameAligner(self._alignment_config)
+            self.aligner.set_reference(ref_frame_bgr, fiducials=fiducials)
 
     def reset(self, keep_roi: bool = False) -> None:
         with self._lock:
             self.ema.reset()
+            if self.postprocessor is not None:
+                self.postprocessor.reset()
             self._last_level = "normal"
             if not keep_roi:
                 self.roi = None
@@ -1496,7 +1538,8 @@ class GaugePipeline:
 
     def process(self, frame_bgr: np.ndarray, calibration: dict[str, Any],
                 thresholds: dict[str, Any], unit: str,
-                with_overlay: bool = True, roi_override: DialROI | None = None) -> GaugeReading:
+                with_overlay: bool = True, roi_override: DialROI | None = None,
+                *, frame_ts: float | None = None) -> GaugeReading:
         """Один кадр одного прибора.
 
         roi_override — циферблат, уже найденный трекером Multi-Gauge в координатах этого кадра
@@ -1510,11 +1553,44 @@ class GaugePipeline:
                 k = config.MAX_PROCESS_WIDTH / float(w)
                 frame = cv2.resize(frame, (int(w * k), int(h * k)), interpolation=cv2.INTER_AREA)
 
-            # смена калибровки -> сбрасываем EMA, чтобы не тянуть старую шкалу
+            # смена калибровки -> сбрасываем EMA и физический фильтр, чтобы не тянуть старую шкалу
             sig = repr(sorted((k, v) for k, v in calibration.items() if k != "roi"))
             if sig != self._calib_sig:
                 self.ema.reset()
+                if self.postprocessor is not None:
+                    self.postprocessor.reset()
                 self._calib_sig = sig
+
+            active_profile = get_vision_profile()
+            align_on = self._alignment_enabled if self._alignment_enabled is not None else config.ALIGNMENT_ENABLED
+            align_debug: dict[str, Any] | None = None
+            if align_on and roi_override is None and self.aligner is not None and self.aligner.has_reference:
+                align_res = self.aligner.align(frame)
+                align_debug = align_res.to_debug_dict()
+                if not align_res.ok:
+                    reading = GaugeReading(
+                        valid=False,
+                        dial_found=False,
+                        dial_source="none",
+                        ema_value=self.ema.value,
+                        status_level=self._last_level,
+                        debug={
+                            "vision_engine": config.VISION_ENGINE_VERSION,
+                            "vision_profile": active_profile,
+                            "invalid_reason": "camera_shifted",
+                            "event_type": STATUS_CAMERA_SHIFTED,
+                            "event_payload": align_res.to_event_payload(),
+                            "alignment": align_debug,
+                        },
+                    )
+                    if with_overlay:
+                        reading.overlay = draw_overlay(
+                            frame, None, None, None, unit, "invalid", calibration, thresholds,
+                        )
+                    reading.process_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+                    return reading
+                assert align_res.aligned_frame is not None
+                frame = align_res.aligned_frame
 
             roi = roi_override if roi_override is not None else self._locate(frame, calibration)
             dial = normalize_dial(frame, roi)
@@ -1528,7 +1604,6 @@ class GaugePipeline:
                 reading_scale = {"gap": round(gap, 3), "coverage": round(coverage, 3), "coherence": round(coherence, 3)}
                 if gap >= SCALE_GAP_MAX or coverage < SCALE_COVERAGE_MIN or coherence < SCALE_COHERENCE_MIN:
                     suitable, invalid_reason = False, "scale_not_visible"
-            active_profile = get_vision_profile()
             ve_diag: dict[str, Any] | None = None
             needle_ms: float | None = None
             if suitable:
@@ -1568,6 +1643,8 @@ class GaugePipeline:
                 "invalid_reason": invalid_reason,
                 "scale_evidence": reading_scale,
             }
+            if align_debug is not None:
+                reading.debug["alignment"] = align_debug
 
             # Дополнительная защита от ложных показаний при низкой уверенности без согласования Hough (DEF-15)
             min_conf = config.MIN_NEEDLE_CONFIDENCE
@@ -1587,6 +1664,37 @@ class GaugePipeline:
                 self._miss_streak += 1
                 if not reading.debug.get("invalid_reason"):
                     reading.debug["invalid_reason"] = "low_confidence"
+
+            post_on = self._postprocess_enabled if self._postprocess_enabled is not None else config.POSTPROCESS_ENABLED
+            if post_on:
+                if self.postprocessor is None:
+                    self.postprocessor = PhysicalPostProcessor(self._postprocess_config)
+                parts = _calib_parts(calibration)
+                scale_span = abs(parts[2] - parts[0]) if parts is not None else None
+                pp_ts = frame_ts if frame_ts is not None else time.monotonic()
+                pp_res = self.postprocessor.update(
+                    reading.value if reading.valid else None,
+                    ts=pp_ts,
+                    valid=reading.valid,
+                    invalid_reason=reading.debug.get("invalid_reason"),
+                    scale_span=scale_span,
+                )
+                reading.debug["postprocess"] = pp_res.to_dict()
+                if pp_res.status == STATUS_CONFIRMED_JUMP:
+                    self.ema.reset()
+                    reading.valid = True
+                    reading.value = pp_res.value
+                    reading.debug["postprocess_status"] = STATUS_CONFIRMED_JUMP
+                elif not pp_res.accepted:
+                    reading.valid = False
+                    if pp_res.status == STATUS_REJECTED_RATE:
+                        reading.debug["invalid_reason"] = "rejected_rate"
+                        reading.debug["event_type"] = STATUS_REJECTED_RATE
+                        reading.debug["event_payload"] = pp_res.to_event_payload(self.cam_id)
+                    elif pp_res.status == STATUS_OCCLUDED:
+                        reading.debug["invalid_reason"] = reading.debug.get("invalid_reason") or "occluded"
+                        reading.debug["event_type"] = STATUS_OCCLUDED
+                        reading.debug["event_payload"] = pp_res.to_event_payload(self.cam_id)
 
             reading.ema_value = self.ema.update(reading.value if reading.valid else None)
             reading.status_level = classify_level(reading.ema_value, thresholds) if reading.ema_value is not None else "normal"

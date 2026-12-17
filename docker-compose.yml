@@ -1,0 +1,89 @@
+x-mqtt-env: &mqtt-env
+  MQTT_HOST: ${MQTT_HOST:-mosquitto}
+  MQTT_PORT: "${MQTT_PORT:-1883}"
+  MQTT_TOPIC_PREFIX: gaugevision/v1
+
+services:
+  gateway:
+    image: ${GATEWAY_IMAGE:-gaugevision/gateway:dev}
+    profiles: [apps]
+    networks: [gaugevision]
+    depends_on: [mosquitto, go2rtc]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-8000}:8000"
+    environment:
+      <<: *mqtt-env
+      SQLITE_DB_PATH: ${SQLITE_DB_PATH:-/var/lib/gaugevision/incidents.db}
+      GAUGE_CV_URL: https://gauge_cv:8443
+      SAFETY_CV_URL: http://safety_cv:8002
+      DOC_RAG_URL: http://doc_rag:8003
+      GO2RTC_URL: http://go2rtc:1984
+      JWT_SECRET: ${JWT_SECRET:-}
+    volumes:
+      - incident_data:/var/lib/gaugevision
+
+  gauge_cv:
+    image: ${GAUGE_CV_IMAGE:-gaugevision/gauge-cv:dev}
+    profiles: [apps]
+    networks: [gaugevision]
+    depends_on: [mosquitto]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${GAUGE_CV_PORT:-8443}:8443"
+    environment:
+      <<: *mqtt-env
+      GAUGEVISION_DB: ${GAUGE_CV_SQLITE_DB_PATH:-/app/data/gaugevision.db}
+      GAUGEVISION_MQTT_ENABLED: "1"
+      GAUGEVISION_MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      GAUGEVISION_MQTT_PORT: "${MQTT_PORT:-1883}"
+    volumes:
+      - gauge_cv_data:/app/data
+
+  safety_cv:
+    image: ${SAFETY_CV_IMAGE:-gaugevision/safety-cv:dev}
+    profiles: [apps]
+    networks: [gaugevision]
+    depends_on: [mosquitto]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${SAFETY_CV_PORT:-8002}:8002"
+    environment:
+      <<: *mqtt-env
+
+  doc_rag:
+    image: ${DOC_RAG_IMAGE:-gaugevision/doc-rag:dev}
+    profiles: [apps]
+    networks: [gaugevision]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${DOC_RAG_PORT:-8003}:8003"
+    environment:
+      RAG_LLM_BACKEND: ${LLM_BACKEND:-mock}
+      RAG_LLM_LOCAL_PROVIDER: ${RAG_LLM_LOCAL_PROVIDER:-ollama}
+      RAG_LLM_API_BASE: ${RAG_LLM_API_BASE:-${OPENAI_BASE_URL:-}}
+      RAG_LLM_API_MODEL: ${RAG_LLM_API_MODEL:-}
+      RAG_LLM_API_KEY: ${OPENAI_API_KEY:-}
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    networks: [gaugevision]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${MQTT_PUBLISHED_PORT:-1883}:1883"
+    volumes:
+      - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  go2rtc:
+    image: alexxit/go2rtc
+    networks: [gaugevision]
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_API_PORT:-1984}:1984"
+      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_RTSP_PORT:-8554}:8554"
+      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_WEBRTC_PORT:-8555}:8555/tcp"
+      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_WEBRTC_PORT:-8555}:8555/udp"
+    volumes:
+      - ./infra/go2rtc:/config:ro
+
+networks:
+  gaugevision:
+    driver: bridge
+
+volumes:
+  incident_data:
+  gauge_cv_data:

@@ -9,6 +9,14 @@ GaugeVision AI 3.1 — Модульный Vision Engine (Next Generation CV).
   • FusionNeedleEstimator — интеллектуальное согласование нейросетевых и геометрических оценок;
   • VisionProfile — рабочие профили производительности (legacy / eco / balanced / precision).
 """
+from .alignment import (
+    STATUS_CAMERA_SHIFTED,
+    STATUS_NO_REFERENCE,
+    STATUS_OK,
+    AlignmentConfig,
+    AlignmentResult,
+    FrameAligner,
+)
 from .estimators import (
     FusionNeedleEstimator,
     NeuralKeypointEstimator,
@@ -20,12 +28,18 @@ from .profiles import VISION_PROFILES, VisionProfileConfig, get_profile_config
 from .registry import ModelRecord, ModelRegistry, get_registry
 
 __all__ = [
+    "AlignmentConfig",
+    "AlignmentResult",
+    "FrameAligner",
     "FusionNeedleEstimator",
     "ModelRecord",
     "ModelRegistry",
     "NeuralKeypointEstimator",
     "NeuralSegEstimator",
     "OpenCVNeedleV2",
+    "STATUS_CAMERA_SHIFTED",
+    "STATUS_NO_REFERENCE",
+    "STATUS_OK",
     "VISION_PROFILES",
     "VisionProfileConfig",
     "estimate_needle_opencv_v2",

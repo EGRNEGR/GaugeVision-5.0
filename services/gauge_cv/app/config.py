@@ -236,6 +236,21 @@ AUTOCAL_ENABLED: bool = os.environ.get("GAUGEVISION_AUTOCAL", "0").lower() in ("
 AUTOCAL_OCR_THREADS: int = max(1, min(4, (os.cpu_count() or 2) // 2))
 
 # ---------------------------------------------------------------------------
+# GaugeVision 5.0 P0: реперное автовыравнивание и физический пост-процессинг
+# По умолчанию выключены для 100% обратной совместимости.
+# ---------------------------------------------------------------------------
+ALIGNMENT_ENABLED: bool = _env_bool("GAUGEVISION_ALIGNMENT_ENABLED", False, unknown=False)
+ALIGNMENT_TEMPLATE_MIN_SCORE: float = _env_float("GAUGEVISION_ALIGNMENT_TEMPLATE_MIN_SCORE", 0.60, lo=0.1, hi=1.0)
+ALIGNMENT_MAX_SHIFT_FRAC: float = _env_float("GAUGEVISION_ALIGNMENT_MAX_SHIFT_FRAC", 0.08, lo=0.005, hi=0.5)
+ALIGNMENT_MAX_ROTATION_DEG: float = _env_float("GAUGEVISION_ALIGNMENT_MAX_ROTATION_DEG", 10.0, lo=0.5, hi=45.0)
+
+POSTPROCESS_ENABLED: bool = _env_bool("GAUGEVISION_POSTPROCESS_ENABLED", False, unknown=False)
+POSTPROCESS_MAX_DELTA_PER_SEC: float = _env_float("GAUGEVISION_POSTPROCESS_MAX_DELTA_PER_SEC", 0.0, lo=0.0)
+POSTPROCESS_MAX_RATE_PCT_PER_SEC: float = _env_float("GAUGEVISION_POSTPROCESS_MAX_RATE_PCT_PER_SEC", 15.0, lo=0.1, hi=1000.0)
+POSTPROCESS_CONFIRM_FRAMES: int = _env_int("GAUGEVISION_POSTPROCESS_CONFIRM_FRAMES", 4, lo=2, hi=10)
+POSTPROCESS_REJECTED_WINDOW_S: float = _env_float("GAUGEVISION_POSTPROCESS_REJECTED_WINDOW_S", 60.0, lo=1.0, hi=3600.0)
+
+# ---------------------------------------------------------------------------
 # Демонстрационный профиль (36 приборов: 1 живая камера + 35 симуляция)
 # ---------------------------------------------------------------------------
 DEMO_LIVE_CAM_ID: str = "demo-mtp160-steam"

@@ -1,0 +1,190 @@
+"""FastAPI entrypoint for GaugeVision 5.0 doc_rag service."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import sys
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Any, AsyncIterator
+
+_SERVICE_DIR = str(Path(__file__).resolve().parent)
+if _SERVICE_DIR not in sys.path:
+    sys.path.insert(0, _SERVICE_DIR)
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
+
+from incident_indexer import IncidentIndexer
+from pipeline import PipelineError, RAGPipeline, RAGResponse
+
+logging.basicConfig(level=logging.INFO)
+
+
+class IngestRequest(BaseModel):
+    path: str = Field(min_length=1, description="Path visible to the local service")
+    backend: str = Field(default="auto", pattern="^(auto|text|pymupdf|unstructured|docling)$")
+
+
+class TextIngestRequest(BaseModel):
+    text: str = Field(min_length=1)
+    source: str = Field(default="api")
+    document_id: str | None = None
+
+
+class QueryRequest(BaseModel):
+    query: str = Field(min_length=1)
+    top_k: int = Field(default=8, ge=1, le=100)
+
+
+class SummarizeMultiRequest(BaseModel):
+    document_ids: list[str] = Field(min_length=1)
+
+
+class GenerateReportRequest(BaseModel):
+    document_ids: list[str] = Field(min_length=1)
+    instructions: str = Field(min_length=1)
+
+
+def _build_citations(response: RAGResponse) -> list[dict[str, Any]]:
+    citations: list[dict[str, Any]] = []
+    for src in response.sources:
+        citations.append(
+            {
+                "source_id": src.source_id,
+                "document_id": src.document_id,
+                "chunk_id": src.chunk_id,
+                "source": src.source,
+                "incident_id": src.metadata.get("incident_id"),
+                "citation": src.citation,
+                "section_path": list(src.section_path),
+                "page_start": src.page_start,
+                "page_end": src.page_end,
+                "text": src.text,
+                "score": src.final_score if src.final_score is not None else src.score,
+            }
+        )
+    return citations
+
+
+def create_app(
+    pipeline: RAGPipeline | None = None,
+    *,
+    incident_indexer: IncidentIndexer | None = None,
+) -> FastAPI:
+    """Create the doc_rag FastAPI app with GaugeVision 5.0 contracts."""
+    rag = pipeline or RAGPipeline.from_environment()
+    indexer = incident_indexer
+    if indexer is None and rag.settings.incidents_db_path is not None:
+        indexer = IncidentIndexer(rag.settings.incidents_db_path, rag, create_if_missing=True)
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        stop_event = asyncio.Event()
+        poll_task: asyncio.Task[None] | None = None
+        if indexer is not None:
+            await indexer.async_sync_once()
+            poll_task = asyncio.create_task(
+                indexer.run_forever(rag.settings.incidents_poll_interval_s, stop_event)
+            )
+        try:
+            yield
+        finally:
+            stop_event.set()
+            if poll_task is not None:
+                poll_task.cancel()
+                try:
+                    await poll_task
+                except asyncio.CancelledError:
+                    pass
+            if pipeline is None:
+                rag.close()
+
+    service = FastAPI(
+        title="GaugeVision 5.0 doc_rag",
+        version="1.0.0",
+        lifespan=lifespan,
+    )
+
+    def health() -> Any:
+        try:
+            chunks = rag.retriever.size
+            docs = len(rag.documents)
+        except PipelineError:
+            return JSONResponse(status_code=503, content={"status": "unavailable"})
+        return {
+            "status": "ok",
+            "llm_backend": rag.settings.llm_backend,
+            "documents": docs,
+            "chunks": chunks,
+            "incidents_indexed": indexer.indexed_count if indexer is not None else 0,
+        }
+
+    def ingest(request: IngestRequest) -> dict[str, Any]:
+        try:
+            document = rag.ingest_path(request.path, backend=request.backend)
+        except (ValueError, OSError, RuntimeError) as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return {
+            "document_id": document.document_id,
+            "source": document.source,
+            "elements": len(document.elements),
+            "chunks": len(document.chunks),
+        }
+
+    def ingest_text(request: TextIngestRequest) -> dict[str, Any]:
+        document = rag.ingest_text(
+            request.text, source=request.source, document_id=request.document_id
+        )
+        return {
+            "document_id": document.document_id,
+            "elements": len(document.elements),
+            "chunks": len(document.chunks),
+        }
+
+    def query(request: QueryRequest) -> dict[str, Any]:
+        if indexer is not None:
+            indexer.sync_once()
+        try:
+            response = rag.query(request.query, top_k=request.top_k)
+        except (ValueError, RuntimeError) as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        payload = response.model_dump(mode="json")
+        payload["citations"] = _build_citations(response)
+        return payload
+
+    def summarize_multi(request: SummarizeMultiRequest) -> dict[str, Any]:
+        if indexer is not None:
+            indexer.sync_once()
+        result = rag.summarize_multi(request.document_ids)
+        if not result["sources"]:
+            raise HTTPException(status_code=404, detail="No matching documents found")
+        return result
+
+    def generate_report(request: GenerateReportRequest) -> dict[str, Any]:
+        if indexer is not None:
+            indexer.sync_once()
+        result = rag.generate_report(request.document_ids, request.instructions)
+        if not result["sources"]:
+            raise HTTPException(status_code=404, detail="No matching documents found")
+        return result
+
+    def sync_incidents() -> dict[str, int]:
+        if indexer is None:
+            raise HTTPException(status_code=422, detail="INCIDENTS_DB_PATH is not configured")
+        return indexer.sync_once()
+
+    service.add_api_route("/health", health, methods=["GET"])
+    service.add_api_route("/ingest", ingest, methods=["POST"])
+    service.add_api_route("/ingest/text", ingest_text, methods=["POST"])
+    service.add_api_route("/query", query, methods=["POST"])
+    service.add_api_route("/api/v1/rag/query", query, methods=["POST"])
+    service.add_api_route("/api/v1/rag/summarize-multi", summarize_multi, methods=["POST"])
+    service.add_api_route("/api/v1/rag/generate-report", generate_report, methods=["POST"])
+    service.add_api_route("/api/v1/rag/sync-incidents", sync_incidents, methods=["POST"])
+    return service
+
+
+app = create_app()
