@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GaugeVision 5.0 — Промышленный пульт КИПиА и ТБ</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <div id="gv-shell" class="shell">
+    <header id="app-header" class="head" hidden></header>
+    <main id="app-root" class="workspace" aria-live="polite">
+      <div class="boot-splash">
+        <div class="boot-mark">GV5</div>
+        <div class="boot-text">Инициализация пульта GaugeVision 5.0…</div>
+      </div>
+    </main>
+  </div>
+  <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-host" class="modal-host" hidden></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -23,8 +23,16 @@ from generator_verifier import (
     VerifiedClaim,
     VerifiedGenerationResult,
 )
+from docx_generator import (
+    DocxReportGenerator,
+    DocxReportPayload,
+    IncidentRow,
+    TemplateType,
+)
 from hybrid_retriever import HybridRetriever
 from llm_backend import MockLLMBackend, create_llm_backend
+from map_reduce import run_map_reduce_summary
+from prompts import detect_language, load_prompt
 from settings import RAGSettings
 
 
@@ -384,20 +392,57 @@ class RAGPipeline:
             )
 
     def _collect_doc_sources(
-        self, document_ids: list[str], *, limit: int = 12
-    ) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+        self,
+        document_ids: list[str] | None = None,
+        *,
+        event_ids: list[str] | None = None,
+        reports: list[str | dict[str, Any]] | None = None,
+        limit: int = 24,
+    ) -> tuple[
+        dict[str, dict[str, Any]],
+        list[dict[str, Any]],
+        list[dict[str, Any]],
+        list[dict[str, Any]],
+    ]:
         sources_map: dict[str, dict[str, Any]] = {}
         sources_out: list[dict[str, Any]] = []
         citations_out: list[dict[str, Any]] = []
+        units_out: list[dict[str, Any]] = []
         idx = 1
-        for doc_id in dict.fromkeys(document_ids):
-            doc = self.documents.get(doc_id)
-            chunks = doc.chunks if doc is not None else self.retriever.document_chunks(doc_id)
+
+        requested_ids: list[str] = list(document_ids or [])
+        for eid in event_ids or []:
+            clean_eid = eid.strip()
+            if not clean_eid:
+                continue
+            requested_ids.append(clean_eid if clean_eid.startswith("incident:") else f"incident:{clean_eid}")
+
+        for raw_id in dict.fromkeys(requested_ids):
+            doc = self.documents.get(raw_id)
+            if doc is None and not raw_id.startswith("incident:"):
+                doc = self.documents.get(f"incident:{raw_id}")
+            if doc is not None:
+                chunks = doc.chunks
+            else:
+                chunks = self.retriever.document_chunks(raw_id)
+                if not chunks and not raw_id.startswith("incident:"):
+                    chunks = self.retriever.document_chunks(f"incident:{raw_id}")
+
             for chunk in chunks:
                 if idx > limit:
                     break
                 sid = f"S{idx}"
                 idx += 1
+                unit = {
+                    "source_id": sid,
+                    "chunk_id": chunk.chunk_id,
+                    "document_id": chunk.document_id,
+                    "source": chunk.source,
+                    "text": chunk.text,
+                    "citation": chunk.citation,
+                    "incident_id": chunk.metadata.get("incident_id"),
+                    "metadata": dict(chunk.metadata),
+                }
                 sources_map[sid] = {
                     "chunk_id": chunk.chunk_id,
                     "document_id": chunk.document_id,
@@ -424,63 +469,257 @@ class RAGPipeline:
                         "score": 1.0,
                     }
                 )
-        return sources_map, sources_out, citations_out
+                units_out.append(unit)
+
+        inline_reports = list(reports or [])
+        if len(inline_reports) > 10:
+            raise ValueError("A maximum of 10 inline reports is allowed per request")
+
+        for r_idx, rep in enumerate(inline_reports, 1):
+            if idx > limit:
+                break
+            if isinstance(rep, dict):
+                rep_text = str(rep.get("text") or rep.get("content") or "").strip()
+                rep_id = str(rep.get("id") or rep.get("document_id") or f"shift-report-{r_idx}")
+                rep_source = str(rep.get("source") or rep.get("title") or rep_id)
+                rep_incident_id = rep.get("event_id") or rep.get("incident_id")
+                rep_meta = dict(rep.get("metadata") or {})
+            else:
+                rep_text = str(rep).strip()
+                rep_id = f"shift-report-{r_idx}"
+                rep_source = f"reports/{rep_id}"
+                rep_incident_id = None
+                rep_meta = {}
+            if not rep_text:
+                continue
+            sid = f"S{idx}"
+            idx += 1
+            chunk_id = f"{rep_id}#0"
+            unit = {
+                "source_id": sid,
+                "chunk_id": chunk_id,
+                "document_id": rep_id,
+                "source": rep_source,
+                "text": rep_text,
+                "citation": f"{rep_source} [{sid}]",
+                "incident_id": rep_incident_id,
+                "metadata": rep_meta,
+            }
+            sources_map[sid] = {
+                "chunk_id": chunk_id,
+                "document_id": rep_id,
+                "source": rep_source,
+                "text": rep_text,
+                "citation": unit["citation"],
+            }
+            src_entry = {
+                "source_id": sid,
+                "document_id": rep_id,
+                "chunk_id": chunk_id,
+                "source": rep_source,
+                "section_path": ["Сменные отчёты", rep_source],
+                "page_start": None,
+                "page_end": None,
+                "text": rep_text,
+            }
+            sources_out.append(src_entry)
+            citations_out.append(
+                {
+                    **src_entry,
+                    "incident_id": rep_incident_id,
+                    "citation": unit["citation"],
+                    "score": 1.0,
+                }
+            )
+            units_out.append(unit)
+
+        return sources_map, sources_out, citations_out, units_out
 
     def _active_backend(self) -> Any:
         if self._generator is None:
             self._generator = LocalLLMGenerator(self.settings)
         return getattr(self._generator, "_backend", None) or create_llm_backend(self.settings)
 
-    def summarize_multi(self, document_ids: list[str]) -> dict[str, Any]:
-        """Summarize one or more indexed documents/incidents."""
+    def summarize_multi(
+        self,
+        document_ids: list[str] | None = None,
+        *,
+        reports: list[str | dict[str, Any]] | None = None,
+        event_ids: list[str] | None = None,
+        language: str = "auto",
+    ) -> dict[str, Any]:
+        """Run 2-stage Map-Reduce summarization across 1..10 reports and/or indexed documents."""
         with self._lock:
             self._ready()
-            sources_map, sources_out, citations_out = self._collect_doc_sources(document_ids)
+            sources_map, sources_out, citations_out, units = self._collect_doc_sources(
+                document_ids,
+                event_ids=event_ids,
+                reports=reports,
+            )
             if not sources_map:
-                return {"summary": REFUSAL, "sources": [], "citations": [], "refused": True}
+                return {
+                    "summary": REFUSAL,
+                    "sections": {
+                        "critical_incidents": [],
+                        "recurring_zones": [],
+                        "problematic_instruments": [],
+                        "recommendations": [],
+                    },
+                    "map_results": [],
+                    "report_count": 0,
+                    "sources": [],
+                    "citations": [],
+                    "refused": True,
+                }
             backend = self._active_backend()
-            if isinstance(backend, MockLLMBackend):
-                summary_text = backend.summarize_sources(sources_map)
-            else:
-                prompt = json.dumps({"sources": sources_map}, ensure_ascii=False)
-                reply = backend.complete(
-                    "Составь краткую сводку по предоставленным источникам со ссылками [S#].",
-                    prompt,
-                )
-                summary_text = reply.text.strip() or REFUSAL
+            mr = run_map_reduce_summary(units, backend, language=language)
+            summary_text = mr["summary"].strip() or REFUSAL
             return {
                 "summary": summary_text,
+                "sections": mr["sections"],
+                "map_results": mr["map_results"],
+                "report_count": mr["report_count"],
                 "sources": sources_out,
                 "citations": citations_out,
                 "refused": summary_text == REFUSAL,
             }
 
-    def generate_report(self, document_ids: list[str], instructions: str) -> dict[str, Any]:
-        """Generate a markdown report grounded in the requested documents/incidents."""
+    @staticmethod
+    def _extract_incident_rows(units: list[dict[str, Any]]) -> list[IncidentRow]:
+        rows: list[IncidentRow] = []
+        for unit in units:
+            meta = unit.get("metadata") or {}
+            inc_id = unit.get("incident_id") or meta.get("incident_id")
+            if meta.get("kind") == "incident" or inc_id:
+                payload_dict = meta.get("payload") if isinstance(meta.get("payload"), dict) else {}
+                zone_or_inst = str(
+                    payload_dict.get("instrument_id")
+                    or payload_dict.get("zone_id")
+                    or meta.get("camera_id")
+                    or "—"
+                )
+                rows.append(
+                    IncidentRow(
+                        event_id=str(inc_id or unit.get("document_id")),
+                        timestamp=str(meta.get("timestamp") or "—"),
+                        source=str(meta.get("source") or unit.get("source") or "—"),
+                        camera_id=str(meta.get("camera_id") or "—"),
+                        event_type=str(meta.get("event_type") or "INCIDENT"),
+                        severity=str(meta.get("severity") or "warning"),
+                        status=str(meta.get("status") or "new"),
+                        confidence=meta.get("confidence"),
+                        details=str(unit.get("text", "")).replace("\n", " ")[:240],
+                        zone_or_instrument=zone_or_inst,
+                        source_id=str(unit.get("source_id") or ""),
+                    )
+                )
+        return rows
+
+    def generate_report(
+        self,
+        document_ids: list[str] | None = None,
+        instructions: str = "Сформировать технический отчёт по данным смены",
+        *,
+        event_ids: list[str] | None = None,
+        reports: list[str | dict[str, Any]] | None = None,
+        template_type: TemplateType | None = None,
+        crop_path: str | None = None,
+        metadata: dict[str, Any] | None = None,
+        output_dir: Path | None = None,
+        language: str = "auto",
+    ) -> dict[str, Any]:
+        """Generate a markdown report and optionally populate a corporate .docx template."""
         with self._lock:
             self._ready()
-            sources_map, sources_out, citations_out = self._collect_doc_sources(document_ids)
+            sources_map, sources_out, citations_out, units = self._collect_doc_sources(
+                document_ids,
+                event_ids=event_ids,
+                reports=reports,
+            )
             if not sources_map:
                 return {"report_markdown": REFUSAL, "sources": [], "citations": [], "refused": True}
+
             backend = self._active_backend()
-            if isinstance(backend, MockLLMBackend):
+            lang = detect_language(instructions) if language == "auto" else language
+
+            summary_sections: dict[str, list[str]] = {}
+            if template_type == "period_summary_report":
+                mr = run_map_reduce_summary(units, backend, language=lang)
+                summary_sections = mr["sections"]
+                report_text = f"# Сводный отчёт за период\n\n{mr['summary']}".strip()
+            elif isinstance(backend, MockLLMBackend):
                 report_text = backend.generate_report(sources_map, instructions)
             else:
+                sys_prompt = (
+                    load_prompt("safety_act", lang)
+                    if template_type == "safety_incident_act"
+                    else "Сформируй структурированный технический отчёт в Markdown строго по источникам со ссылками [S#]."
+                )
                 prompt = json.dumps(
                     {"instructions": instructions, "sources": sources_map},
                     ensure_ascii=False,
                 )
-                reply = backend.complete(
-                    "Сформируй структурированный технический отчёт в Markdown строго по источникам со ссылками [S#].",
-                    prompt,
-                )
+                reply = backend.complete(sys_prompt, prompt)
                 report_text = reply.text.strip() or REFUSAL
-            return {
+
+            result: dict[str, Any] = {
                 "report_markdown": report_text,
                 "sources": sources_out,
                 "citations": citations_out,
                 "refused": report_text == REFUSAL,
             }
+
+            if template_type is not None and report_text != REFUSAL:
+                meta = dict(metadata or {})
+                incident_rows = self._extract_incident_rows(units)
+                effective_crop = crop_path
+                if not effective_crop:
+                    for unit in units:
+                        c = (unit.get("metadata") or {}).get("crop_path")
+                        if c:
+                            effective_crop = str(c)
+                            break
+
+                crit_text = "\n".join(f"• {x}" for x in summary_sections.get("critical_incidents", []))
+                zones_text = "\n".join(f"• {x}" for x in summary_sections.get("recurring_zones", []))
+                inst_text = "\n".join(
+                    f"• {x}" for x in summary_sections.get("problematic_instruments", [])
+                )
+                rec_text = "\n".join(f"• {x}" for x in summary_sections.get("recommendations", []))
+
+                docx_payload = DocxReportPayload(
+                    template_type=template_type,
+                    document_number=str(meta.get("document_number") or ""),
+                    facility=str(meta.get("facility") or "Производственный участок GaugeVision 5.0"),
+                    shift_name=str(meta.get("shift_name") or "Текущая смена"),
+                    supervisor_name=str(meta.get("supervisor_name") or "Дежурный начальник смены"),
+                    period_label=str(meta.get("period_label") or "Отчётный период"),
+                    report_count=len(units),
+                    narrative_text=report_text,
+                    recommendations_text=rec_text or instructions,
+                    critical_incidents_text=crit_text,
+                    recurring_zones_text=zones_text,
+                    problematic_instruments_text=inst_text,
+                    incidents=incident_rows,
+                    sources=citations_out,
+                    crop_path=effective_crop,
+                    crop_caption=str(meta.get("crop_caption") or ""),
+                )
+                target_dir = output_dir or (self.settings.document_root / "generated_reports")
+                generator = DocxReportGenerator(document_root=self.settings.document_root)
+                generated = generator.render(docx_payload, output_dir=target_dir)
+                result.update(
+                    {
+                        "template_type": template_type,
+                        "docx_path": str(generated.file_path),
+                        "docx_filename": generated.filename,
+                        "docx_size_bytes": generated.size_bytes,
+                        "crop_embedded": generated.crop_embedded,
+                        "_docx_bytes": generated.content_bytes,
+                    }
+                )
+
+            return result
 
     def close(self) -> None:
         """Attempt every cleanup even when another component fails to close."""

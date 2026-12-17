@@ -14,9 +14,10 @@ if _SERVICE_DIR not in sys.path:
     sys.path.insert(0, _SERVICE_DIR)
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field
+from fastapi.responses import FileResponse, JSONResponse, Response
+from pydantic import BaseModel, Field, model_validator
 
+from docx_generator import TemplateType
 from incident_indexer import IncidentIndexer
 from pipeline import PipelineError, RAGPipeline, RAGResponse
 
@@ -40,12 +41,41 @@ class QueryRequest(BaseModel):
 
 
 class SummarizeMultiRequest(BaseModel):
-    document_ids: list[str] = Field(min_length=1)
+    document_ids: list[str] = Field(default_factory=list)
+    reports: list[str | dict[str, Any]] = Field(default_factory=list)
+    event_ids: list[str] = Field(default_factory=list)
+    language: str = Field(default="auto", pattern="^(ru|en|auto)$")
+
+    @model_validator(mode="after")
+    def _validate_inputs(self) -> SummarizeMultiRequest:
+        if len(self.reports) > 10:
+            raise ValueError("reports must contain at most 10 items")
+        if not self.document_ids and not self.reports and not self.event_ids:
+            raise ValueError("At least one of document_ids, reports, or event_ids is required")
+        return self
 
 
 class GenerateReportRequest(BaseModel):
-    document_ids: list[str] = Field(min_length=1)
-    instructions: str = Field(min_length=1)
+    document_ids: list[str] = Field(default_factory=list)
+    event_ids: list[str] = Field(default_factory=list)
+    reports: list[str | dict[str, Any]] = Field(default_factory=list)
+    instructions: str = Field(
+        default="Сформировать технический отчёт по данным смены",
+        min_length=1,
+    )
+    template_type: TemplateType | None = None
+    crop_path: str | None = None
+    metadata: dict[str, Any] = Field(default_factory=dict)
+    language: str = Field(default="auto", pattern="^(ru|en|auto)$")
+    response_format: str | None = Field(default=None, pattern="^(json|docx)$")
+
+    @model_validator(mode="after")
+    def _validate_inputs(self) -> GenerateReportRequest:
+        if len(self.reports) > 10:
+            raise ValueError("reports must contain at most 10 items")
+        if not self.document_ids and not self.event_ids and not self.reports:
+            raise ValueError("At least one of document_ids, event_ids, or reports is required")
+        return self
 
 
 def _build_citations(response: RAGResponse) -> list[dict[str, Any]]:
@@ -158,18 +188,75 @@ def create_app(
     def summarize_multi(request: SummarizeMultiRequest) -> dict[str, Any]:
         if indexer is not None:
             indexer.sync_once()
-        result = rag.summarize_multi(request.document_ids)
+        try:
+            result = rag.summarize_multi(
+                request.document_ids,
+                reports=request.reports,
+                event_ids=request.event_ids,
+                language=request.language,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         if not result["sources"]:
             raise HTTPException(status_code=404, detail="No matching documents found")
         return result
 
-    def generate_report(request: GenerateReportRequest) -> dict[str, Any]:
+    def generate_report(request: GenerateReportRequest) -> Any:
         if indexer is not None:
             indexer.sync_once()
-        result = rag.generate_report(request.document_ids, request.instructions)
+        effective_template: TemplateType | None = request.template_type
+        if request.response_format == "docx" and effective_template is None:
+            effective_template = "shift_supervisor_report"
+        try:
+            result = rag.generate_report(
+                request.document_ids,
+                request.instructions,
+                event_ids=request.event_ids,
+                reports=request.reports,
+                template_type=effective_template,
+                crop_path=request.crop_path,
+                metadata=request.metadata,
+                language=request.language,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         if not result["sources"]:
             raise HTTPException(status_code=404, detail="No matching documents found")
+        docx_bytes = result.pop("_docx_bytes", None)
+        if request.response_format == "docx":
+            if not isinstance(docx_bytes, (bytes, bytearray)):
+                raise HTTPException(status_code=422, detail="DOCX generation failed or refused")
+            filename = str(result.get("docx_filename") or "report.docx")
+            return Response(
+                content=bytes(docx_bytes),
+                media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                headers={
+                    "Content-Disposition": f'attachment; filename="{filename}"',
+                    "X-Crop-Embedded": str(bool(result.get("crop_embedded"))).lower(),
+                },
+            )
+        if "docx_filename" in result:
+            result["download_url"] = f"/api/v1/rag/reports/{result['docx_filename']}"
         return result
+
+    def download_report(filename: str) -> FileResponse:
+        if (
+            not filename
+            or "/" in filename
+            or "\\" in filename
+            or ".." in filename
+            or not filename.endswith(".docx")
+        ):
+            raise HTTPException(status_code=404, detail="Report not found")
+        reports_dir = (rag.settings.document_root / "generated_reports").resolve()
+        target = (reports_dir / filename).resolve()
+        if not target.is_relative_to(reports_dir) or not target.is_file():
+            raise HTTPException(status_code=404, detail="Report not found")
+        return FileResponse(
+            path=str(target),
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            filename=target.name,
+        )
 
     def sync_incidents() -> dict[str, int]:
         if indexer is None:
@@ -183,6 +270,7 @@ def create_app(
     service.add_api_route("/api/v1/rag/query", query, methods=["POST"])
     service.add_api_route("/api/v1/rag/summarize-multi", summarize_multi, methods=["POST"])
     service.add_api_route("/api/v1/rag/generate-report", generate_report, methods=["POST"])
+    service.add_api_route("/api/v1/rag/reports/{filename}", download_report, methods=["GET"])
     service.add_api_route("/api/v1/rag/sync-incidents", sync_incidents, methods=["POST"])
     return service
 
