@@ -1,0 +1,75 @@
+{
+  "commit": "7345f9dfb521d7736da281a865524cc3a0e1ae5a",
+  "profile": "balanced",
+  "device_requested": "cpu",
+  "video_sources": 2,
+  "rtsp_configured": false,
+  "mqtt_enabled": false,
+  "duration_s": 3608.8,
+  "duration_min": 60.15,
+  "samples_n": 355,
+  "cpu_pct": {
+    "p50": 48.31,
+    "p95": 50.66,
+    "max": 52.31
+  },
+  "rss_mb": {
+    "start": 1078.6,
+    "peak": 1205.1,
+    "end": 1161.4
+  },
+  "db_kb": {
+    "start": 1782.2,
+    "end": 25316.8
+  },
+  "health_api_ms": {
+    "n": 3564,
+    "errors": 0,
+    "p50": 2.23,
+    "p95": 10.16,
+    "p99": 18.46,
+    "max": 507.91
+  },
+  "loop_lag_ms": {
+    "p95_median": 19.2,
+    "p95_max": 22.0,
+    "abs_max": 455.1
+  },
+  "modbus_tcp": {
+    "ok": 355,
+    "errors": 0
+  },
+  "predictive_api": {
+    "ok": 118,
+    "errors": 0,
+    "p50_ms": 313.07,
+    "max_ms": 1096.23
+  },
+  "optimizer_api": {
+    "ok": 11,
+    "errors": 0,
+    "p50_ms": 49.26,
+    "max_ms": 103.53
+  },
+  "specs_docx_api": {
+    "ok": 11,
+    "errors": 0,
+    "p50_ms": 329.5,
+    "max_ms": 1054.15
+  },
+  "fault_injections_outage": 5,
+  "peak_pending_count": 46,
+  "server_tracebacks": 0,
+  "server_errors": 0,
+  "store_forward": {
+    "sync_state": "CONNECTED",
+    "pending_count": 0,
+    "delivered_total": 12473,
+    "queue_overflow": false
+  },
+  "provenance": {
+    "source_sha256": "b4f1c1ada2e031f224e3fc0accdbdd950907f9b20735ad01b1a2c58cea8d276a",
+    "native_copy_location": "local engineering archive",
+    "scope": "selected aggregates from an existing controlled run; raw telemetry retained locally"
+  }
+}

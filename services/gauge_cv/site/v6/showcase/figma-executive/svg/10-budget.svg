@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><title>Назовите бюджет</title><rect x="0" y="0" width="1920" height="1080" fill="#E9EBE4"/>
+<rect x="0" y="32" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="64" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="96" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="128" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="160" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="192" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="224" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="256" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="288" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="320" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="352" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="384" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="416" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="448" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="480" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="512" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="544" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="576" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="608" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="640" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="672" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="704" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="736" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="768" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="800" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="832" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="864" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="896" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="928" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="960" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="992" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1024" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1056" width="1920" height="1" fill="#C7D1D3"/>
+<text x="81.818" y="157.982" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="95.354" font-weight="760" letter-spacing="-2.384">Назовите бюджет</text>
+<rect x="81.818" y="191.053" width="1756.363" height="214.791" fill="#ecede7"/>
+<rect x="81.818" y="191.053" width="1.01" height="214.791" fill="#a3b4c3"/>
+<rect x="81.818" y="191.053" width="1756.363" height="1.01" fill="#a3b4c3"/>
+<rect x="1837.172" y="191.053" width="1.01" height="214.791" fill="#a3b4c3"/>
+<rect x="81.818" y="404.834" width="1756.363" height="1.01" fill="#a3b4c3"/>
+<text x="111.916" y="221.155" fill="#17191c" font-family="Sofia Sans" font-size="18.182" font-weight="650" letter-spacing="0">Бюджет модернизации</text>
+<text x="637.722" y="219.539" fill="#3a2c9c" font-family="Martian Mono" font-size="16.162" font-weight="640" letter-spacing="0">450 000 ₽</text>
+<rect x="111.916" y="231.205" width="626.011" height="25.853" fill="#ffffff"/>
+<rect x="111.916" y="243.122" width="626.011" height="2.02" fill="#A4B2AE"/>
+<rect x="111.916" y="243.122" width="263.584" height="2.02" fill="#3A2C9C"/>
+<rect x="370.449" y="239.081" width="10.101" height="10.101" fill="#3A2C9C"/>
+<text x="111.916" y="306.948" fill="#3a2c9c" font-family="Martian Mono" font-size="42.02" font-weight="680" letter-spacing="-1.471">383 040 ₽</text>
+<text x="111.916" y="337.128" fill="#454b53" font-family="Sofia Sans" font-size="18.182" font-weight="400" letter-spacing="0">В плане</text>
+<text x="111.916" y="361.775" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Остаток</text>
+<text x="175.316" y="361.775" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="700" letter-spacing="0">66 960 ₽</text>
+<text x="111.916" y="388.038" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">План покрывает 81% условных баллов риска этого парка.</text>
+<rect x="767.015" y="192.063" width="1.01" height="212.771" fill="#a3b4c3"/>
+<text x="797.113" y="223.983" fill="#17191c" font-family="Sofia Sans" font-size="22.222" font-weight="700" letter-spacing="0">Очередность работ</text>
+<rect x="797.113" y="275.114" width="1010.971" height="1.01" fill="#a3b4c3"/>
+<text x="824.575" y="253.93" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Давление питательной воды</text>
+<text x="824.575" y="268.785" fill="#454b53" font-family="Sofia Sans" font-size="12.121" font-weight="400" letter-spacing="0">Обязательная работа</text>
+<text x="1720.394" y="252.314" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="630" letter-spacing="0">104 880 ₽</text>
+<rect x="797.113" y="302.955" width="1010.971" height="1.01" fill="#a3b4c3"/>
+<text x="824.575" y="295.344" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Температура перегретого пара</text>
+<text x="1730.29" y="293.728" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="630" letter-spacing="0">86 640 ₽</text>
+<rect x="797.113" y="330.796" width="1010.971" height="1.01" fill="#a3b4c3"/>
+<text x="824.575" y="323.186" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Давление пара перед клапаном</text>
+<text x="1720.394" y="321.569" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="630" letter-spacing="0">104 880 ₽</text>
+<rect x="797.113" y="358.637" width="1010.971" height="1.01" fill="#a3b4c3"/>
+<text x="824.575" y="351.027" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Температура масла</text>
+<text x="1730.29" y="349.411" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="630" letter-spacing="0">86 640 ₽</text>
+<text x="81.818" y="427.663" fill="#454b53" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">Демонстрационный парк. Цены и баллы риска условны.</text></svg>

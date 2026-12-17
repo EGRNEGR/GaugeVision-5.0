@@ -1,0 +1,88 @@
+{
+ "P01": {
+  "past_only": {
+   "n": 6,
+   "span": 1.33,
+   "yhat_h5": 10.0,
+   "first_ts": "2023-11-14T22:13:20+00:00"
+  },
+  "appended_future": {
+   "n": 6,
+   "span": 1.33,
+   "yhat_h5": 10.0,
+   "first_ts": "2023-11-14T22:13:20+00:00"
+  }
+ },
+ "API": {
+  "empty": {
+   "status": "empty",
+   "has_feasible_solution": true,
+   "schedule": []
+  },
+  "infeasible": {
+   "status": "infeasible",
+   "has_feasible_solution": false,
+   "schedule": []
+  },
+  "positive": {
+   "status": "optimal",
+   "has_feasible_solution": true,
+   "schedule": [
+    {
+     "item_id": "A",
+     "period": 0,
+     "capex": 100.0
+    }
+   ]
+  },
+  "timeout": [
+   "HTTPException",
+   "422: План не сохранён: статус решателя «time_limit», допустимого плана нет",
+   "save_called",
+   false
+  ],
+  "merge_after_rev_change": {
+   "X": [
+    [
+     1180.0,
+     1.0
+    ]
+   ]
+  },
+  "merge_future_bin": {
+   "X": [
+    [
+     1180.0,
+     1.0
+    ]
+   ]
+  },
+  "archive_query_until": "1970-01-01T00:19:40.000+00:00",
+  "mandatory_scope": {
+   "unknown": [
+    [
+     "A",
+     false
+    ]
+   ],
+   "filtered": []
+  }
+ },
+ "M02": {
+  "status": "optimal",
+  "schedule": [],
+  "npv_by_scenario": [
+   0.0,
+   0.0
+  ],
+  "budget_policy": "robust",
+  "spend_by_scenario": [
+   [
+    0.0
+   ],
+   [
+    0.0
+   ]
+  ]
+ }
+}

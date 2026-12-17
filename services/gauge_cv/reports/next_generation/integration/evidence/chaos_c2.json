@@ -1,0 +1,198 @@
+{
+ "generated_utc": "2026-11-30T20:16:09Z",
+ "python": "3.12.9",
+ "data": "synthetic, loopback only",
+ "scenarios": {
+  "sf_kill_during_enqueue": {
+   "status": "PASS",
+   "metrics": {
+    "acknowledged": 404,
+    "rows_after_kill": 404,
+    "acknowledged_lost": 0,
+    "unacknowledged_but_persisted": 0,
+    "integrity_check": "ok"
+   },
+   "notes": "RPO for acknowledged writes = acknowledged_lost; enqueue commits before returning",
+   "duration_s": 0.6
+  },
+  "sf_kill_during_flush": {
+   "status": "PASS",
+   "metrics": {
+    "produced": 600,
+    "received_at_kill": 250,
+    "pending_after_kill": 360,
+    "received_total": 610,
+    "unique_received": 600,
+    "lost": 0,
+    "duplicates": 10,
+    "duplicate_bound_batch_size": 40,
+    "rto_restart_to_drained_s": 6.0,
+    "pending_end": 0,
+    "child_done": true
+   },
+   "notes": "at-least-once: messages of the batch in flight at kill time are re-sent (dedup by event_uuid)",
+   "duration_s": 11.0
+  },
+  "mqtt_broker_crash": {
+   "status": "PASS",
+   "metrics": {
+    "produced": 192,
+    "lost": 0,
+    "duplicates": 0,
+    "max_pending": 144,
+    "states_while_down": [
+     "BUFFERING"
+    ],
+    "false_connected_samples": 0,
+    "rto_broker_up_to_drained_s": 4.34
+   },
+   "notes": "RPO = 0 records; RTO bounded by SF sync interval + backoff (<= 30 s cap)",
+   "duration_s": 8.4
+  },
+  "sqlite_write_lock": {
+   "status": "PASS",
+   "metrics": {
+    "enqueue_latency_s": 3.05,
+    "error": null,
+    "pending": 2,
+    "event_loop_lag_max_ms": 28.0
+   },
+   "notes": "aiosqlite busy-timeout 30 s: writes wait for the lock in a worker thread, loop stays responsive; a lock longer than 30 s raises OperationalError (record not buffered)",
+   "duration_s": 3.1
+  },
+  "modbus_client_exhaustion": {
+   "status": "PARTIAL",
+   "metrics": {
+    "baseline_read_ok": true,
+    "read_ok_with_32_idle_clients": false,
+    "read_ok_after_one_released": true,
+    "rejected_clients": 1,
+    "half_open_pdu_closed_after_s": 10.0,
+    "idle_timeout_s": 300.0
+   },
+   "notes": "32 idle connections lock out the SCADA poller for up to 300 s (idle timeout). Mitigated by loopback default / GAUGEVISION_MODBUS_ALLOWED_CLIENTS; residual risk documented",
+   "duration_s": 10.5
+  },
+  "camera_loss_mjpeg": {
+   "status": "PASS",
+   "metrics": {
+    "first_online_s": 0.16,
+    "status_events": [
+     [
+      0.0,
+      "reconnecting"
+     ],
+     [
+      0.12,
+      "online"
+     ],
+     [
+      1.56,
+      "reconnecting"
+     ],
+     [
+      10.16,
+      "online"
+     ]
+    ],
+    "statuses_during_outage": [
+     "reconnecting"
+    ],
+    "frame_age_max_during_outage_s": 5.7,
+    "rto_source_back_to_online_s": 2.89,
+    "samples": [
+     [
+      1.2,
+      0.1,
+      "online"
+     ],
+     [
+      1.7,
+      0.6,
+      "reconnecting"
+     ],
+     [
+      2.2,
+      1.1,
+      "reconnecting"
+     ],
+     [
+      2.7,
+      1.6,
+      "reconnecting"
+     ],
+     [
+      3.2,
+      2.1,
+      "reconnecting"
+     ],
+     [
+      3.7,
+      2.6,
+      "reconnecting"
+     ],
+     [
+      4.2,
+      3.1,
+      "reconnecting"
+     ],
+     [
+      4.8,
+      3.7,
+      "reconnecting"
+     ],
+     [
+      5.3,
+      4.2,
+      "reconnecting"
+     ],
+     [
+      5.8,
+      4.7,
+      "reconnecting"
+     ],
+     [
+      6.3,
+      5.2,
+      "reconnecting"
+     ],
+     [
+      6.8,
+      5.7,
+      "reconnecting"
+     ]
+    ],
+    "_unused": null
+   },
+   "notes": "frame age grows during the outage (reading turns STALE after GAUGEVISION_STALE_SECONDS=6 s); reconnect follows backoff 1,2,4,8,15 s",
+   "duration_s": 10.4
+  },
+  "broken_config_weights": {
+   "status": "PARTIAL",
+   "metrics": {
+    "int_garbage": {
+     "rc": 0,
+     "stdout": "{\"SF_MAX_QUEUE_ROWS\": 25000, \"READING_STALE_SECONDS\": 6.0, \"MODBUS_PORT\": 15020, \"AUTH_REQUIRED\": true}",
+     "stderr_tail": "GAUGEVISION_SF_MAX_QUEUE_ROWS='abc': не целое число; использовано 25000"
+    },
+    "float_garbage_stale": {
+     "rc": 0,
+     "stdout": "{\"SF_MAX_QUEUE_ROWS\": 25000, \"READING_STALE_SECONDS\": 6.0, \"MODBUS_PORT\": 15020, \"AUTH_REQUIRED\": true}",
+     "stderr_tail": "GAUGEVISION_STALE_SECONDS='six': не число; использовано 6.0"
+    },
+    "negative_port": {
+     "rc": 0,
+     "stdout": "{\"SF_MAX_QUEUE_ROWS\": 25000, \"READING_STALE_SECONDS\": 6.0, \"MODBUS_PORT\": -5, \"AUTH_REQUIRED\": true}",
+     "stderr_tail": ""
+    },
+    "bool_garbage": {
+     "rc": 0,
+     "stdout": "{\"SF_MAX_QUEUE_ROWS\": 25000, \"READING_STALE_SECONDS\": 6.0, \"MODBUS_PORT\": 15020, \"AUTH_REQUIRED\": true}",
+     "stderr_tail": "GAUGEVISION_AUTH_REQUIRED='maybe': не булево значение (ожидается 1/0, true/false, yes/no, on/off); использовано True"
+    }
+   },
+   "notes": "config probes only; corrupted-weights probe skipped (GV_CHAOS_HEAVY=1 to run; last run: rc=0, yolo_available=false, 164 s, peak RSS 37.6 GB)",
+   "duration_s": 0.8
+  }
+ }
+}

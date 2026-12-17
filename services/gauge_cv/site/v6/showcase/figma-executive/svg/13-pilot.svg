@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><title>Начните с одного щита</title><rect x="0" y="0" width="1920" height="1080" fill="#E9EBE4"/>
+<rect x="0" y="32" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="64" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="96" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="128" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="160" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="192" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="224" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="256" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="288" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="320" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="352" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="384" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="416" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="448" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="480" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="512" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="544" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="576" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="608" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="640" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="672" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="704" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="736" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="768" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="800" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="832" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="864" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="896" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="928" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="960" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="992" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1024" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1056" width="1920" height="1" fill="#C7D1D3"/>
+<text x="81.818" y="456.606" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">Начните с</text>
+<text x="81.818" y="559.874" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">одного щита</text>
+<text x="81.818" y="607.775" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">Выберите участок. Сверьте</text>
+<text x="81.818" y="641.377" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">показания. Решите, куда</text>
+<text x="81.818" y="674.979" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">расширять цифровое</text>
+<text x="81.818" y="708.582" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">наблюдение.</text>
+<rect x="860.797" y="401.188" width="977.385" height="277.623" fill="#ecede7"/>
+<rect x="860.797" y="401.188" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="860.797" y="677.801" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="875.333" y="416.735" width="402.526" height="1.01" fill="#a3b4c3"/>
+<text x="910.071" y="443.758" fill="#17191c" font-family="Sofia Sans" font-size="18.182" font-weight="700" letter-spacing="0">Щит</text>
+<text x="910.071" y="462.581" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Доступные шкалы и контрольные значения.</text>
+<rect x="875.333" y="484.744" width="402.526" height="1.01" fill="#a3b4c3"/>
+<text x="910.071" y="511.767" fill="#17191c" font-family="Sofia Sans" font-size="18.182" font-weight="700" letter-spacing="0">Наблюдение</text>
+<text x="910.071" y="530.59" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Камера, проверка показаний и передача в историю.</text>
+<rect x="875.333" y="552.753" width="402.526" height="1.01" fill="#a3b4c3"/>
+<text x="910.071" y="579.776" fill="#17191c" font-family="Sofia Sans" font-size="18.182" font-weight="700" letter-spacing="0">Решение</text>
+<text x="910.071" y="598.599" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Что оставить под наблюдением и что заменить.</text>
+<rect x="875.333" y="622.861" width="243.719" height="40.405" fill="#17191c"/>
+<text x="890.563" y="648.363" fill="#f1f2ec" font-family="Sofia Sans" font-size="16.162" font-weight="660" letter-spacing="0">Карточка для первого выезда</text></svg>

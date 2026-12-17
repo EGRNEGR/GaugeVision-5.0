@@ -1,0 +1,95 @@
+{
+  "commit": "72b64e6f7f5fb8b177b9c5b3079f5d6cfdb50444",
+  "repo": "reliability-runs\\wt-72b64e6",
+  "gate": "subscriber",
+  "sink_reconnect_delay_s": 1.0,
+  "outage_s": 20.0,
+  "outages": [
+    {
+      "stop": 8.01675796508789,
+      "bind": 29.787412643432617,
+      "subscriber_ready": 29.47817039489746,
+      "gate_open": 29.799756050109863
+    },
+    {
+      "stop": 44.793447732925415,
+      "bind": 66.54155540466309,
+      "subscriber_ready": 67.18458271026611,
+      "gate_open": 67.21104860305786
+    },
+    {
+      "stop": 82.21435928344727,
+      "bind": 103.9376847743988,
+      "subscriber_ready": 104.61188054084778,
+      "gate_open": 104.66105890274048
+    }
+  ],
+  "broker_binds_s": [
+    -1.039,
+    29.787,
+    66.542,
+    103.938
+  ],
+  "subscriber_subscribed_s": [
+    -0.09,
+    29.478,
+    67.185,
+    104.612
+  ],
+  "stages": {
+    "created": 448,
+    "stored_queued": 448,
+    "published_on_wire": 448,
+    "puback": 448,
+    "marked_sent": 448,
+    "received_unique": 448,
+    "received_duplicates": 0,
+    "rows_deleted_from_queue": 0,
+    "pending_at_end": 0,
+    "republished_ids": 1,
+    "marked_sent_before_puback": 0
+  },
+  "classes": {
+    "received": 448,
+    "acked_while_subscriber_absent": 0,
+    "acked_while_subscribed_not_received": 0,
+    "not_acked_pending": 0,
+    "missing_row": 0
+  },
+  "lost_ranges_by_outage": [
+    {
+      "outage": 1,
+      "broker_stop_s": 8.017,
+      "app_reconnect_s": 31.973,
+      "app_first_puback_s": 37.914,
+      "subscriber_subscribed_s": 29.478,
+      "first_back": "subscriber",
+      "lost_n": 0,
+      "first_lost": null,
+      "last_lost": null
+    },
+    {
+      "outage": 2,
+      "broker_stop_s": 44.793,
+      "app_reconnect_s": 74.854,
+      "app_first_puback_s": 74.859,
+      "subscriber_subscribed_s": 67.185,
+      "first_back": "subscriber",
+      "lost_n": 0,
+      "first_lost": null,
+      "last_lost": null
+    },
+    {
+      "outage": 3,
+      "broker_stop_s": 82.214,
+      "app_reconnect_s": 111.341,
+      "app_first_puback_s": 111.348,
+      "subscriber_subscribed_s": 104.612,
+      "first_back": "subscriber",
+      "lost_n": 0,
+      "first_lost": null,
+      "last_lost": null
+    }
+  ],
+  "work_dir": "C:\\Users\\Egoru\\AppData\\Local\\Temp\\gv_mqtt_repro_jusn3u0p"
+}

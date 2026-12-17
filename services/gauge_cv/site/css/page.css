@@ -1,0 +1,560 @@
+/*
+ * Страница-журнал: шапка бланка, ярлыки листов у правого края, сетка листа, общие элементы.
+ * Сетка листа: [поле] var(--margin) | 12 колонок | [ярлыки] var(--tabs). Поле — колонка времени журнала:
+ * в нём номер листа и печатная строка бланка, сбоку от заголовка, а не над ним.
+ */
+
+/* ---------- шапка бланка ---------- */
+.gv-mast {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr) var(--tabs);
+  column-gap: var(--gutter);
+  align-items: center;
+  min-height: calc(var(--row) * 2);
+  border-bottom: 1px solid var(--ink);
+  box-shadow: 0 0.25rem 0 -0.1875rem var(--ink);
+  background: var(--paper);
+}
+.gv-mast__home {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: var(--s2);
+  color: var(--ink);
+}
+.gv-mast__mark {
+  width: 2rem;
+  height: 2rem;
+}
+.gv-mast__mark .arc { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.gv-mast__mark .tick { stroke: currentColor; stroke-width: 1.2; }
+.gv-mast__mark .needle { stroke: var(--red); stroke-width: 2; stroke-linecap: round; }
+.gv-mast__mark .hub { fill: currentColor; }
+.gv-mast__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  min-width: 0;
+}
+.gv-mast__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.gv-mast__form {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gv-mast__gh {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.75rem;
+  padding-inline: var(--s2);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-xs);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gv-mast__gh:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- ярлыки листов ---------- */
+.gv-tabs {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.gv-tabs__list {
+  display: grid;
+  gap: 0.25rem;
+}
+.gv-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 3rem;
+  width: var(--tabs);
+  padding-right: var(--s2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--ink-2);
+  text-decoration: none;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule-strong);
+  border-right: 0;
+  border-radius: 0.375rem 0 0 0.375rem;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.gv-tab__label {
+  position: absolute;
+  right: calc(100% + var(--s1));
+  top: 50%;
+  padding: 0.25rem var(--s1);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 0.25rem;
+  opacity: 0;
+  transform: translate3d(0.5rem, -50%, 0);
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.gv-tab:hover,
+.gv-tab:focus-visible {
+  transform: translateX(-0.375rem);
+  color: var(--ink);
+}
+.gv-tab:hover .gv-tab__label,
+.gv-tab:focus-visible .gv-tab__label {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+}
+.gv-tab[aria-current='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateX(-0.75rem);
+}
+
+/* ---------- лист ---------- */
+.gv-sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: [margin] var(--margin) [main] repeat(12, minmax(0, 1fr)) [tabs] var(--tabs);
+  column-gap: var(--gutter);
+  padding-block: var(--sheet-pad) var(--s10);
+  scroll-margin-top: 0;
+}
+.gv-sheet > * {
+  grid-column: main / tabs;
+  min-width: 0;
+}
+.gv-sheet__margin {
+  grid-column: margin;
+  grid-row: 1;
+  justify-self: end;
+  align-self: start;
+  display: grid;
+  justify-items: end;
+  gap: var(--s1);
+  padding: 0.625rem var(--s2) 0 0;
+  text-align: right;
+}
+.gv-sheet__no {
+  font-family: var(--font-mono);
+  font-stretch: 112.5%;
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--ink);
+}
+.gv-sheet__time {
+  font-family: var(--font-hand);
+  font-size: var(--fs-l);
+  line-height: 1;
+  color: var(--violet);
+  opacity: 0;
+  transform: translate3d(-0.25rem, 0, 0);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+.gv-sheet__time.is-written {
+  opacity: 1;
+  transform: none;
+}
+.gv-sheet__form {
+  max-width: calc(var(--margin) - var(--s2));
+  font-family: var(--font-mono);
+  font-stretch: 75%;
+  font-size: var(--fs-2xs);
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.gv-sheet__head {
+  grid-row: 1;
+  grid-column: main / span 11;
+  margin-bottom: var(--s8);
+}
+/* Заголовки листов стоят на разных вертикалях сетки: композиция листа меняется, поле — нет */
+.gv-sheet--reading .gv-sheet__head { grid-column: 6 / tabs; }
+.gv-sheet--pipeline .gv-sheet__head { grid-column: 4 / tabs; }
+.gv-sheet--architecture .gv-sheet__head { grid-column: 7 / tabs; }
+.gv-sheet--contact .gv-sheet__head { grid-column: 5 / tabs; }
+.gv-sheet--contact .gv-h2 { font-size: var(--fs-h1); max-width: 12ch; }
+/* Заголовок с явным переносом: каждая смысловая часть — своей строкой */
+.gv-h2__l { display: block; }
+/* «Протокол испытаний» — одной строкой: на узком экране кегль уменьшается по ширине колонки
+   (ширина строки ≈ 6,7 кегля, колонка = экран минус поле и ярлыки) */
+.gv-sheet--metrics .gv-h2 {
+  max-width: none;
+  white-space: nowrap;
+  font-size: min(var(--fs-h2), calc((100vw - 4.75rem) / 6.9));
+}
+
+/* Тело листа — подсетка на те же 12 колонок: модули ставят блоки по колонкам листа */
+.gv-sheet__body {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+@supports (grid-template-columns: subgrid) {
+  .gv-sheet__body {
+    grid-template-columns: subgrid;
+  }
+}
+.gv-sheet__body > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.gv-h2 {
+  font-family: var(--font-display);
+  font-weight: 850;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+/* Вывод листа под заголовком: то, что читатель уносит с листа, одна фраза — под маркером */
+.gv-lede {
+  max-width: 32ch;
+  margin-top: var(--s4);
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Маркер-выделитель проверяющего: полоса по нижней части строки, на переносе — своя на каждой строке.
+   Одна пометка на лист и только на бумаге: на вклейке маркер не виден и не нужен. */
+.gv-hl {
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+  border-radius: 0.125rem 0.375rem;
+  color: var(--ink);
+  background: linear-gradient(transparent 40%, var(--marker) 40%, var(--marker) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Графа бланка: главный вывод блока на светлой бумаге, подпись врезана в верхнюю линию рамки */
+.gv-box {
+  position: relative;
+  padding: var(--s4) var(--s4) var(--s3);
+  background: var(--paper-lift);
+  border: 1px solid var(--ink);
+  border-radius: 0.25rem;
+}
+.gv-box__legend {
+  position: absolute;
+  top: 0;
+  left: var(--s3);
+  transform: translateY(-50%);
+  padding: 0 var(--s1);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--ink);
+  /* над линией — бумага листа, под ней — бумага графы: подпись разрывает рамку */
+  background: linear-gradient(var(--paper) 50%, var(--paper-lift) 50%);
+}
+
+/* Подпись к листу — рукописная пометка на полях справа от заголовка */
+.gv-note {
+  font-family: var(--font-sans);
+  font-style: italic;
+  color: var(--ink-2);
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.gv-caption {
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.gv-label {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--ink-3);
+}
+
+/* ---------- штамп-кнопка и стрелка ---------- */
+.gv-stamp {
+  --mx: 0rem;
+  --my: 0rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 3.5rem;
+  padding: var(--s2) var(--s3);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 0.1875rem;
+  box-shadow: inset 0 0 0 0.25rem var(--ink), inset 0 0 0 calc(0.25rem + 1px) var(--paper);
+  transform: translate3d(var(--mx), var(--my), 0);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.gv-stamp:hover {
+  color: var(--paper);
+  background: var(--ink-press);
+  box-shadow: inset 0 0 0 0.25rem var(--ink-press), inset 0 0 0 calc(0.25rem + 1px) var(--paper);
+}
+.gv-stamp:active {
+  transform: translate3d(var(--mx), var(--my), 0) scale(0.97);
+}
+.gv-stamp .gv-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.gv-stamp__sub {
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 400;
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--plate-ink-2);
+}
+
+.gv-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 2.75rem;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--ink);
+}
+.gv-arrow-link .gv-icon {
+  transition: transform var(--dur-med) var(--ease-out);
+}
+.gv-arrow-link:hover .gv-icon {
+  transform: translateY(0.25rem);
+}
+
+/* ---------- отметки статуса: штамп и метка ---------- */
+.gv-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.5rem 0.125rem;
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-weight: 600;
+  font-size: var(--fs-2xs);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 0.1875rem double currentColor;
+  border-radius: 0.25rem;
+}
+.gv-mark--stamp {
+  transform: rotate(-3deg);
+}
+.gv-mark[data-tone='done'],
+.gv-mark[data-tone='normal'] { color: var(--ok); }
+.gv-mark[data-tone='partial'],
+.gv-mark[data-tone='warning'] { color: var(--warn); }
+.gv-mark[data-tone='alert'] { color: var(--red); }
+.gv-mark[data-tone='planned'] {
+  color: var(--ink-3);
+  border-style: dashed;
+  border-width: 1px;
+}
+.gv-mark[data-tone='measured'] { color: var(--ink); }
+.gv-mark[data-tone='calculated'] {
+  color: var(--warn);
+  border-style: dashed;
+  border-width: 1px;
+}
+
+/* ---------- вклеенная фотография ---------- */
+.gv-plate {
+  position: relative;
+  background: var(--plate);
+  color: var(--plate-ink);
+}
+
+/* ---------- футер ---------- */
+.gv-foot {
+  display: grid;
+  grid-template-columns: [margin] var(--margin) [main] repeat(12, minmax(0, 1fr)) [tabs] var(--tabs);
+  column-gap: var(--gutter);
+  padding-block: var(--s4) var(--s6);
+  border-top: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-2xs);
+  color: var(--ink-3);
+}
+.gv-foot__body {
+  grid-column: main / tabs;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s1) var(--s4);
+}
+.gv-foot a {
+  color: var(--ink-2);
+}
+
+/* ---------- узкие окна ---------- */
+@media (max-width: 1100px) {
+  :root {
+    --tabs: 0rem;
+  }
+  .gv-sheet__head,
+  .gv-sheet--reading .gv-sheet__head,
+  .gv-sheet--pipeline .gv-sheet__head,
+  .gv-sheet--architecture .gv-sheet__head,
+  .gv-sheet--contact .gv-sheet__head {
+    grid-column: main / tabs;
+  }
+}
+
+@media (max-width: 900px) {
+  /* ярлыки уходят вниз: полоса указателя по краю листа */
+  .gv-tabs {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    background: var(--paper);
+    border-top: 1px solid var(--ink);
+    padding: 0.25rem var(--s1) calc(0.25rem + env(safe-area-inset-bottom));
+  }
+  .gv-tabs__list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  .gv-tab {
+    width: auto;
+    height: 2.75rem;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: 0.25rem;
+  }
+  .gv-tab:hover,
+  .gv-tab:focus-visible,
+  .gv-tab[aria-current='true'] {
+    transform: none;
+  }
+  .gv-tab__label {
+    display: none;
+  }
+  .gv-foot {
+    padding-bottom: calc(var(--s12) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --margin: 2.75rem;
+    --gutter: 0.75rem;
+    --sheet-pad: 5rem;
+  }
+  .gv-sheet {
+    grid-template-columns: [margin] var(--margin) [main] repeat(4, minmax(0, 1fr)) [tabs] 0.5rem;
+    padding-bottom: var(--s10);
+  }
+  .gv-foot {
+    grid-template-columns: [margin] var(--margin) [main] repeat(4, minmax(0, 1fr)) [tabs] 0.5rem;
+  }
+  .gv-sheet__margin {
+    padding-right: 0.625rem;
+  }
+  .gv-sheet__no {
+    font-size: var(--fs-m);
+    font-stretch: 87.5%;
+  }
+  .gv-sheet__form {
+    display: none;
+  }
+  .gv-sheet__time {
+    font-size: var(--fs-xs);
+  }
+  .gv-sheet__head {
+    margin-bottom: var(--s5);
+  }
+  .gv-lede {
+    margin-top: var(--s3);
+    font-size: var(--fs-l);
+    line-height: 1.36;
+  }
+  .gv-box {
+    padding: var(--s4) var(--s3) var(--s3);
+  }
+  .gv-box__legend {
+    left: var(--s2);
+  }
+  .gv-mast__form {
+    display: none;
+  }
+  .gv-mast {
+    grid-template-columns: var(--margin) minmax(0, 1fr) 0.5rem;
+  }
+  .gv-mast__home {
+    margin-right: 0.375rem;
+  }
+  .gv-mast__gh span:not(.gv-visually-hidden) {
+    display: none;
+  }
+}

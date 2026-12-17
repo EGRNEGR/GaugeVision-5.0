@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><title>Интервал прогноза</title><rect x="0" y="0" width="1920" height="1080" fill="#E9EBE4"/>
+<rect x="0" y="32" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="64" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="96" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="128" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="160" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="192" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="224" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="256" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="288" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="320" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="352" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="384" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="416" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="448" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="480" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="512" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="544" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="576" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="608" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="640" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="672" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="704" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="736" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="768" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="800" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="832" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="864" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="896" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="928" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="960" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="992" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1024" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1056" width="1920" height="1" fill="#C7D1D3"/>
+<text x="81.818" y="473.399" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">Инженер видит,</text>
+<text x="81.818" y="576.667" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">что меняется</text>
+<text x="81.818" y="624.569" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">История, диагностика и оценка</text>
+<text x="81.818" y="658.171" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">времени до уставки дают инженеру</text>
+<text x="81.818" y="691.773" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">основание для проверки.</text>
+<rect x="860.797" y="266.954" width="977.385" height="546.076" fill="#ecede7"/>
+<rect x="860.797" y="266.954" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="860.797" y="812.02" width="977.385" height="1.01" fill="#a3b4c3"/>
+<g transform="translate(872.097 276.85) scale(1.0101026707548644 1.0101128193137312)"><svg viewBox="0 0 540 254" role="img" aria-label="Схема роста давления PI-102. История, прогноз, интервал и уставка." xmlns="http://www.w3.org/2000/svg" width="945.234375" height="424.75"><path d="M28 23V223H516 M28 123H516 M190 23V223" class="ed-chart-grid" fill="none" stroke="rgba(66, 104, 150, 0.42)" stroke-width="1px" stroke-dasharray="none" opacity="1" display="inline"></path><path d="M28 60H516" class="ed-chart-limit" fill="none" stroke="rgb(184, 50, 28)" stroke-width="2px" stroke-dasharray="7px, 5px" opacity="1" display="inline"></path><path d="M28 194L190 175" class="ed-chart-history" fill="none" stroke="rgb(23, 25, 28)" stroke-width="3px" stroke-dasharray="none" opacity="1" display="inline"></path><g class="ed-chart-forecast" style="" fill="rgb(0, 0, 0)" stroke="none" stroke-width="1px" stroke-dasharray="none" opacity="1" display="inline"><path d="M190 175L406.18 60L496 -17L496 44L452.62 60Z" class="ed-chart-band" fill="rgb(58, 44, 156)" stroke="none" stroke-width="1px" stroke-dasharray="none" opacity="0.15" display="inline"></path><path d="M190 175L496 26" class="ed-chart-estimate" fill="none" stroke="rgb(58, 44, 156)" stroke-width="3px" stroke-dasharray="6px, 4px" opacity="1" display="inline"></path><circle cx="427.24" cy="60" r="5" class="ed-chart-crossing" fill="rgb(58, 44, 156)" stroke="none" stroke-width="1px" stroke-dasharray="none" opacity="1" display="inline"></circle></g></svg></g>
+<text x="957.609" y="366.504" fill="#454b53" font-family="Sofia Sans" font-size="30.404" font-weight="400" letter-spacing="0">Уставка</text>
+<text x="957.609" y="533.73" fill="#454b53" font-family="Sofia Sans" font-size="30.404" font-weight="400" letter-spacing="0">История</text>
+<text x="1175.508" y="695.889" fill="#454b53" font-family="Sofia Sans" font-size="30.404" font-weight="400" letter-spacing="0">Сейчас</text>
+<text x="957.609" y="332.721" fill="#454b53" font-family="Sofia Sans" font-size="30.404" font-weight="400" letter-spacing="0">Давление, МПа</text>
+<text x="1487.999" y="579.338" fill="#454b53" font-family="Sofia Sans" font-size="30.404" font-weight="400" letter-spacing="0">Интервал прогноза</text>
+<text x="875.317" y="729.005" fill="#17191c" font-family="Sofia Sans" font-size="18.182" font-weight="700" letter-spacing="0">Если рост продолжится, возможен выход на уставку</text>
+<text x="875.317" y="751.868" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">PI-102. Схема по сценарию стендового дрейфа.</text>
+<text x="872.097" y="788.036" fill="#454b53" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">Информационное предупреждение</text>
+<rect x="1646.625" y="762.73" width="1.01" height="40.405" fill="#a3b4c3"/>
+<rect x="1646.625" y="762.73" width="180.256" height="1.01" fill="#a3b4c3"/>
+<rect x="1825.871" y="762.73" width="1.01" height="40.405" fill="#a3b4c3"/>
+<rect x="1646.625" y="802.124" width="180.256" height="1.01" fill="#a3b4c3"/>
+<text x="1661.856" y="788.421" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="660" letter-spacing="0">Вернуться к истории</text></svg>

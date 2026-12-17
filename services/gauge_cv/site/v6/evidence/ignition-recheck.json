@@ -1,0 +1,47 @@
+{
+  "source_sha256": "0443984fcf88c2d1e2e5736d94950bd468be76d5aa2b3d5bf81355f1a3d5f7d9",
+  "commit": "6482e703705fe16306c2136d414f466ccd0b719d",
+  "profile": "balanced",
+  "checks": {
+    "ignition_http": true,
+    "active_profile": "balanced",
+    "valid_readings": 8,
+    "slots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ignition_rows": {
+      "0": 14,
+      "1": 14,
+      "2": 14,
+      "3": 14,
+      "4": 14,
+      "5": 14,
+      "6": 14,
+      "7": 14
+    },
+    "heartbeat_points": 21,
+    "predictive_http": 200,
+    "optimizer_http": 200,
+    "docx_http": 200,
+    "md_http": 200,
+    "perspective_http": 200,
+    "perspective_snapshot_exit": 0,
+    "ids_slots_restored": true,
+    "history_preserved": true,
+    "ignition_link": {
+      "samples": 5,
+      "lost": true,
+      "restored": true,
+      "lost_after_s": 0.49,
+      "restored_after_s": 15.02
+    }
+  },
+  "status": "PASS"
+}

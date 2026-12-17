@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GaugeVision AI — Последняя ручная запись</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <main class="desk" aria-label="Презентация GaugeVision AI">
+    <div class="screen" id="screen"></div>
+    <nav class="controls" aria-label="Управление презентацией">
+      <a href="../index.html">Сайт</a>
+      <button type="button" id="prev">Назад</button>
+      <button type="button" id="next">Далее</button>
+      <output id="page" aria-live="polite"></output>
+      <button type="button" id="pause" aria-pressed="false">Пауза</button>
+      <button type="button" id="restart">Заново</button>
+      <button type="button" id="fullscreen">На весь экран</button>
+      <button type="button" id="reserve">Резерв</button>
+      <button type="button" id="notes" aria-pressed="false">Заметки</button>
+      <a href="https://127.0.0.1:8443/" target="_blank" rel="noopener">Локальный стенд</a>
+    </nav>
+    <aside class="notes" id="speaker" hidden aria-label="Заметки спикера"></aside>
+  </main>
+  <dialog id="backup" aria-labelledby="backup-title">
+    <form method="dialog"><button type="submit">Закрыть</button></form>
+    <h2 id="backup-title">Резервная демонстрация</h2>
+    <label for="reserve-source">Материал</label>
+    <select id="reserve-source">
+      <option value="hmi">Запись пульта 3.1</option>
+      <option value="shift">Иллюстрация рабочего обхода</option>
+    </select>
+    <video controls playsinline preload="metadata" id="reserve-video"></video>
+    <p id="reserve-label"></p>
+    <button type="button" id="reserve-fallback">Перейти к результатам</button>
+  </dialog>
+  <noscript><p>Откройте <a href="static.html">редактируемый комплект слайдов</a>.</p></noscript>
+  <script src="../js/content.js"></script>
+  <script src="../js/optimizer-core.js"></script>
+  <script src="slides.js"></script>
+  <script src="stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GaugeVision AI — Цифровые данные до модернизации</title>
+  <meta name="description" content="GaugeVision подключает подходящие стрелочные приборы к цифровому контуру. Одна камера может вести журнал целого щита.">
+  <meta name="theme-color" content="#E9EBE4">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/sofia-xcond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tweaks.css">
+  <link rel="stylesheet" href="css/marketing.css">
+</head>
+<body class="executive">
+  <a class="gv-skip" href="#gv-main">К содержанию</a>
+  <header class="ed-mast">
+    <div class="ed-mast-inner">
+      <a class="ed-brand" href="#panel" aria-label="GaugeVision AI — начало"><span class="ed-brand-mark" aria-hidden="true"></span>GaugeVision AI</a>
+      <nav aria-label="Разделы сайта">
+        <a href="#transition">Применение</a><a href="#economy">Экономика</a><a href="#regions">Регионы</a>
+      </nav>
+      <div class="ed-mast-actions">
+        <button class="ed-button ed-outline" type="button" data-start-show>Режим выступления</button>
+        <a class="ed-button ed-solid" href="#pilot">Пилот</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="gv-main">
+    <section class="ed-section ed-hero" id="panel" aria-labelledby="panel-title">
+      <div class="ed-spread ed-two ed-hero-layout">
+        <div class="ed-copy">
+          <h1 id="panel-title">Одна камера.<br>Целый щит.</h1>
+          <p class="ed-lead">GaugeVision превращает показания действующих стрелочных приборов в цифровые данные, пока предприятие готовит их плановую замену.</p>
+          <p class="ed-aside">От одного прибора — к целому измерительному щиту. У каждого прибора своя история. Потоки с разных камер работают независимо.</p>
+          <div class="ed-actions ed-reader-only"><a class="ed-button ed-solid" href="#film">Смотреть демонстрацию <span aria-hidden="true">↓</span></a><a class="ed-text-link" href="#pilot">Обсудить пилот</a></div>
+        </div>
+        <div data-demo="panel"></div>
+      </div>
+    </section>
+
+    <section class="ed-section ed-film-section" id="film" aria-labelledby="film-title">
+      <div class="ed-spread">
+        <div class="ed-section-head ed-film-heading"><h2 id="film-title">Весь щит в одном кадре</h2><p>От одной записи в журнале до восьми отдельных показаний в общем кадре.</p></div>
+        <div data-demo="film"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="evolution" aria-labelledby="evolution-title">
+      <div class="ed-spread">
+        <div class="ed-section-head"><h2 id="evolution-title">От одной стрелки к цифровому контуру</h2><p>Начали со считывания одного прибора. Теперь GaugeVision объединяет точки наблюдения, ведёт историю и помогает планировать замену оборудования.</p></div>
+        <div data-demo="evolution"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="accuracy" aria-labelledby="accuracy-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy"><h2 id="accuracy-title">Показание проходит проверку</h2><p class="ed-lead">Мы обучили собственные нейросети. Система сопоставляет контур стрелки, ключевые точки и геометрию шкалы. При расхождении она может отклонить значение.</p>
+          <div class="ed-callout"><strong>5,82% → 2,77%</strong><p>Средняя ошибка считывания снизилась более чем вдвое на контрольной фотоподвыборке Primary, в долях полной шкалы по принятым показаниям.</p></div>
+          <a class="ed-text-link ed-reader-only" href="engineering.html#vision-proof">Как сравнивали результаты</a>
+        </div>
+        <div data-demo="vision"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="transition" aria-labelledby="transition-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy"><h2 id="transition-title">Данные нужны до модернизации</h2><p class="ed-lead">Плановая замена стрелочных приборов может быть назначена на годы вперёд. GaugeVision позволяет начать наблюдение за действующими приборами уже сейчас.</p>
+          <p class="ed-aside">Предприятие получает историю между обходами. График замены можно сохранить, а очередность работ обосновать данными.</p>
+        </div>
+        <div id="applications" data-demo="transition"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="reliability" aria-labelledby="reliability-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy"><h2 id="reliability-title">Связь прервалась.<br>Измерения сохранились.</h2><p class="ed-lead">Изображения обрабатываются на площадке. При обрыве связи с диспетчерской узел сохраняет измерения и передаёт их после восстановления канала.</p>
+          <p class="ed-aside">У видеопотоков свой контроль свежести и переподключение. Очередь сохраняет измерения, которые локальный узел уже получил.</p>
+          <a class="ed-text-link ed-reader-only" href="engineering.html#integration-proof">Испытания связи и условия сети</a>
+        </div>
+        <div data-demo="queue"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="integration" aria-labelledby="integration-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy"><h2 id="integration-title">Показания в вашей диспетчерской</h2><p class="ed-lead">В одном пульте — приборы и состояние каналов. Данные можно передать в существующую диспетчерскую. Обмен с Ignition SCADA проверили на стенде.</p>
+          <ul class="ed-lines"><li>Доступ по ролям и журнал действий.</li><li>Обработка и история на инфраструктуре предприятия.</li></ul>
+          <a class="ed-text-link ed-reader-only" href="engineering.html#security-proof">Интеграция и защита данных</a>
+        </div>
+        <div data-demo="integration"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="analytics" aria-labelledby="analytics-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy"><h2 id="analytics-title">Инженер видит, что меняется</h2><p class="ed-lead">История показывает отклонения и скорость изменения параметра. Диагностика помогает понять, что проверить: обзор, прибор или режим работы участка.</p>
+          <p class="ed-aside">Если тенденция сохраняется, система оценивает время до уставки и показывает диапазон прогноза. Это подсказка инженеру.</p>
+          <a class="ed-text-link ed-reader-only" href="engineering.html#analytics-proof">Как проверяли диагностику и прогноз</a>
+        </div>
+        <div data-demo="analytics"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="economy" aria-labelledby="economy-title">
+      <div class="ed-spread">
+        <div class="ed-section-head"><h2 id="economy-title">Что даёт переходный период</h2><p>Сравните затраты запуска и сопровождения с ценностью времени, которое можно высвободить до плановой замены.</p></div>
+        <div data-demo="economy"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="modernization" aria-labelledby="modernization-title">
+      <div class="ed-spread">
+        <div class="ed-section-head"><h2 id="modernization-title">Назовите бюджет. Получите план.</h2><p>Выберите сумму. GaugeVision подберёт работы с учётом приоритетов, обязательных замен и зависимостей.</p></div>
+        <div data-demo="budget"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="spec" aria-labelledby="spec-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy"><h2 id="spec-title">Решение становится техническим заданием</h2><p class="ed-lead">Перечень замен, требования к монтажу, интеграции и приёмке — в одном документе для обсуждения с инженерами.</p><a class="ed-text-link ed-reader-only" href="assets/docs/stand-spec.docx" download>Скачать пример со стенда, DOCX</a></div>
+        <div data-demo="document"></div>
+      </div>
+    </section>
+
+    <section class="ed-section" id="regions" aria-labelledby="regions-title">
+      <div class="ed-spread">
+        <div class="ed-section-head"><h2 id="regions-title">Где начать пилот</h2><p>В Ингушетии и Башкортостане разные задачи модернизации. Выбор первой точки зависит от роли участка, доступа к приборам и качества обзора.</p></div>
+        <div data-demo="regions"></div>
+      </div>
+    </section>
+
+    <section class="ed-section ed-pilot" id="pilot" aria-labelledby="pilot-title">
+      <div class="ed-spread ed-two">
+        <div class="ed-copy">
+          <h2 id="pilot-title">Начните с одного щита</h2>
+          <p class="ed-lead">Выберите периферийный участок. Вместе определим, какие данные нужны между обходами, и сверим их на пилоте.</p>
+          <div class="ed-actions">
+            <a class="ed-button ed-solid" href="pilot-brief.md" download>Скачать карточку пилота</a>
+            <a class="ed-button ed-outline ed-reader-only" href="https://github.com/EGRNEGR/GaugeVisionAI/issues/new?title=GaugeVision%20AI%20%E2%80%94%20%D0%BE%D0%B1%D1%81%D1%83%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%B8%D0%BB%D0%BE%D1%82%D0%B0" target="_blank" rel="noopener">Обсудить на GitHub</a>
+          </div>
+          <small class="ed-reader-only">Для первого обращения достаточно общего описания. Промышленные материалы передавайте по согласованному каналу.</small>
+        </div>
+        <ol class="ed-pilot-list"><li><strong>Выбрать участок</strong><span>Щит, контрольные шкалы и условия обзора.</span></li><li><strong>Настроить наблюдение</strong><span>Камера, калибровка и доступ к цифровой истории.</span></li><li><strong>Сверить результат</strong><span>Сравнить с контрольными показаниями и проверить передачу данных.</span></li><li><strong>Оценить следующий участок</strong><span>Оценить пользу для эксплуатации и стоимость масштабирования.</span></li></ol>
+      </div>
+    </section>
+  </main>
+  <footer class="ed-footer">
+    <div class="ed-mast-inner"><strong>GaugeVision AI</strong><a href="engineering.html">Результаты испытаний и условия пилота</a><a href="showcase/index.html">Интерактивная презентация</a><a href="#panel">В начало ↑</a></div>
+  </footer>
+  <aside id="gv-tweaks" aria-label="Настройки внешнего вида"></aside>
+  <nav class="ed-stage-nav" aria-label="Управление выступлением" hidden>
+    <button type="button" data-show-action="first" title="Home">Начало</button>
+    <button type="button" data-show-action="prev" title="Стрелка влево">Назад</button>
+    <output aria-live="polite"></output>
+    <button type="button" data-show-action="next" title="Стрелка вправо">Далее</button>
+    <button type="button" data-show-action="play" title="Пробел или P">Пуск / пауза</button>
+    <button type="button" data-show-action="replay" title="R">Заново</button>
+    <button type="button" data-show-action="full" title="F">На весь экран</button>
+    <button type="button" data-show-action="backup" title="B">Резерв</button>
+    <button type="button" data-show-action="exit" title="Escape">Выход</button>
+  </nav>
+  <dialog class="ed-backup" id="ed-backup" aria-labelledby="ed-backup-title">
+    <form method="dialog"><button type="submit" class="ed-button ed-outline">Закрыть</button></form>
+    <h2 id="ed-backup-title">Запись работы пульта</h2>
+    <video controls playsinline preload="none" poster="assets/img/hmi-31-panel.jpg" src="assets/video/hmi-3.1-capture.webm"></video>
+    <p>Запись интерфейса 3.1 на лабораторном щите. Продолжите выступление с инженерного результата.</p>
+    <button class="ed-button ed-solid" type="button" data-show-action="skip">Перейти к заданию</button>
+  </dialog>
+  <noscript><p class="ed-noscript">Интерактивные сцены требуют JavaScript. Откройте <a href="engineering.html">результаты испытаний</a> или <a href="pilot-brief.md">карточку пилота</a>.</p></noscript>
+  <script src="js/content.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/optimizer-core.js"></script>
+  <script src="js/tweaks.js"></script>
+  <script src="js/media.js"></script>
+  <script src="js/marketing-model.js"></script>
+  <script src="js/marketing-scenes.js"></script>
+  <script src="js/marketing-show.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "source_sha256": "7ec5977c956181cd3d55044a270c8327aef76922f32d32e6adf312467cec0d26",
+  "commit": "e34c6e4f86736b1c514e1b049836c4da910380ca",
+  "manifest_sha256": "e545afe8866da0e4fcab8e1323b0abb1d48c8bf1a7999fd7348989affb962465",
+  "scope": "Retrospective research recipes, not a new independent holdout",
+  "subsets": {
+    "primary": {
+      "legacy_v8": {
+        "n": 315,
+        "valid_n": 210,
+        "valid_pct": 66.67,
+        "loc_pct": 79.05,
+        "mae_pct": 5.82,
+        "p95_pct": 32.71,
+        "gross_n": 24,
+        "gross_pct": 11.43
+      },
+      "v31_prec_newdet": {
+        "n": 315,
+        "valid_n": 267,
+        "valid_pct": 84.76,
+        "loc_pct": 82.54,
+        "mae_pct": 2.77,
+        "p95_pct": 7.09,
+        "gross_n": 10,
+        "gross_pct": 3.75
+      }
+    },
+    "final": {
+      "legacy_v8": {
+        "n": 985,
+        "valid_n": 726,
+        "valid_pct": 73.71,
+        "loc_pct": 89.14,
+        "mae_pct": 5.12,
+        "p95_pct": 31.79,
+        "gross_n": 89,
+        "gross_pct": 12.26
+      },
+      "v31_prec_newdet": {
+        "n": 985,
+        "valid_n": 877,
+        "valid_pct": 89.04,
+        "loc_pct": 89.75,
+        "mae_pct": 2.62,
+        "p95_pct": 4.83,
+        "gross_n": 20,
+        "gross_pct": 2.28
+      }
+    }
+  }
+}

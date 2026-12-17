@@ -1,0 +1,206 @@
+{
+ "host": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+ "cpu_count": 16,
+ "cv2": "5.0.0",
+ "cv2_threads": 16,
+ "results": [
+  {
+   "frame": "640x480",
+   "n": 300,
+   "quality_analyze_ms": {
+    "p50": 2.120900000591064,
+    "p95": 3.000395004710299,
+    "p99": 3.4266130036121463
+   },
+   "motion_wakeup_ms": {
+    "p50": 1.6245000006165355,
+    "p95": 2.186689998052316,
+    "p99": 2.6468249988829484
+   },
+   "health_counts": {
+    "ONLINE": 300,
+    "DEGRADED": 0,
+    "OFFLINE": 0
+   },
+   "flags_digest": [
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     105.8,
+     2309.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     105.8,
+     2204.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     105.8,
+     2239.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     105.8,
+     2332.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     105.8,
+     2312.0
+    ]
+   ]
+  },
+  {
+   "frame": "1280x720",
+   "n": 300,
+   "quality_analyze_ms": {
+    "p50": 3.0970499974500854,
+    "p95": 3.748050002832315,
+    "p99": 4.075170003561652
+   },
+   "motion_wakeup_ms": {
+    "p50": 4.610300002241274,
+    "p95": 5.221099998379941,
+    "p99": 5.668737994565163
+   },
+   "health_counts": {
+    "ONLINE": 300,
+    "DEGRADED": 0,
+    "OFFLINE": 0
+   },
+   "flags_digest": [
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.5,
+     1542.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.5,
+     1395.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.5,
+     1438.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.6,
+     1598.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.6,
+     1532.0
+    ]
+   ]
+  },
+  {
+   "frame": "1920x1080",
+   "n": 300,
+   "quality_analyze_ms": {
+    "p50": 4.749150000861846,
+    "p95": 5.530979999457486,
+    "p99": 6.085631000532883
+   },
+   "motion_wakeup_ms": {
+    "p50": 3.537950004101731,
+    "p95": 4.186344999834546,
+    "p99": 4.4853830026841
+   },
+   "health_counts": {
+    "ONLINE": 300,
+    "DEGRADED": 0,
+    "OFFLINE": 0
+   },
+   "flags_digest": [
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.7,
+     1171.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.7,
+     988.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.7,
+     1059.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.7,
+     1195.0
+    ],
+    [
+     false,
+     false,
+     false,
+     false,
+     false,
+     87.7,
+     1092.0
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+<!--
+  GaugeVision AI — шаблон конфигурации обёртки службы WinSW v2/v3 (https://github.com/winsw/winsw).
+  Подготовка без установки: файл и gaugevision-service.exe (переименованный WinSW из комплекта поставки,
+  с проверкой SHA-256 по документу поставки) кладутся в каталог deploy\windows установленной копии.
+  Установка выполняется администратором объекта по регламенту ввода в эксплуатацию:
+      gaugevision-service.exe install   (затем: sc.exe config GaugeVisionAI obj= "NT SERVICE\GaugeVisionAI")
+  Каталоги data\ и certs\ — права на запись только учётной записи службы; файл секретов — только чтение ей же.
+-->
+<service>
+  <id>GaugeVisionAI</id>
+  <name>GaugeVision AI</name>
+  <description>Оцифровка стрелочных приборов КИПиА (HTTPS-пульт, Modbus TCP read-only, Store-and-Forward)</description>
+  <executable>powershell.exe</executable>
+  <arguments>-NoProfile -ExecutionPolicy Bypass -File "%BASE%\run_service.ps1" -Profile industrial -SecretsFile "D:\GaugeVision\secrets\gaugevision.env"</arguments>
+  <workingdirectory>%BASE%\..\..</workingdirectory>
+  <startmode>Automatic</startmode>
+  <delayedAutoStart>true</delayedAutoStart>
+  <!-- Ограниченное завершение (<5 с): параллельный stop_all потоков (<=3 с) и отмена futures пулов -->
+  <stoptimeout>20 sec</stoptimeout>
+  <!-- RTO: перезапуск через 10 с после аварийного завершения; Store-and-Forward досылает буфер после старта -->
+  <onfailure action="restart" delay="10 sec"/>
+  <onfailure action="restart" delay="30 sec"/>
+  <onfailure action="none"/>
+  <resetfailure>1 hour</resetfailure>
+  <log mode="roll-by-size">
+    <sizeThreshold>10240</sizeThreshold>
+    <keepFiles>8</keepFiles>
+  </log>
+</service>

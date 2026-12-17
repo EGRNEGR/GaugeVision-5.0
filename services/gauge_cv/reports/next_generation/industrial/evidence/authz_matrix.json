@@ -1,0 +1,836 @@
+{
+ "routes": 83,
+ "unexpected_public": [],
+ "matrix": [
+  {
+   "method": "GET",
+   "path": "/index.html",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/capture.html",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/capture",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/favicon.ico",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "anonymous": 422,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "POST",
+   "path": "/api/auth/logout",
+   "anonymous": 200,
+   "operator": "skipped",
+   "engineer": "skipped",
+   "admin": "skipped",
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/auth/me",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/auth/users",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 200,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/auth/audit",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 200,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/meta",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/health",
+   "anonymous": 200,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/vision/status",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/vision/models",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/vision/profile",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 422,
+   "admin": 422,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cert.pem",
+   "anonymous": 404,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "public",
+   "public_allowed": true
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/instruments",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/instruments/{inst_id}/history",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/instruments/{inst_id}/export.csv",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/instruments/{inst_id}/trend",
+   "anonymous": 401,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/sources/{source_id}/instruments",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/sources/{source_id}/instruments/detect",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/sources/{source_id}/instruments",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 422,
+   "admin": 422,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/instruments/{inst_id}",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/instruments/{inst_id}",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 404,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/cameras",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 422,
+   "admin": 422,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras/{cam_id}",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/cameras/{cam_id}",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/cameras/{cam_id}",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 404,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/cameras/{cam_id}/restart",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/cameras/{cam_id}/redetect",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras/{cam_id}/frame.jpg",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras/{cam_id}/mjpeg",
+   "anonymous": 401,
+   "operator": "stream",
+   "engineer": "stream",
+   "admin": "stream",
+   "class": "stream",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras/{cam_id}/history",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras/{cam_id}/trend",
+   "anonymous": 401,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/events",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/events/{ev_id}/frame.jpg",
+   "anonymous": 401,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/events/{ev_id}/ack",
+   "anonymous": 401,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/cameras/{cam_id}/history",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 404,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/instruments/{inst_id}/history",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 404,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/cameras/{cam_id}/export.csv",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/demo/state",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/demo/scenarios",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/demo/scenario",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 422,
+   "admin": 422,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/demo/runs",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/demo/runs/start",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/demo/runs/stop",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/demo/runs/{run_id}/readings",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/demo/runs/{run_id}/export.csv",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/phone/session",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 200,
+   "admin": 200,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/alarms/ack",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/discover",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 200,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/events/stream",
+   "anonymous": 401,
+   "operator": "stream",
+   "engineer": "stream",
+   "admin": "stream",
+   "class": "stream",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/architecture/status",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/architecture/streams",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/architecture/streams/{stream_id}/frame.jpg",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/architecture/outage",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 422,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/architecture/degrade",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 422,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/architecture/store-forward",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/architecture/store-forward/flush",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 200,
+   "admin": 200,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/scada/status",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/architecture/modbus/freeze",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 403,
+   "admin": 422,
+   "class": "admin",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/scada/modbus/registers",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/scada/mqtt/messages",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/dispatch/overview",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/dispatch/instrument/{inst_id}",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/predictive/overview",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/predictive/instrument/{inst_id}",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/predictive/history/{inst_id}",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/passports",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/passports/{inst_id}",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 404,
+   "admin": 404,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/optimizer/solve",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 200,
+   "admin": 200,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/optimizer/plans",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 422,
+   "admin": 422,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/optimizer/plans",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/optimizer/plans/{plan_id}",
+   "anonymous": 401,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/dispatch/incidents",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/dispatch/evidence/{inst_id}/frame.jpg",
+   "anonymous": 401,
+   "operator": 404,
+   "engineer": 404,
+   "admin": 404,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/specs/catalog",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/specs/auto",
+   "anonymous": 401,
+   "operator": 200,
+   "engineer": 200,
+   "admin": 200,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "GET",
+   "path": "/api/specs/auto/{trigger_id}/download",
+   "anonymous": 401,
+   "operator": 422,
+   "engineer": 422,
+   "admin": 422,
+   "class": "operator+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/specs/preview",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 200,
+   "admin": 200,
+   "class": "engineer+",
+   "public_allowed": false
+  },
+  {
+   "method": "POST",
+   "path": "/api/specs/generate",
+   "anonymous": 401,
+   "operator": 403,
+   "engineer": 200,
+   "admin": 200,
+   "class": "engineer+",
+   "public_allowed": false
+  }
+ ]
+}

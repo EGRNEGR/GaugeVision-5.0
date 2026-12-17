@@ -1,0 +1,57 @@
+{
+  "source_sha256": "b4f1c1ada2e031f224e3fc0accdbdd950907f9b20735ad01b1a2c58cea8d276a",
+  "commit": "7345f9dfb521d7736da281a865524cc3a0e1ae5a",
+  "profile": "balanced",
+  "device_requested": "cpu",
+  "video_sources": 2,
+  "duration_s": 3608.8,
+  "samples_n": 355,
+  "health_api_ms": {
+    "n": 3564,
+    "errors": 0,
+    "p50": 2.23,
+    "p95": 10.16,
+    "p99": 18.46,
+    "max": 507.91
+  },
+  "rtsp_configured": false,
+  "mqtt_enabled": false,
+  "fault_injections_outage": 5,
+  "outages": [
+    {
+      "start_s": 604.82,
+      "released_s": 625.71,
+      "drained_s": 635.78
+    },
+    {
+      "start_s": 1213.79,
+      "released_s": 1234.19,
+      "drained_s": 1244.36
+    },
+    {
+      "start_s": 1823.32,
+      "released_s": 1844.31,
+      "drained_s": 1854.37
+    },
+    {
+      "start_s": 2425.46,
+      "released_s": 2446.12,
+      "drained_s": 2456.17
+    },
+    {
+      "start_s": 3026.44,
+      "released_s": 3046.55,
+      "drained_s": 3058.27
+    }
+  ],
+  "peak_pending_count": 46,
+  "server_errors": 0,
+  "source_count": 2,
+  "instrument_count": 16,
+  "delivery": {
+    "pending_count": 0,
+    "delivered_total": 12473,
+    "last_seq_id": 12473,
+    "queue_overflow": false
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "evidence": "..\\..\\_bench\\out\\soak_smoke_c2",
+  "commit": "412dc2f88460831ea5dd68c733253b116f874133",
+  "duration_min": 3.21,
+  "outages": [
+    {
+      "start_s": 40.23,
+      "released_s": 61.64,
+      "drained_s": 81.78
+    },
+    {
+      "start_s": 124.29,
+      "released_s": 145.51,
+      "drained_s": 145.57
+    }
+  ],
+  "stages": {
+    "created_in_queue": 827,
+    "id_range_last": 827,
+    "absent_from_queue_table": 0,
+    "marked_sent_after_puback": 827,
+    "still_pending": 0,
+    "received_unique": 743,
+    "received_duplicates": 0,
+    "received_not_in_queue": 0
+  },
+  "missing_total": 84,
+  "missing_by_class": {
+    "acked_before_subscriber_ready": {
+      "n": 84,
+      "ranges": [
+        [
+          556,
+          639
+        ]
+      ]
+    },
+    "boundary_batch": {
+      "n": 0,
+      "ranges": []
+    },
+    "acked_with_subscriber": {
+      "n": 0,
+      "ranges": []
+    },
+    "not_sent": {
+      "n": 0,
+      "ranges": []
+    }
+  },
+  "not_sent_created_s": [],
+  "broker_restarts": [
+    {
+      "epoch": 1,
+      "bind_s": 61.472,
+      "tcp_connections_s": [
+        61.637,
+        61.637,
+        61.857
+      ],
+      "app_first_puback_s": 61.871,
+      "subscriber_first_rx_s": 61.86,
+      "app_before_subscriber": false,
+      "lead_s": -0.011,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 2,
+      "bind_s": 145.255,
+      "tcp_connections_s": [
+        145.444,
+        145.491,
+        145.677
+      ],
+      "app_first_puback_s": 145.458,
+      "subscriber_first_rx_s": 146.686,
+      "app_before_subscriber": true,
+      "lead_s": 1.227,
+      "lost_ids": [
+        [
+          556,
+          639
+        ]
+      ],
+      "lost_n": 84
+    }
+  ],
+  "harness_summary": {
+    "receipts_with_seq": 743,
+    "unique_receipts": 743,
+    "first_seq": 1,
+    "last_seq": 827,
+    "sent_database_rows_in_observed_range": 827,
+    "missing_database_rows_in_observed_range": 84,
+    "seq_gaps_in_observed_range": 84
+  }
+}

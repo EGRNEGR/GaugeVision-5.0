@@ -1,0 +1,303 @@
+{
+ "cams": 16,
+ "seconds": 25.0,
+ "readings": {
+  "6e6c8fa2": 6,
+  "03521cdb": 6,
+  "efb62672": 6,
+  "dc2d1103": 6,
+  "39a8450f": 6,
+  "81062d47": 6,
+  "0413a9ef": 6,
+  "ac185e0b": 6,
+  "6eb4cf0c": 6,
+  "aa0999b8": 6,
+  "e03c9b91": 5,
+  "918cfe5f": 6,
+  "e7857320": 5,
+  "a5d778a7": 5,
+  "41002b12": 5,
+  "49171fb4": 6
+ },
+ "process_ms": {
+  "6e6c8fa2": [
+   418.7,
+   7.6,
+   10.6,
+   456.2,
+   471.2,
+   347.2
+  ],
+  "03521cdb": [
+   2259.9,
+   12.8,
+   22.3,
+   2278.3,
+   2386.8,
+   2210.0
+  ],
+  "efb62672": [
+   482.3,
+   48.9,
+   49.5,
+   56.1,
+   85.9,
+   44.5
+  ],
+  "dc2d1103": [
+   663.2,
+   69.8,
+   71.2,
+   51.4,
+   60.6,
+   61.5
+  ],
+  "39a8450f": [
+   653.7,
+   44.2,
+   51.8,
+   55.0,
+   50.1,
+   42.6
+  ],
+  "81062d47": [
+   4210.2,
+   7.9,
+   10.0,
+   4467.1,
+   14.6,
+   85.4
+  ],
+  "0413a9ef": [
+   737.2,
+   58.6,
+   52.1,
+   51.5,
+   56.9,
+   43.4
+  ],
+  "ac185e0b": [
+   450.1,
+   75.8,
+   12.4,
+   102.0,
+   68.9,
+   11.1
+  ],
+  "6eb4cf0c": [
+   1156.2,
+   12.1,
+   18.3,
+   1161.8,
+   67.1,
+   62.2
+  ],
+  "aa0999b8": [
+   3145.1,
+   14.9,
+   14.0,
+   3281.4,
+   3263.4,
+   3226.9
+  ],
+  "e03c9b91": [
+   3631.0,
+   7.2,
+   11.7,
+   3663.0,
+   3410.0
+  ],
+  "918cfe5f": [
+   229.9,
+   56.8,
+   51.1,
+   43.3,
+   41.7,
+   47.9
+  ],
+  "e7857320": [
+   2855.5,
+   15.8,
+   21.4,
+   2963.2,
+   2982.5
+  ],
+  "a5d778a7": [
+   1494.2,
+   91.3,
+   61.5,
+   90.4,
+   77.1
+  ],
+  "41002b12": [
+   917.8,
+   121.2,
+   66.9,
+   83.6,
+   87.3
+  ],
+  "49171fb4": [
+   288.9,
+   52.3,
+   54.7,
+   38.7,
+   36.3,
+   43.8
+  ]
+ },
+ "adaptive_modes": {
+  "6e6c8fa2": {
+   "event_burst": 73,
+   "eco_idle": 52
+  },
+  "03521cdb": {
+   "event_burst": 36,
+   "eco_idle": 89
+  },
+  "efb62672": {
+   "event_burst": 71,
+   "eco_idle": 54
+  },
+  "dc2d1103": {
+   "event_burst": 55,
+   "eco_idle": 70
+  },
+  "39a8450f": {
+   "event_burst": 71,
+   "eco_idle": 54
+  },
+  "81062d47": {
+   "event_burst": 54,
+   "eco_idle": 71
+  },
+  "0413a9ef": {
+   "event_burst": 72,
+   "eco_idle": 53
+  },
+  "ac185e0b": {
+   "event_burst": 125
+  },
+  "6eb4cf0c": {
+   "event_burst": 125
+  },
+  "aa0999b8": {
+   "event_burst": 52,
+   "eco_idle": 73
+  },
+  "e03c9b91": {
+   "event_burst": 70,
+   "eco_idle": 55
+  },
+  "918cfe5f": {
+   "event_burst": 55,
+   "eco_idle": 70
+  },
+  "e7857320": {
+   "event_burst": 70,
+   "eco_idle": 55
+  },
+  "a5d778a7": {
+   "event_burst": 125
+  },
+  "41002b12": {
+   "event_burst": 95,
+   "eco_idle": 30
+  },
+  "49171fb4": {
+   "event_burst": 70,
+   "eco_idle": 55
+  }
+ },
+ "executor_queue_len": {
+  "max": 14,
+  "mean": 13.82
+ },
+ "top_frames": {
+  "vision": [
+   [
+    "vision.py:_circle_candidates:438 -> vision.py:_circle_candidates",
+    1987
+   ],
+   [
+    "vision.py:_needle_angle_hough:796 -> vision.py:_needle_angle_hough",
+    49
+   ],
+   [
+    "vision.py:yolo_gauge_boxes:254 -> conv.py:_conv_forward",
+    15
+   ],
+   [
+    "vision.py:needle_masks:718 -> vision.py:needle_masks",
+    13
+   ],
+   [
+    "vision.py:needle_masks:712 -> vision.py:needle_masks",
+    11
+   ],
+   [
+    "vision.py:_prep_gray:373 -> vision.py:_prep_gray",
+    8
+   ],
+   [
+    "vision.py:normalize_dial:360 -> vision.py:normalize_dial",
+    8
+   ],
+   [
+    "main.py:_run_pipeline:1463 -> main.py:_run_pipeline",
+    8
+   ],
+   [
+    "vision.py:scale_arc_evidence:918 -> vision.py:scale_arc_evidence",
+    5
+   ],
+   [
+    "vision.py:_needle_angle_moment:782 -> vision.py:_needle_angle_moment",
+    4
+   ],
+   [
+    "vision.py:_needle_angle_moment:789 -> vision.py:_needle_angle_moment",
+    4
+   ],
+   [
+    "streamer.py:encode_jpeg:121 -> streamer.py:encode_jpeg",
+    3
+   ]
+  ],
+  "capture": [
+   [
+    "stream_manager.py:_run:887 -> threading.py:wait",
+    16949
+   ],
+   [
+    "stream_manager.py:_run:887 -> stream_manager.py:_run",
+    268
+   ],
+   [
+    "stream_manager.py:_run:873 -> stream_manager.py:_run",
+    230
+   ],
+   [
+    "stream_manager.py:_run:873 -> threading.py:wait",
+    155
+   ],
+   [
+    "stream_manager.py:_run:876 -> stream_manager.py:_run",
+    12
+   ],
+   [
+    "stream_manager.py:_run:876 -> threading.py:wait",
+    2
+   ]
+  ],
+  "loop": [
+   [
+    "windows_events.py:_poll",
+    1097
+   ],
+   [
+    "windows_events.py:recv",
+    4
+   ]
+  ]
+ }
+}

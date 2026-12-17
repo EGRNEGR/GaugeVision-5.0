@@ -1,0 +1,41 @@
+{
+  "schema": "gv.dataset_registry/1",
+  "datasets": {
+    "db31_fixture@1": {
+      "name": "db31_fixture",
+      "version": "1",
+      "manifest_sha256": "5fa406254023efaa32d58fec97f04b58b08641ee0aa354e4ae5ba67235aae5f9",
+      "role": "dev",
+      "sealed": false,
+      "custodian": null,
+      "n_items": 3846,
+      "uses": [],
+      "notes": "Синтетическая БД, созданная кодом 3.1 (142f540); для проверки миграций, не для оценки CV."
+    }
+  },
+  "declared_unregistered": [
+    {
+      "name": "MeterFL dev / GaugeVision Synthetic / Analog-Gauge-Meter-1",
+      "role": "historical",
+      "status": "манифест не зафиксирован",
+      "source": "models/registry.json (data_sources)",
+      "note": "использованы при обучении моделей 3.0/3.1; независимыми не считаются"
+    },
+    {
+      "name": "IGVD (клипы)",
+      "role": "historical",
+      "status": "манифест не зафиксирован в ветке architecture",
+      "source": "reports/ Sol",
+      "note": "использован для настройки и оценки в CV-02; три клипа одного/схожих приборов; независимым не считается"
+    },
+    {
+      "name": "SKAB, MetroPT (аналитика)",
+      "role": "historical",
+      "status": "ведёт mathematical-research",
+      "note": "публичные наборы; роли и манифесты — в отчётах ветки analytics"
+    }
+  ],
+  "independent_sealed": [],
+  "custodian": null,
+  "custodian_status": "BLOCKED: хранитель данных не назначен оркестратором/пользователем; запечатанного независимого набора нет"
+}

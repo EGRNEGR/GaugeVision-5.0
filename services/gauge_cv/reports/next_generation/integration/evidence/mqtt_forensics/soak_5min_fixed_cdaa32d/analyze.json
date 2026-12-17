@@ -1,0 +1,151 @@
+{
+  "evidence": "..\\reliability-runs\\out\\soak_5min_fixed",
+  "commit": "cdaa32dd8e027e23bfefd0d8cdbd4d9ecf4fad4c",
+  "duration_min": 5.0,
+  "outages": [
+    {
+      "start_s": 40.48,
+      "released_s": 64.44,
+      "subscriber_ready_after_bind_s": -0.011,
+      "gate_open_after_bind_s": 0.025,
+      "drained_s": 74.67
+    },
+    {
+      "start_s": 115.7,
+      "released_s": 139.67,
+      "subscriber_ready_after_bind_s": 0.144,
+      "gate_open_after_bind_s": 0.236,
+      "drained_s": 149.81
+    },
+    {
+      "start_s": 192.31,
+      "released_s": 214.79,
+      "subscriber_ready_after_bind_s": 0.099,
+      "gate_open_after_bind_s": 0.185,
+      "drained_s": 224.96
+    },
+    {
+      "start_s": 266.55,
+      "released_s": 290.1,
+      "subscriber_ready_after_bind_s": -0.012,
+      "gate_open_after_bind_s": 0.063
+    }
+  ],
+  "stages": {
+    "created_in_queue": 1153,
+    "id_range_last": 1153,
+    "absent_from_queue_table": 0,
+    "marked_sent_after_puback": 1153,
+    "still_pending": 0,
+    "received_unique": 1153,
+    "received_duplicates": 0,
+    "received_not_in_queue": 0
+  },
+  "missing_total": 0,
+  "missing_by_class": {
+    "acked_before_subscriber_ready": {
+      "n": 0,
+      "ranges": []
+    },
+    "boundary_batch": {
+      "n": 0,
+      "ranges": []
+    },
+    "acked_with_subscriber": {
+      "n": 0,
+      "ranges": []
+    },
+    "not_sent": {
+      "n": 0,
+      "ranges": []
+    }
+  },
+  "not_sent_created_s": [],
+  "broker_restarts": [
+    {
+      "epoch": 1,
+      "bind_s": 64.307,
+      "tcp_connections_s": [
+        64.4,
+        64.417,
+        65.07
+      ],
+      "app_first_puback_s": 71.559,
+      "subscriber_first_rx_s": 71.515,
+      "app_before_subscriber": false,
+      "lead_s": -0.044,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 2,
+      "bind_s": 139.176,
+      "tcp_connections_s": [
+        139.434,
+        139.574,
+        143.541
+      ],
+      "app_first_puback_s": 145.883,
+      "subscriber_first_rx_s": 145.834,
+      "app_before_subscriber": false,
+      "lead_s": -0.048,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 3,
+      "bind_s": 214.337,
+      "tcp_connections_s": [
+        214.601,
+        214.694,
+        221.872
+      ],
+      "app_first_puback_s": 222.296,
+      "subscriber_first_rx_s": 222.23,
+      "app_before_subscriber": false,
+      "lead_s": -0.065,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 4,
+      "bind_s": 289.708,
+      "tcp_connections_s": [
+        289.909,
+        290.018,
+        290.034,
+        298.33
+      ],
+      "app_first_puback_s": 298.388,
+      "subscriber_first_rx_s": 298.338,
+      "app_before_subscriber": false,
+      "lead_s": -0.05,
+      "lost_ids": [],
+      "lost_n": 0
+    }
+  ],
+  "harness_summary": {
+    "receipts_with_seq": 1153,
+    "unique_receipts": 1153,
+    "first_seq": 1,
+    "last_seq": 1153,
+    "sent_database_rows_in_observed_range": 1153,
+    "missing_database_rows_in_observed_range": 0,
+    "seq_gaps_in_observed_range": 0,
+    "sent_rows_at_drain": 1153,
+    "received_of_sent_at_drain": 1153,
+    "missing_of_sent_at_drain": 0,
+    "missing_ids_head": [],
+    "duplicate_receipts": 0,
+    "missing_by_class": {
+      "acked_while_subscriber_absent": 0,
+      "acked_while_subscribed": 0,
+      "no_wire_puback": 0
+    },
+    "wire_published_ids": 1153,
+    "wire_puback_ids": 1153,
+    "wire_republished_ids": 0,
+    "subscriber_subscriptions": 5,
+    "gate": "subscriber_ready"
+  }
+}

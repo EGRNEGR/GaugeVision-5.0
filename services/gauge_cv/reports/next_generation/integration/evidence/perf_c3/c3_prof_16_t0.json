@@ -1,0 +1,106 @@
+{
+ "args": {
+  "repo": "C:/Hakatons/GaugeVision AI/Research/ng-v4/_bench/candidate",
+  "cams": 16,
+  "cv_threads": 0,
+  "warmup": 12.0,
+  "window": 30.0,
+  "profile": "legacy",
+  "out": "out/c3_prof_16_t0.json"
+ },
+ "info": {
+  "cv2": "5.0.0",
+  "cv2_threads_before_run": 16,
+  "cv2_cpus": 16,
+  "env": {
+   "OPENCV_FFMPEG_CAPTURE_OPTIONS": "rtsp_transport;tcp|stimeout;5000000"
+  },
+  "parallel_line": [
+   "Parallel framework:            Concurrency"
+  ],
+  "torch_threads": 16,
+  "torch": "2.14.1+cu130",
+  "vision_workers": 2
+ },
+ "bench": {
+  "cameras": 16,
+  "instruments": 16,
+  "window_s": 30.0,
+  "readings_per_cam_per_s": {
+   "mean": 0.07,
+   "min": 0.03,
+   "max": 0.1
+  },
+  "throughput_readings_per_s": 1.1,
+  "valid_share": 0.531,
+  "reading_age_s": {
+   "p50": 14.4,
+   "p95": 32.85
+  },
+  "loop_lag_ms": {
+   "n": 116,
+   "p50": 13.5,
+   "p95": 16.9,
+   "p99": 18.0,
+   "max": 19.4
+  },
+  "cpu_pct_of_one_core": 345.5,
+  "cpu_cores": 16,
+  "rss_max_mb": 1981
+ },
+ "hough": {
+  "n": 10,
+  "wall_s": {
+   "mean": 5.83,
+   "p50": 2.892,
+   "p95": 12.643,
+   "sum": 58.3
+  },
+  "thread_cpu_s": {
+   "mean": 5.4,
+   "p50": 2.484,
+   "sum": 54.0
+  },
+  "callers": [
+   [
+    "_circle_candidates<_find_dial_circle<_find_dial_opencv",
+    7
+   ],
+   [
+    "_circle_candidates<_find_dial_circle<_combine_dial_candidates",
+    3
+   ]
+  ],
+  "shapes": [
+   [
+    "(720, 1280)",
+    10
+   ]
+  ]
+ },
+ "detect": {
+  "n": 10,
+  "wall_s_sum": 61.0,
+  "yolo_s_sum": 1.1,
+  "yolo_bbox_found": 3,
+  "sources": [
+   [
+    "opencv",
+    7
+   ],
+   [
+    "yolo+ellipse",
+    3
+   ]
+  ],
+  "yolo_wall_p50": 0.098
+ },
+ "locate": {
+  "n": 36,
+  "triggered_detect": 10,
+  "triggered_with_miss_streak_ge3": 0,
+  "wall_s_sum": 61.0
+ },
+ "window_s": 30.0,
+ "vision_thread_capacity_s": 60.0
+}

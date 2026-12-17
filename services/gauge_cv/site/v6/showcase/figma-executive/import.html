@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Импорт GaugeVision AI</title>
+<style>
+  body { font: 14px system-ui; margin: 18px; color: #17191c; background: #e9ebe4; }
+  button { margin-top: 14px; padding: 6px 12px; }
+  p { line-height: 1.4; }
+</style>
+<h2>Презентация GaugeVision AI</h2>
+<p>Импорт добавит 13 слайдов в открытый файл Figma Slides. Выберите файл slides.json из этого пакета.</p>
+<label>Данные презентации <input type="file" id="file" accept=".json,application/json"></label>
+<button type="button" id="import" disabled>Создать слайды</button>
+<p id="status" role="status"></p>
+<script>
+const input = document.getElementById('file');
+const button = document.getElementById('import');
+const status = document.getElementById('status');
+input.onchange = () => { button.disabled = !input.files.length; status.textContent = ''; };
+button.onclick = async () => {
+  button.disabled = true;
+  status.textContent = 'Читаю пакет…';
+  try {
+    const data = JSON.parse(await input.files[0].text());
+    if (data.schema !== 'gaugevision-executive/1' || !Array.isArray(data.slides) || data.slides.length !== 13) {
+      throw new Error('Выберите slides.json из пакета GaugeVision AI.');
+    }
+    parent.postMessage({pluginMessage: {type: 'import', data}}, '*');
+  } catch (error) {
+    status.textContent = error.message;
+    button.disabled = false;
+  }
+};
+onmessage = ({data}) => {
+  if (!data.pluginMessage) return;
+  status.textContent = data.pluginMessage.text;
+  button.disabled = !data.pluginMessage.error;
+};
+</script>
+</html>

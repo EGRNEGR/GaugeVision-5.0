@@ -1,0 +1,10 @@
+{
+  "rows": 2000000,
+  "db_mb_before": 407.0,
+  "migrate_total_s": 65.16,
+  "user_version": 4,
+  "backup_mb": 407.0,
+  "backup_integrity": "ok",
+  "readings_after": 2000000,
+  "consistency_problems": []
+}

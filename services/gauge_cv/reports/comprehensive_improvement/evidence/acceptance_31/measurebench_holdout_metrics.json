@@ -1,0 +1,426 @@
+{
+  "commit": "6482e703705fe16306c2136d414f466ccd0b719d",
+  "annotations_sha256": "4d66f08c15c38ebb4b485db63177e3f22494ccc627f32264b4edec9e783183be",
+  "scope": "Small holdout, CPU, approximate geometric anchors, interval-aware numeric error",
+  "sampled": 8,
+  "eligible": 4,
+  "metrics": {
+    "legacy_v8": {
+      "n": 4,
+      "loc_pct": 50.0,
+      "valid_n": 2,
+      "valid_pct": 50.0,
+      "mae_pct": 0.01,
+      "mae_ci95_pct": [
+        0.01,
+        0.01
+      ],
+      "rmse_pct": 0.01,
+      "med_pct": 0.01,
+      "p90_pct": 0.01,
+      "p95_pct": 0.01,
+      "max_pct": 0.01,
+      "gross_n": 0,
+      "gross_pct": 0.0,
+      "gross_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "needle_ms_mean": 17.19,
+      "needle_ms_p95": 34.71,
+      "localized": 2,
+      "roi_emitted": 4,
+      "eligible": 4,
+      "single_roi_precision_pct": 50.0,
+      "single_roi_recall_pct": 50.0
+    },
+    "v31_prec_olddet": {
+      "n": 4,
+      "loc_pct": 50.0,
+      "valid_n": 1,
+      "valid_pct": 25.0,
+      "mae_pct": 1.59,
+      "mae_ci95_pct": [
+        1.59,
+        1.59
+      ],
+      "rmse_pct": 1.59,
+      "med_pct": 1.59,
+      "p90_pct": 1.59,
+      "p95_pct": 1.59,
+      "max_pct": 1.59,
+      "gross_n": 0,
+      "gross_pct": 0.0,
+      "gross_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "needle_ms_mean": 38.46,
+      "needle_ms_p95": 69.84,
+      "localized": 2,
+      "roi_emitted": 4,
+      "eligible": 4,
+      "single_roi_precision_pct": 50.0,
+      "single_roi_recall_pct": 50.0
+    },
+    "v31_eco_newdet": {
+      "n": 4,
+      "loc_pct": 75.0,
+      "valid_n": 3,
+      "valid_pct": 75.0,
+      "mae_pct": 0.41,
+      "mae_ci95_pct": [
+        0.01,
+        1.21
+      ],
+      "rmse_pct": 0.7,
+      "med_pct": 0.01,
+      "p90_pct": 0.97,
+      "p95_pct": 1.09,
+      "max_pct": 1.21,
+      "gross_n": 0,
+      "gross_pct": 0.0,
+      "gross_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "needle_ms_mean": 30.45,
+      "needle_ms_p95": 51.34,
+      "localized": 3,
+      "roi_emitted": 4,
+      "eligible": 4,
+      "single_roi_precision_pct": 75.0,
+      "single_roi_recall_pct": 75.0
+    },
+    "v31_seg_newdet": {
+      "n": 4,
+      "loc_pct": 75.0,
+      "valid_n": 2,
+      "valid_pct": 50.0,
+      "mae_pct": 8.89,
+      "mae_ci95_pct": [
+        1.11,
+        16.67
+      ],
+      "rmse_pct": 11.81,
+      "med_pct": 8.89,
+      "p90_pct": 15.11,
+      "p95_pct": 15.89,
+      "max_pct": 16.67,
+      "gross_n": 1,
+      "gross_pct": 50.0,
+      "gross_ci95_pct": [
+        0.0,
+        100.0
+      ],
+      "needle_ms_mean": 4.61,
+      "needle_ms_p95": 6.46,
+      "localized": 3,
+      "roi_emitted": 4,
+      "eligible": 4,
+      "single_roi_precision_pct": 75.0,
+      "single_roi_recall_pct": 75.0
+    },
+    "v31_prec_newdet": {
+      "n": 4,
+      "loc_pct": 75.0,
+      "valid_n": 1,
+      "valid_pct": 25.0,
+      "mae_pct": 1.59,
+      "mae_ci95_pct": [
+        1.59,
+        1.59
+      ],
+      "rmse_pct": 1.59,
+      "med_pct": 1.59,
+      "p90_pct": 1.59,
+      "p95_pct": 1.59,
+      "max_pct": 1.59,
+      "gross_n": 0,
+      "gross_pct": 0.0,
+      "gross_ci95_pct": [
+        0.0,
+        0.0
+      ],
+      "needle_ms_mean": 38.28,
+      "needle_ms_p95": 63.0,
+      "localized": 3,
+      "roi_emitted": 4,
+      "eligible": 4,
+      "single_roi_precision_pct": 75.0,
+      "single_roi_recall_pct": 75.0
+    }
+  },
+  "rows": {
+    "legacy_v8": [
+      {
+        "file": "ammeter_54.jpg",
+        "model": "mb_ammeter",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.4411,
+        "err_norm": 5e-05,
+        "invalid_reason": null,
+        "needle_ms": 33.9,
+        "det_ms": 2850.93,
+        "roi_emitted": true
+      },
+      {
+        "file": "pressure_gauge_83.jpg",
+        "model": "mb_pressure_gauge",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "scale_not_visible",
+        "needle_ms": 0.0,
+        "det_ms": 342.39,
+        "roi_emitted": true
+      },
+      {
+        "file": "thermometer_23.jpg",
+        "model": "mb_thermometer",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.5147,
+        "err_norm": 0.0001,
+        "invalid_reason": null,
+        "needle_ms": 34.85,
+        "det_ms": 139.24,
+        "roi_emitted": true
+      },
+      {
+        "file": "voltmeter_59.jpg",
+        "model": "mb_voltmeter",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "partial_occlusion",
+        "needle_ms": 0.0,
+        "det_ms": 258.54,
+        "roi_emitted": true
+      }
+    ],
+    "v31_prec_olddet": [
+      {
+        "file": "ammeter_54.jpg",
+        "model": "mb_ammeter",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.8422,
+        "err_norm": 0.01593,
+        "invalid_reason": null,
+        "needle_ms": 74.0,
+        "det_ms": 2850.93,
+        "roi_emitted": true
+      },
+      {
+        "file": "pressure_gauge_83.jpg",
+        "model": "mb_pressure_gauge",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.5677,
+        "err_norm": null,
+        "invalid_reason": "fusion_low_confidence",
+        "needle_ms": 33.55,
+        "det_ms": 342.39,
+        "roi_emitted": true
+      },
+      {
+        "file": "thermometer_23.jpg",
+        "model": "mb_thermometer",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": false,
+        "confidence": 0.1991,
+        "err_norm": null,
+        "invalid_reason": "fusion_angle_disagreement",
+        "needle_ms": 46.3,
+        "det_ms": 139.24,
+        "roi_emitted": true
+      },
+      {
+        "file": "voltmeter_59.jpg",
+        "model": "mb_voltmeter",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "partial_occlusion",
+        "needle_ms": 0.0,
+        "det_ms": 258.54,
+        "roi_emitted": true
+      }
+    ],
+    "v31_eco_newdet": [
+      {
+        "file": "ammeter_54.jpg",
+        "model": "mb_ammeter",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.4411,
+        "err_norm": 6e-05,
+        "invalid_reason": null,
+        "needle_ms": 35.5,
+        "det_ms": 111.93,
+        "roi_emitted": true
+      },
+      {
+        "file": "pressure_gauge_83.jpg",
+        "model": "mb_pressure_gauge",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.5723,
+        "err_norm": 0.01209,
+        "invalid_reason": null,
+        "needle_ms": 54.14,
+        "det_ms": 434.18,
+        "roi_emitted": true
+      },
+      {
+        "file": "thermometer_23.jpg",
+        "model": "mb_thermometer",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.5147,
+        "err_norm": 0.00011,
+        "invalid_reason": null,
+        "needle_ms": 32.18,
+        "det_ms": 240.28,
+        "roi_emitted": true
+      },
+      {
+        "file": "voltmeter_59.jpg",
+        "model": "mb_voltmeter",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "partial_occlusion",
+        "needle_ms": 0.0,
+        "det_ms": 377.14,
+        "roi_emitted": true
+      }
+    ],
+    "v31_seg_newdet": [
+      {
+        "file": "ammeter_54.jpg",
+        "model": "mb_ammeter",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.6931,
+        "err_norm": 0.01113,
+        "invalid_reason": null,
+        "needle_ms": 5.93,
+        "det_ms": 111.93,
+        "roi_emitted": true
+      },
+      {
+        "file": "pressure_gauge_83.jpg",
+        "model": "mb_pressure_gauge",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": false,
+        "confidence": 0.4635,
+        "err_norm": null,
+        "invalid_reason": "out_of_scale",
+        "needle_ms": 5.94,
+        "det_ms": 434.18,
+        "roi_emitted": true
+      },
+      {
+        "file": "thermometer_23.jpg",
+        "model": "mb_thermometer",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.397,
+        "err_norm": 0.1667,
+        "invalid_reason": null,
+        "needle_ms": 6.55,
+        "det_ms": 240.28,
+        "roi_emitted": true
+      },
+      {
+        "file": "voltmeter_59.jpg",
+        "model": "mb_voltmeter",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "partial_occlusion",
+        "needle_ms": 0.0,
+        "det_ms": 377.14,
+        "roi_emitted": true
+      }
+    ],
+    "v31_prec_newdet": [
+      {
+        "file": "ammeter_54.jpg",
+        "model": "mb_ammeter",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": true,
+        "confidence": 0.8422,
+        "err_norm": 0.01593,
+        "invalid_reason": null,
+        "needle_ms": 45.24,
+        "det_ms": 111.93,
+        "roi_emitted": true
+      },
+      {
+        "file": "pressure_gauge_83.jpg",
+        "model": "mb_pressure_gauge",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "no_valid_needle",
+        "needle_ms": 66.14,
+        "det_ms": 434.18,
+        "roi_emitted": true
+      },
+      {
+        "file": "thermometer_23.jpg",
+        "model": "mb_thermometer",
+        "source": "MeasureBench_unused",
+        "det_ok": true,
+        "valid": false,
+        "confidence": 0.1991,
+        "err_norm": null,
+        "invalid_reason": "fusion_angle_disagreement",
+        "needle_ms": 41.73,
+        "det_ms": 240.28,
+        "roi_emitted": true
+      },
+      {
+        "file": "voltmeter_59.jpg",
+        "model": "mb_voltmeter",
+        "source": "MeasureBench_unused",
+        "det_ok": false,
+        "valid": false,
+        "confidence": 0.0,
+        "err_norm": null,
+        "invalid_reason": "partial_occlusion",
+        "needle_ms": 0.0,
+        "det_ms": 377.14,
+        "roi_emitted": true
+      }
+    ]
+  }
+}

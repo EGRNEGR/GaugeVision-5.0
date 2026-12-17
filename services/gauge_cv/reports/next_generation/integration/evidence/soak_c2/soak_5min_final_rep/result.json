@@ -1,0 +1,4752 @@
+{
+  "commit": "7fd226a35229a6bdeae3add9c113232afa46d666",
+  "profile": "balanced",
+  "vision_status": {
+    "engine_version": "3.1.0",
+    "profile": "balanced",
+    "profile_label": "Balanced (рекомендуемый)",
+    "profile_description": "Баланс точности и скорости: пиксельная сегментация стрелки NeedleSegUNet (PCA/ODR) + геометрическая проверка OpenCV v2.",
+    "detector": "yolov8n",
+    "needle_mode": "fusion_seg",
+    "yolo_available": true,
+    "device": "CPU",
+    "available_profiles": [
+      {
+        "name": "legacy",
+        "label": "Legacy (v3.0)",
+        "description": "Исходный проверенный конвейер GaugeVision AI 3.0 (YOLOv8n + OpenCV v8).",
+        "needle_mode": "legacy_opencv"
+      },
+      {
+        "name": "eco",
+        "label": "Eco (экономичный)",
+        "description": "Минимальная нагрузка CPU: улучшенная геометрия OpenCV v2 (исправленный M1 top-hat) + редкая детекция.",
+        "needle_mode": "opencv_v2"
+      },
+      {
+        "name": "balanced",
+        "label": "Balanced (рекомендуемый)",
+        "description": "Баланс точности и скорости: пиксельная сегментация стрелки NeedleSegUNet (PCA/ODR) + геометрическая проверка OpenCV v2.",
+        "needle_mode": "fusion_seg"
+      },
+      {
+        "name": "precision",
+        "label": "Precision (высокая точность)",
+        "description": "Полное ансамблевое согласование: NeedleKeypointNet + пиксельная сегментация NeedleSegUNet + OpenCV v2.",
+        "needle_mode": "fusion_full"
+      }
+    ],
+    "models": [
+      {
+        "model_id": "gauge_yolov8_legacy",
+        "architecture": "YOLOv8n",
+        "task": "detect",
+        "version": "3.0.0",
+        "filename": "gauge_yolov8.pt",
+        "format": "pt",
+        "sha256": "0bcc644b40023ec281464c9a1d5d0431718708d9caa4fc2ed677d1b470ea9e68",
+        "input_size": 640,
+        "classes": [
+          "Gauge",
+          "Needle"
+        ],
+        "license": "AGPL-3.0 (Ultralytics)",
+        "backends": [
+          "ultralytics_cpu",
+          "ultralytics_cuda"
+        ],
+        "trained_date": "2026-10-20",
+        "available": true,
+        "size_bytes": 6503658
+      },
+      {
+        "model_id": "needle_keypoint_v31_pt",
+        "architecture": "NeedleKeypointNet",
+        "task": "needle_keypoint",
+        "version": "3.1.0",
+        "filename": "needle_keypoint_v31.pt",
+        "format": "pt",
+        "sha256": "1ab9e7e0540604f9b5fd871bdfe5ebb6c53959b75b2127463a092a8e671192fe",
+        "input_size": 160,
+        "classes": [
+          "center",
+          "tip",
+          "sin_cos",
+          "visibility"
+        ],
+        "license": "MIT / BSD-3-Clause (PyTorch)",
+        "backends": [
+          "pytorch_cpu"
+        ],
+        "trained_date": "2026-11-27",
+        "available": true,
+        "size_bytes": 557569
+      },
+      {
+        "model_id": "needle_seg_v31_pt",
+        "architecture": "NeedleSegUNet",
+        "task": "needle_seg",
+        "version": "3.1.0",
+        "filename": "needle_seg_v31.pt",
+        "format": "pt",
+        "sha256": "ca570bd622507c0e9e92875bb1f417f4df5a162e18b1af82ab679c73ecd605ba",
+        "input_size": 160,
+        "classes": [
+          "background",
+          "ticks",
+          "pointer"
+        ],
+        "license": "MIT / BSD-3-Clause (PyTorch)",
+        "backends": [
+          "pytorch_cpu"
+        ],
+        "trained_date": "2026-11-27",
+        "available": true,
+        "size_bytes": 320823
+      }
+    ]
+  },
+  "device_requested": "cpu",
+  "video_sources": 2,
+  "rtsp_configured": true,
+  "mqtt_enabled": true,
+  "mqtt_external_broker_outages": true,
+  "mqtt_subscriber": {
+    "receipts_with_seq": 1116,
+    "unique_receipts": 1116,
+    "first_seq": 1,
+    "last_seq": 1283,
+    "sent_database_rows_in_observed_range": 1283,
+    "missing_database_rows_in_observed_range": 167,
+    "seq_gaps_in_observed_range": 167
+  },
+  "source_ids": [
+    "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+    "5e80ba5d-84f3-4b40-875b-e7085c105497",
+    "5b109209-262b-4ca8-8f1d-bda6d1c718bf"
+  ],
+  "instrument_ids": [
+    "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+    "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+    "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+    "24221111-201d-473b-84fb-a64c0f8b5edf",
+    "95baa329-b37c-4701-9115-7897874d0b86",
+    "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+    "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+    "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+    "5e80ba5d-84f3-4b40-875b-e7085c105497",
+    "d682c93f-179b-43be-9fda-7228a3a26666",
+    "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+    "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+    "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+    "688791e6-0ea0-4c5f-8935-146d076d8db3",
+    "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+    "3402a9de-316d-4787-a0c6-d4673d1381fd",
+    "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+    "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+    "be775bbb-0485-42d1-89d7-7d232235d6e2",
+    "98b1e03f-33a8-472e-a7c6-4de64605aa6d"
+  ],
+  "work_dir": "C:\\Users\\Egoru\\AppData\\Local\\Temp\\gv31_soak_tjqjjmip",
+  "started_at_epoch": 1796100505.936216,
+  "duration_s": 307.7,
+  "duration_min": 5.13,
+  "samples_n": 30,
+  "cpu_pct": {
+    "p50": 46.73,
+    "p95": 47.92,
+    "max": 48.14
+  },
+  "rss_mb": {
+    "start": 801.2,
+    "peak": 862.7,
+    "end": 862.7
+  },
+  "db_kb": {
+    "start": 2751.9,
+    "end": 7125.2
+  },
+  "health_api_ms": {
+    "n": 304,
+    "errors": 0,
+    "p50": 3.43,
+    "p95": 11.43,
+    "p99": 17.66,
+    "max": 199.69
+  },
+  "loop_lag_ms": {
+    "p95_median": 19.6,
+    "p95_max": 25.0,
+    "abs_max": 167.5
+  },
+  "modbus_tcp": {
+    "ok": 30,
+    "errors": 0
+  },
+  "predictive_api": {
+    "ok": 9,
+    "errors": 0,
+    "p50_ms": 152.09,
+    "max_ms": 310.9
+  },
+  "optimizer_api": {
+    "ok": 4,
+    "errors": 0,
+    "p50_ms": 347.77,
+    "max_ms": 423.82
+  },
+  "specs_docx_api": {
+    "ok": 4,
+    "errors": 0,
+    "p50_ms": 133.43,
+    "max_ms": 150.03
+  },
+  "fault_injections_outage": 3,
+  "outages": [
+    {
+      "start_s": 40.34,
+      "released_s": 62.16,
+      "drained_s": 72.25
+    },
+    {
+      "start_s": 123.48,
+      "released_s": 144.59,
+      "drained_s": 154.91
+    },
+    {
+      "start_s": 205.65,
+      "released_s": 226.8,
+      "drained_s": 236.9
+    }
+  ],
+  "peak_pending_count": 89,
+  "store_forward": {
+    "edge_node": "edge-ktc-01",
+    "sync_state": "CONNECTED",
+    "outage_active": false,
+    "outage_since": null,
+    "outage_reason": null,
+    "link_down": false,
+    "delivery_fail_streak": 0,
+    "pending_count": 0,
+    "pending_alarms": 0,
+    "pending_bytes": 0,
+    "pending_kb": 0.0,
+    "pending_mb": 0.0,
+    "delivered_total": 1283,
+    "last_seq_id": 1283,
+    "buffered_during_outage": 0,
+    "queue_overflow": false,
+    "overflow_reason": null,
+    "evicted_total": 0,
+    "rejected_overflow_total": 0,
+    "max_queue_rows": 25000,
+    "max_pending_mb": 128.0,
+    "disk_free_mb": 63215.0,
+    "max_retries": 3,
+    "last_sync_at": "2026-12-01T04:53:33.876+00:00",
+    "last_batch_size": 5,
+    "db_size_mb": 4.886,
+    "journal_mode": "wal",
+    "wal_mode": true,
+    "batch_size": 40,
+    "recent_batches": [
+      {
+        "batch_id": "batch-1796100813-5f5a64",
+        "started_at": "2026-12-01T04:53:33.873+00:00",
+        "completed_at": "2026-12-01T04:53:33.876+00:00",
+        "items_count": 5,
+        "bytes_sent": 1470,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100810-56d9fb",
+        "started_at": "2026-12-01T04:53:30.242+00:00",
+        "completed_at": "2026-12-01T04:53:30.248+00:00",
+        "items_count": 16,
+        "bytes_sent": 5039,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100807-5aa197",
+        "started_at": "2026-12-01T04:53:27.848+00:00",
+        "completed_at": "2026-12-01T04:53:27.849+00:00",
+        "items_count": 4,
+        "bytes_sent": 1279,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100805-8813f0",
+        "started_at": "2026-12-01T04:53:25.445+00:00",
+        "completed_at": "2026-12-01T04:53:25.456+00:00",
+        "items_count": 17,
+        "bytes_sent": 5232,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100803-898784",
+        "started_at": "2026-12-01T04:53:23.042+00:00",
+        "completed_at": "2026-12-01T04:53:23.044+00:00",
+        "items_count": 4,
+        "bytes_sent": 1279,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100799-fc77e0",
+        "started_at": "2026-12-01T04:53:19.414+00:00",
+        "completed_at": "2026-12-01T04:53:19.424+00:00",
+        "items_count": 16,
+        "bytes_sent": 5036,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100798-e95656",
+        "started_at": "2026-12-01T04:53:18.202+00:00",
+        "completed_at": "2026-12-01T04:53:18.204+00:00",
+        "items_count": 4,
+        "bytes_sent": 1279,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100794-e7c018",
+        "started_at": "2026-12-01T04:53:14.613+00:00",
+        "completed_at": "2026-12-01T04:53:14.616+00:00",
+        "items_count": 8,
+        "bytes_sent": 2519,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100793-eefd8e",
+        "started_at": "2026-12-01T04:53:13.411+00:00",
+        "completed_at": "2026-12-01T04:53:13.415+00:00",
+        "items_count": 8,
+        "bytes_sent": 2519,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      },
+      {
+        "batch_id": "batch-1796100792-b81ebf",
+        "started_at": "2026-12-01T04:53:12.205+00:00",
+        "completed_at": "2026-12-01T04:53:12.208+00:00",
+        "items_count": 4,
+        "bytes_sent": 1277,
+        "frames_sent": 0,
+        "target": "SCADA / MQTT / Central",
+        "status": "delivered"
+      }
+    ],
+    "recent_items": [
+      {
+        "seq_id": 1283,
+        "event_uuid": "75c5c38a-9f31-49df-8d20-0e58e1a0d966",
+        "channel_id": "demo-mtp160-steam",
+        "payload_type": "telemetry",
+        "severity": "alert",
+        "created_at": "2026-12-01T04:53:33.620+00:00",
+        "size_bytes": 191,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100813-5f5a64",
+        "sent_at": "2026-12-01T04:53:33.876+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1282,
+        "event_uuid": "d1d8393f-e077-4478-8ab0-f65ec9f6ace6",
+        "channel_id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:32.896+00:00",
+        "size_bytes": 320,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100813-5f5a64",
+        "sent_at": "2026-12-01T04:53:33.876+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1281,
+        "event_uuid": "64886a79-6ff7-42e5-bcd8-a5f5c476f69d",
+        "channel_id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:32.896+00:00",
+        "size_bytes": 318,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100813-5f5a64",
+        "sent_at": "2026-12-01T04:53:33.876+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1280,
+        "event_uuid": "1afa87f4-446b-4d23-bbf8-d736517bb1d8",
+        "channel_id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:32.896+00:00",
+        "size_bytes": 321,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100813-5f5a64",
+        "sent_at": "2026-12-01T04:53:33.876+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1279,
+        "event_uuid": "8c72cba7-62f8-4ec2-bba5-d63ad2e7fac0",
+        "channel_id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:32.895+00:00",
+        "size_bytes": 320,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100813-5f5a64",
+        "sent_at": "2026-12-01T04:53:33.876+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1278,
+        "event_uuid": "d4323864-c836-4f6f-a09d-00b611241b49",
+        "channel_id": "ktc-telemetry",
+        "payload_type": "telemetry",
+        "severity": "alert",
+        "created_at": "2026-12-01T04:53:31.582+00:00",
+        "size_bytes": 191,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "live",
+        "sent_at": "2026-12-01T04:53:31.584+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1277,
+        "event_uuid": "4cec8cfb-4e0f-404d-a642-055e190ab06d",
+        "channel_id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 314,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1276,
+        "event_uuid": "84d18aaa-2240-4fc6-b63a-b24c9272df51",
+        "channel_id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 315,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1275,
+        "event_uuid": "46a3faeb-5f01-4df1-b483-25133ace55a3",
+        "channel_id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 316,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1274,
+        "event_uuid": "3a395acf-2a32-4dc0-9647-dbaf27940f8c",
+        "channel_id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 317,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1273,
+        "event_uuid": "e80220d6-081e-404d-a505-33cbf0198398",
+        "channel_id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 315,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1272,
+        "event_uuid": "3db76ab4-dbd9-431a-8bf3-f83233d5e3f4",
+        "channel_id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 315,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1271,
+        "event_uuid": "ac8420e3-4179-4c17-8fc5-c38a87e9e59a",
+        "channel_id": "d682c93f-179b-43be-9fda-7228a3a26666",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.925+00:00",
+        "size_bytes": 314,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1270,
+        "event_uuid": "22ea5f61-7b4f-4011-a16a-d3cd62268f16",
+        "channel_id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.919+00:00",
+        "size_bytes": 315,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1269,
+        "event_uuid": "c0d5daca-34e2-449d-bcec-8f9c2bf31d26",
+        "channel_id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.535+00:00",
+        "size_bytes": 313,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1268,
+        "event_uuid": "54a72089-69c6-4962-a3f0-5f3fc0832a98",
+        "channel_id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.535+00:00",
+        "size_bytes": 315,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1267,
+        "event_uuid": "3ecca3a5-ec89-4a79-b8ff-f765910e5ead",
+        "channel_id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.535+00:00",
+        "size_bytes": 316,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1266,
+        "event_uuid": "49a4b35d-e838-4ec3-8394-f35930864319",
+        "channel_id": "95baa329-b37c-4701-9115-7897874d0b86",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.535+00:00",
+        "size_bytes": 315,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1265,
+        "event_uuid": "c92258af-506e-44d8-ace4-892c31cb0fc4",
+        "channel_id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.535+00:00",
+        "size_bytes": 314,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      },
+      {
+        "seq_id": 1264,
+        "event_uuid": "f0476974-d204-46bf-a43b-4a505f0e5a77",
+        "channel_id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+        "payload_type": "telemetry",
+        "severity": "info",
+        "created_at": "2026-12-01T04:53:29.535+00:00",
+        "size_bytes": 316,
+        "status": "sent",
+        "retry_count": 0,
+        "batch_id": "batch-1796100810-56d9fb",
+        "sent_at": "2026-12-01T04:53:30.248+00:00",
+        "has_frame": 0
+      }
+    ]
+  },
+  "server_tracebacks": 0,
+  "server_errors": 0,
+  "samples": [
+    {
+      "t_s": 0.0,
+      "cpu_pct": 0.0,
+      "rss_mb": 801.2,
+      "db_kb": 2751.9,
+      "loop_lag_p95_ms": 25.0,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 10.3,
+          "frames_total": 92,
+          "fail_count": 0,
+          "inference_ms": 129.9
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 10.2,
+          "frames_total": 70,
+          "fail_count": 0,
+          "inference_ms": 126.7
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 0.3,
+          "frames_total": 31,
+          "fail_count": 0,
+          "inference_ms": 205.3
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": false
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": null
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": null
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": null
+        }
+      ]
+    },
+    {
+      "t_s": 10.1,
+      "cpu_pct": 46.56,
+      "rss_mb": 822.2,
+      "db_kb": 3484.1,
+      "loop_lag_p95_ms": 24.5,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 8,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 186,
+          "fail_count": 0,
+          "inference_ms": 117.4
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 164,
+          "fail_count": 0,
+          "inference_ms": 115.8
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 131,
+          "fail_count": 0,
+          "inference_ms": 117.9
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 20.1,
+      "cpu_pct": 47.21,
+      "rss_mb": 825.8,
+      "db_kb": 4519.7,
+      "loop_lag_p95_ms": 23.9,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 281,
+          "fail_count": 0,
+          "inference_ms": 111.4
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 259,
+          "fail_count": 0,
+          "inference_ms": 125.9
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 232,
+          "fail_count": 0,
+          "inference_ms": 114.5
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 30.1,
+      "cpu_pct": 46.64,
+      "rss_mb": 743.2,
+      "db_kb": 4519.7,
+      "loop_lag_p95_ms": 23.5,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 375,
+          "fail_count": 0,
+          "inference_ms": 116.0
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 353,
+          "fail_count": 0,
+          "inference_ms": 122.5
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 336,
+          "fail_count": 1,
+          "inference_ms": 104.2
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 40.3,
+      "cpu_pct": 45.85,
+      "rss_mb": 759.1,
+      "db_kb": 4519.7,
+      "loop_lag_p95_ms": 21.5,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 471,
+          "fail_count": 0,
+          "inference_ms": 107.0
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 450,
+          "fail_count": 0,
+          "inference_ms": 111.4
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 336,
+          "fail_count": 4,
+          "inference_ms": 104.2
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 50.4,
+      "cpu_pct": 47.01,
+      "rss_mb": 769.8,
+      "db_kb": 4848.0,
+      "loop_lag_p95_ms": 21.0,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 40,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 564,
+          "fail_count": 0,
+          "inference_ms": 127.4
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 543,
+          "fail_count": 0,
+          "inference_ms": 114.6
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 336,
+          "fail_count": 5,
+          "inference_ms": 104.2
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 60.4,
+      "cpu_pct": 47.1,
+      "rss_mb": 762.0,
+      "db_kb": 4848.0,
+      "loop_lag_p95_ms": 21.0,
+      "loop_lag_max_ms": 28.6,
+      "pending_count": 78,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.5,
+          "frames_total": 671,
+          "fail_count": 0,
+          "inference_ms": 144.7
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.0,
+          "frames_total": 650,
+          "fail_count": 0,
+          "inference_ms": 207.8
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 336,
+          "fail_count": 5,
+          "inference_ms": 104.2
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 72.2,
+      "cpu_pct": 45.41,
+      "rss_mb": 831.6,
+      "db_kb": 4848.0,
+      "loop_lag_p95_ms": 20.9,
+      "loop_lag_max_ms": 29.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.7,
+          "frames_total": 767,
+          "fail_count": 0,
+          "inference_ms": 111.1
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.9,
+          "frames_total": 746,
+          "fail_count": 0,
+          "inference_ms": 129.7
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.1,
+          "frames_total": 439,
+          "fail_count": 0,
+          "inference_ms": 136.5
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 82.2,
+      "cpu_pct": 45.12,
+      "rss_mb": 838.9,
+      "db_kb": 5084.0,
+      "loop_lag_p95_ms": 20.9,
+      "loop_lag_max_ms": 29.9,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 862,
+          "fail_count": 0,
+          "inference_ms": 132.4
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.2,
+          "frames_total": 842,
+          "fail_count": 0,
+          "inference_ms": 111.0
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 9.9,
+          "frames_total": 539,
+          "fail_count": 0,
+          "inference_ms": 112.2
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 92.3,
+      "cpu_pct": 47.36,
+      "rss_mb": 842.0,
+      "db_kb": 5084.0,
+      "loop_lag_p95_ms": 20.7,
+      "loop_lag_max_ms": 29.9,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 956,
+          "fail_count": 0,
+          "inference_ms": 111.1
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 937,
+          "fail_count": 0,
+          "inference_ms": 126.7
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 642,
+          "fail_count": 0,
+          "inference_ms": 145.5
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 102.5,
+      "cpu_pct": 48.14,
+      "rss_mb": 839.7,
+      "db_kb": 5280.0,
+      "loop_lag_p95_ms": 19.8,
+      "loop_lag_max_ms": 29.9,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1049,
+          "fail_count": 0,
+          "inference_ms": 132.1
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1029,
+          "fail_count": 0,
+          "inference_ms": 105.5
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 742,
+          "fail_count": 0,
+          "inference_ms": 115.0
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 112.6,
+      "cpu_pct": 47.38,
+      "rss_mb": 848.7,
+      "db_kb": 5280.0,
+      "loop_lag_p95_ms": 19.8,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 12,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.6,
+          "frames_total": 1142,
+          "fail_count": 0,
+          "inference_ms": 98.4
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.8,
+          "frames_total": 1124,
+          "fail_count": 0,
+          "inference_ms": 124.7
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 843,
+          "fail_count": 0,
+          "inference_ms": 104.5
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 122.6,
+      "cpu_pct": 46.73,
+      "rss_mb": 853.0,
+      "db_kb": 5476.0,
+      "loop_lag_p95_ms": 19.3,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1244,
+          "fail_count": 0,
+          "inference_ms": 154.7
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1225,
+          "fail_count": 0,
+          "inference_ms": 128.6
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.1,
+          "frames_total": 951,
+          "fail_count": 0,
+          "inference_ms": 116.8
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 133.5,
+      "cpu_pct": 46.89,
+      "rss_mb": 771.8,
+      "db_kb": 5476.0,
+      "loop_lag_p95_ms": 20.3,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 41,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.5,
+          "frames_total": 1336,
+          "fail_count": 0,
+          "inference_ms": 118.3
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 1318,
+          "fail_count": 0,
+          "inference_ms": 115.8
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 1022,
+          "fail_count": 3,
+          "inference_ms": 125.3
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 143.5,
+      "cpu_pct": 46.36,
+      "rss_mb": 771.7,
+      "db_kb": 5628.1,
+      "loop_lag_p95_ms": 20.1,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 39,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1440,
+          "fail_count": 0,
+          "inference_ms": 118.5
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1422,
+          "fail_count": 0,
+          "inference_ms": 135.8
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 1022,
+          "fail_count": 5,
+          "inference_ms": 125.3
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 154.6,
+      "cpu_pct": 46.19,
+      "rss_mb": 776.6,
+      "db_kb": 5628.1,
+      "loop_lag_p95_ms": 19.8,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 1533,
+          "fail_count": 0,
+          "inference_ms": 120.0
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 1516,
+          "fail_count": 0,
+          "inference_ms": 130.5
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 10.0,
+          "frames_total": 1022,
+          "fail_count": 5,
+          "inference_ms": 125.3
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 164.9,
+      "cpu_pct": 47.63,
+      "rss_mb": 846.3,
+      "db_kb": 5916.6,
+      "loop_lag_p95_ms": 19.6,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 12,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.2,
+          "frames_total": 1627,
+          "fail_count": 0,
+          "inference_ms": 96.4
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1610,
+          "fail_count": 0,
+          "inference_ms": 125.0
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 0.7,
+          "frames_total": 1052,
+          "fail_count": 0,
+          "inference_ms": 108.0
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 175.0,
+      "cpu_pct": 46.86,
+      "rss_mb": 836.5,
+      "db_kb": 5916.6,
+      "loop_lag_p95_ms": 19.6,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1719,
+          "fail_count": 0,
+          "inference_ms": 140.7
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1702,
+          "fail_count": 0,
+          "inference_ms": 111.7
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1153,
+          "fail_count": 0,
+          "inference_ms": 122.0
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 185.0,
+      "cpu_pct": 46.99,
+      "rss_mb": 836.6,
+      "db_kb": 6072.6,
+      "loop_lag_p95_ms": 19.6,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 1817,
+          "fail_count": 0,
+          "inference_ms": 163.2
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.5,
+          "frames_total": 1801,
+          "fail_count": 0,
+          "inference_ms": 117.2
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1258,
+          "fail_count": 0,
+          "inference_ms": 107.9
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 195.5,
+      "cpu_pct": 46.48,
+      "rss_mb": 848.6,
+      "db_kb": 6072.6,
+      "loop_lag_p95_ms": 19.6,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1909,
+          "fail_count": 0,
+          "inference_ms": 107.6
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1892,
+          "fail_count": 0,
+          "inference_ms": 127.2
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1358,
+          "fail_count": 0,
+          "inference_ms": 119.6
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 205.6,
+      "cpu_pct": 47.38,
+      "rss_mb": 841.3,
+      "db_kb": 6236.6,
+      "loop_lag_p95_ms": 19.3,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 2003,
+          "fail_count": 0,
+          "inference_ms": 133.3
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 1987,
+          "fail_count": 0,
+          "inference_ms": 125.1
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.1,
+          "frames_total": 1459,
+          "fail_count": 0,
+          "inference_ms": 100.2
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 215.7,
+      "cpu_pct": 46.24,
+      "rss_mb": 828.7,
+      "db_kb": 6412.6,
+      "loop_lag_p95_ms": 19.2,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 44,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2096,
+          "fail_count": 0,
+          "inference_ms": 134.5
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2080,
+          "fail_count": 0,
+          "inference_ms": 112.0
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 9.9,
+          "frames_total": 1560,
+          "fail_count": 0,
+          "inference_ms": 132.3
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 225.7,
+      "cpu_pct": 46.1,
+      "rss_mb": 854.1,
+      "db_kb": 6412.6,
+      "loop_lag_p95_ms": 19.3,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 89,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.8,
+          "frames_total": 2201,
+          "fail_count": 0,
+          "inference_ms": 114.6
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.8,
+          "frames_total": 2184,
+          "fail_count": 0,
+          "inference_ms": 136.4
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1671,
+          "fail_count": 0,
+          "inference_ms": 115.3
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 236.8,
+      "cpu_pct": 47.23,
+      "rss_mb": 769.6,
+      "db_kb": 6552.6,
+      "loop_lag_p95_ms": 19.3,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 2294,
+          "fail_count": 0,
+          "inference_ms": 118.1
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 2278,
+          "fail_count": 0,
+          "inference_ms": 120.3
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 9.9,
+          "frames_total": 1709,
+          "fail_count": 4,
+          "inference_ms": 112.7
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 246.9,
+      "cpu_pct": 47.92,
+      "rss_mb": 762.6,
+      "db_kb": 6552.6,
+      "loop_lag_p95_ms": 19.2,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2393,
+          "fail_count": 0,
+          "inference_ms": 130.6
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2378,
+          "fail_count": 0,
+          "inference_ms": 149.0
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 9.9,
+          "frames_total": 1709,
+          "fail_count": 5,
+          "inference_ms": 112.7
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 257.5,
+      "cpu_pct": 46.37,
+      "rss_mb": 774.3,
+      "db_kb": 6712.6,
+      "loop_lag_p95_ms": 19.2,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.8,
+          "frames_total": 2490,
+          "fail_count": 0,
+          "inference_ms": 139.5
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.9,
+          "frames_total": 2475,
+          "fail_count": 0,
+          "inference_ms": 119.4
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "reconnecting",
+          "fps": 9.9,
+          "frames_total": 1709,
+          "fail_count": 5,
+          "inference_ms": 112.7
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 267.5,
+      "cpu_pct": 45.38,
+      "rss_mb": 857.8,
+      "db_kb": 6712.6,
+      "loop_lag_p95_ms": 19.2,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 9,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 2583,
+          "fail_count": 0,
+          "inference_ms": 116.7
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.1,
+          "frames_total": 2568,
+          "fail_count": 0,
+          "inference_ms": 102.6
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1765,
+          "fail_count": 0,
+          "inference_ms": 109.1
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 277.6,
+      "cpu_pct": 43.41,
+      "rss_mb": 857.9,
+      "db_kb": 6953.2,
+      "loop_lag_p95_ms": 19.2,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 8,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.5,
+          "frames_total": 2679,
+          "fail_count": 0,
+          "inference_ms": 126.2
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2664,
+          "fail_count": 0,
+          "inference_ms": 108.6
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1866,
+          "fail_count": 0,
+          "inference_ms": 101.0
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 287.6,
+      "cpu_pct": 47.24,
+      "rss_mb": 852.4,
+      "db_kb": 7125.2,
+      "loop_lag_p95_ms": 19.2,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2772,
+          "fail_count": 0,
+          "inference_ms": 132.5
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.4,
+          "frames_total": 2757,
+          "fail_count": 0,
+          "inference_ms": 112.8
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 1966,
+          "fail_count": 0,
+          "inference_ms": 135.6
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "t_s": 297.7,
+      "cpu_pct": 47.74,
+      "rss_mb": 862.7,
+      "db_kb": 7125.2,
+      "loop_lag_p95_ms": 18.9,
+      "loop_lag_max_ms": 167.5,
+      "pending_count": 0,
+      "streams": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "status": "online",
+          "fps": 9.2,
+          "frames_total": 2867,
+          "fail_count": 0,
+          "inference_ms": 109.2
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "status": "online",
+          "fps": 9.2,
+          "frames_total": 2851,
+          "fail_count": 0,
+          "inference_ms": 117.3
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "status": "online",
+          "fps": 10.0,
+          "frames_total": 2066,
+          "fail_count": 0,
+          "inference_ms": 117.7
+        }
+      ],
+      "instruments": [
+        {
+          "id": "7bc15075-53af-4b7c-b3b4-8f94d472acf0",
+          "slot": 36,
+          "valid": true
+        },
+        {
+          "id": "19e52d44-72d2-4b0a-92c9-57339f919fc3",
+          "slot": 37,
+          "valid": true
+        },
+        {
+          "id": "49cd99ff-d64b-4777-bfa6-df2fe0ebc085",
+          "slot": 38,
+          "valid": true
+        },
+        {
+          "id": "24221111-201d-473b-84fb-a64c0f8b5edf",
+          "slot": 39,
+          "valid": true
+        },
+        {
+          "id": "95baa329-b37c-4701-9115-7897874d0b86",
+          "slot": 40,
+          "valid": true
+        },
+        {
+          "id": "b5850f3b-bc2c-4a07-ba7a-b363e2a452cf",
+          "slot": 41,
+          "valid": true
+        },
+        {
+          "id": "aec3133d-a94c-42f0-9e00-ffa2cc475b3c",
+          "slot": 42,
+          "valid": true
+        },
+        {
+          "id": "fa1408b1-53b7-4e7a-8b8b-73b1960336f8",
+          "slot": 43,
+          "valid": true
+        },
+        {
+          "id": "5e80ba5d-84f3-4b40-875b-e7085c105497",
+          "slot": 44,
+          "valid": true
+        },
+        {
+          "id": "d682c93f-179b-43be-9fda-7228a3a26666",
+          "slot": 45,
+          "valid": true
+        },
+        {
+          "id": "29cf962e-885a-4c1a-8794-55e16a9e61b4",
+          "slot": 46,
+          "valid": true
+        },
+        {
+          "id": "ee73dbda-2f10-46c1-8236-aec7ba5ba81d",
+          "slot": 47,
+          "valid": true
+        },
+        {
+          "id": "c7f1ec53-ebaf-4231-98de-948a38f13b75",
+          "slot": 48,
+          "valid": true
+        },
+        {
+          "id": "688791e6-0ea0-4c5f-8935-146d076d8db3",
+          "slot": 49,
+          "valid": true
+        },
+        {
+          "id": "4476f60e-e72e-45ff-aa65-3ffd62c3dde1",
+          "slot": 50,
+          "valid": true
+        },
+        {
+          "id": "3402a9de-316d-4787-a0c6-d4673d1381fd",
+          "slot": 51,
+          "valid": true
+        },
+        {
+          "id": "5b109209-262b-4ca8-8f1d-bda6d1c718bf",
+          "slot": 52,
+          "valid": true
+        },
+        {
+          "id": "54b88ffd-f7e0-4919-bf41-e03e5c303015",
+          "slot": 53,
+          "valid": true
+        },
+        {
+          "id": "be775bbb-0485-42d1-89d7-7d232235d6e2",
+          "slot": 54,
+          "valid": true
+        },
+        {
+          "id": "98b1e03f-33a8-472e-a7c6-4de64605aa6d",
+          "slot": 55,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}

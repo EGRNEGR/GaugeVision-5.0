@@ -1,0 +1,422 @@
+{
+  "started": "2026-11-28T19:32:29.448973+00:00",
+  "test": "gpu_application",
+  "reason_stopped": null,
+  "exit_code": 0,
+  "samples": [
+    {
+      "temperature_c": 59,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 4,
+      "elapsed_s": 0.1
+    },
+    {
+      "temperature_c": 58,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 3.0
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 6.0
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 8.9
+    },
+    {
+      "temperature_c": 56,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 11.9
+    },
+    {
+      "temperature_c": 56,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 14.8
+    },
+    {
+      "temperature_c": 55,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 17.7
+    },
+    {
+      "temperature_c": 55,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 20.6
+    },
+    {
+      "temperature_c": 54,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 23.6
+    },
+    {
+      "temperature_c": 54,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 2,
+      "elapsed_s": 26.6
+    },
+    {
+      "temperature_c": 54,
+      "vram_used_mib": 299,
+      "vram_free_mib": 7601,
+      "utilization_pct": 0,
+      "elapsed_s": 29.6
+    },
+    {
+      "temperature_c": 55,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 3,
+      "elapsed_s": 32.5
+    },
+    {
+      "temperature_c": 55,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 35.6
+    },
+    {
+      "temperature_c": 56,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 1,
+      "elapsed_s": 38.7
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 42.0
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 45.4
+    },
+    {
+      "temperature_c": 58,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 48.7
+    },
+    {
+      "temperature_c": 59,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 51.8
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 54.9
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 58.0
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 1,
+      "elapsed_s": 61.5
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 64.9
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 68.0
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 71.3
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 74.4
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 17,
+      "elapsed_s": 77.8
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 2,
+      "elapsed_s": 80.9
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 84.0
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 4,
+      "elapsed_s": 87.2
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 5,
+      "elapsed_s": 90.3
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 93.5
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 96.6
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 99.9
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 103.0
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 106.2
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 10,
+      "elapsed_s": 109.3
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 112.5
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 16,
+      "elapsed_s": 115.6
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 118.7
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 122.0
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 125.1
+    },
+    {
+      "temperature_c": 62,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 19,
+      "elapsed_s": 128.5
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 10,
+      "elapsed_s": 131.8
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 10,
+      "elapsed_s": 135.1
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 138.3
+    },
+    {
+      "temperature_c": 62,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 5,
+      "elapsed_s": 141.8
+    },
+    {
+      "temperature_c": 62,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 9,
+      "elapsed_s": 145.0
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 148.3
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 151.5
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 155.0
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 4,
+      "elapsed_s": 158.2
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 161.4
+    },
+    {
+      "temperature_c": 62,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 3,
+      "elapsed_s": 164.8
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 4,
+      "elapsed_s": 168.1
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 171.3
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 2,
+      "elapsed_s": 174.5
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 2,
+      "elapsed_s": 177.8
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 5,
+      "elapsed_s": 181.0
+    },
+    {
+      "temperature_c": 61,
+      "vram_used_mib": 307,
+      "vram_free_mib": 7593,
+      "utilization_pct": 0,
+      "elapsed_s": 184.5
+    }
+  ],
+  "whea": []
+}

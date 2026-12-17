@@ -1,0 +1,36 @@
+{
+  "tree": "C:\\Hakatons\\GaugeVision AI\\Research\\ng-v4\\math-fixes",
+  "metrics": {
+    "h30_recall_pct": 7.98,
+    "h30_precision_pct": 76.73,
+    "h30_fpr_pct": 2.58,
+    "h30_eta_mae_steps": 7.86,
+    "h30_lead_steps": 7.34,
+    "h30_confusion": [
+      122,
+      37,
+      1406,
+      1397
+    ],
+    "anomaly": {
+      "tp": 650,
+      "fp": 645,
+      "fn": 544,
+      "tn": 1266,
+      "recall_pct": 54.44,
+      "far_pct": 33.75,
+      "precision_pct": 50.19,
+      "f1_pct": 52.23
+    },
+    "pi95_cov_h5": 90.46,
+    "nmae_h5": 6.581,
+    "pi95_cov_h15": 87.97,
+    "nmae_h15": 7.574,
+    "pi95_cov_h30": 84.82,
+    "nmae_h30": 9.037,
+    "pi95_cov_h60": 82.55,
+    "nmae_h60": 11.024
+  },
+  "n_series": 82,
+  "elapsed_s": 101.32
+}

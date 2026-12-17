@@ -1,0 +1,1989 @@
+{
+  "breakpoints": [
+    {
+      "width": 3200,
+      "height": 2000,
+      "dpr": 1,
+      "inner": [
+        3200,
+        2000
+      ],
+      "visual": [
+        3200,
+        2000
+      ],
+      "screen": [
+        3200,
+        2000
+      ],
+      "measuredDpr": 1,
+      "client": 3200,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1600,
+      "dpr": 1.25,
+      "inner": [
+        2560,
+        1600
+      ],
+      "visual": [
+        2560,
+        1600
+      ],
+      "screen": [
+        2560,
+        1600
+      ],
+      "measuredDpr": 1.25,
+      "client": 2560,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1200,
+      "dpr": 1.5,
+      "inner": [
+        1920,
+        1200
+      ],
+      "visual": [
+        1920,
+        1200
+      ],
+      "screen": [
+        1920,
+        1200
+      ],
+      "measuredDpr": 1.5,
+      "client": 1920,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "inner": [
+        1920,
+        1080
+      ],
+      "visual": [
+        1920,
+        1080
+      ],
+      "screen": [
+        1920,
+        1080
+      ],
+      "measuredDpr": 1,
+      "client": 1920,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 1600,
+      "height": 1000,
+      "dpr": 2,
+      "inner": [
+        1600,
+        1000
+      ],
+      "visual": [
+        1600,
+        1000
+      ],
+      "screen": [
+        1600,
+        1000
+      ],
+      "measuredDpr": 2,
+      "client": 1600,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 1592,
+      "height": 916,
+      "dpr": 2,
+      "inner": [
+        1592,
+        916
+      ],
+      "visual": [
+        1592,
+        916
+      ],
+      "screen": [
+        1592,
+        916
+      ],
+      "measuredDpr": 2,
+      "client": 1592,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "dpr": 1.25,
+      "inner": [
+        1440,
+        900
+      ],
+      "visual": [
+        1440,
+        900
+      ],
+      "screen": [
+        1440,
+        900
+      ],
+      "measuredDpr": 1.25,
+      "client": 1440,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1,
+      "inner": [
+        1280,
+        720
+      ],
+      "visual": [
+        1280,
+        720
+      ],
+      "screen": [
+        1280,
+        720
+      ],
+      "measuredDpr": 1,
+      "client": 1280,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "inner": [
+        390,
+        844
+      ],
+      "visual": [
+        390,
+        844
+      ],
+      "screen": [
+        390,
+        844
+      ],
+      "measuredDpr": 3,
+      "client": 390,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 104,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "dpr": 2,
+      "inner": [
+        360,
+        740
+      ],
+      "visual": [
+        360,
+        740
+      ],
+      "screen": [
+        360,
+        740
+      ],
+      "measuredDpr": 2,
+      "client": 360,
+      "broken": [],
+      "slides": 12,
+      "site": [
+        {
+          "scene": "panel",
+          "scroll": 101,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 219,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "applications",
+          "scroll": 4,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "accuracy",
+          "scroll": 142,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "reliability",
+          "scroll": 106,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 44,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "modernization",
+          "scroll": 95,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "spec",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 129,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 17,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ],
+      "deck": [
+        {
+          "scene": "panel",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "film",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "evolution",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "transition",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "vision",
+          "scroll": 68,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "queue",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "economy",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "budget",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "document",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "regions",
+          "scroll": 103,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        },
+        {
+          "scene": "pilot",
+          "scroll": 0,
+          "wide": false,
+          "blockClipX": false,
+          "clippedChild": false
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "auto-panel",
+    "auto-vision",
+    "auto-queue",
+    "calculator-assumptions",
+    "budget-minimum",
+    "linked-draft-and-docx",
+    "regional-switch",
+    "stage-keys-and-fullscreen",
+    "reserve-video",
+    "deck-budget-handoff",
+    "speaker-notes",
+    "replaceable-webm",
+    "replaceable-mp4",
+    "unavailable-film-fallback"
+  ],
+  "hardware": {
+    "inner": [
+      1592,
+      916
+    ],
+    "outer": [
+      1600,
+      1000
+    ],
+    "available": [
+      1600,
+      1000
+    ],
+    "screen": [
+      1600,
+      1000
+    ],
+    "visual": [
+      1577,
+      916
+    ],
+    "dpr": 2,
+    "stage": [
+      {
+        "scene": "panel",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "film",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "evolution",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "transition",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "applications",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "accuracy",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "reliability",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "economy",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "modernization",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "spec",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "regions",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      },
+      {
+        "scene": "pilot",
+        "scroll": 0,
+        "wide": false,
+        "blockClipX": false,
+        "clippedChild": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GaugeVision AI — Данные до модернизации</title>
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/marketing.css">
+  <link rel="stylesheet" href="executive-deck.css">
+</head>
+<body class="executive" data-deck="executive" data-asset-prefix="../">
+  <main id="deck" aria-label="Презентация GaugeVision AI"></main>
+  <nav class="ed-stage-nav" aria-label="Управление презентацией">
+    <a href="../index.html">Сайт</a>
+    <button type="button" data-deck-command="first">Начало</button>
+    <button type="button" data-deck-command="previous" title="Стрелка влево">Назад</button>
+    <output aria-live="polite"></output>
+    <button type="button" data-deck-command="next" title="Стрелка вправо">Далее</button>
+    <button type="button" data-deck-command="play" title="Пробел или P">Пуск / пауза</button>
+    <button type="button" data-deck-command="reset" title="R">Заново</button>
+    <button type="button" data-deck-command="full" title="F">На весь экран</button>
+    <button type="button" data-deck-command="backup" title="B">Резерв</button>
+    <button type="button" data-deck-command="notes" title="N" aria-expanded="false" aria-controls="ed-deck-notes">Заметки</button>
+  </nav>
+  <aside id="ed-deck-notes" hidden aria-label="Заметки спикера"></aside>
+  <dialog class="ed-backup" id="ed-deck-backup" aria-labelledby="ed-deck-backup-title">
+    <form method="dialog"><button type="submit" class="ed-button ed-outline">Закрыть</button></form>
+    <h2 id="ed-deck-backup-title">Запись работы пульта</h2>
+    <video controls playsinline preload="none" src="../assets/video/hmi-3.1-capture.webm" poster="../assets/img/hmi-31-panel.jpg"></video>
+    <p>Запись стендового интерфейса GaugeVision 3.1.</p>
+    <div class="ed-actions"><button type="button" class="ed-button ed-solid" data-deck-command="skip">Перейти к заданию</button><a class="ed-button ed-outline" href="../assets/docs/stand-spec.docx" download>Скачать ТЗ со стенда</a></div>
+  </dialog>
+  <noscript><p class="ed-noscript">Показ требует JavaScript. <a href="../index.html">Открыть сайт</a></p></noscript>
+  <script src="../js/content.js"></script>
+  <script src="../js/optimizer-core.js"></script>
+  <script src="../js/media.js"></script>
+  <script src="../js/marketing-model.js"></script>
+  <script src="../js/marketing-scenes.js"></script>
+  <script src="executive-deck.js"></script>
+</body>
+</html>

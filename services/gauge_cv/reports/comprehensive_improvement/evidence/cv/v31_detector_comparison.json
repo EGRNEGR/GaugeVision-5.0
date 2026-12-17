@@ -1,0 +1,42 @@
+{
+  "subsets": {
+    "unusable": {
+      "v31_eco_newdet": {
+        "total_n": 300,
+        "reject_pct": 99.0,
+        "by_kind": {
+          "dark": 100.0,
+          "overexposed": 100.0,
+          "occluded": 100.0,
+          "blur": 100.0,
+          "non_dial_linear": 96.0,
+          "non_dial_digital": 90.0
+        }
+      },
+      "v31_seg_newdet": {
+        "total_n": 300,
+        "reject_pct": 99.33,
+        "by_kind": {
+          "dark": 100.0,
+          "overexposed": 100.0,
+          "occluded": 100.0,
+          "blur": 100.0,
+          "non_dial_linear": 96.0,
+          "non_dial_digital": 100.0
+        }
+      },
+      "v31_prec_newdet": {
+        "total_n": 300,
+        "reject_pct": 99.33,
+        "by_kind": {
+          "dark": 100.0,
+          "overexposed": 100.0,
+          "occluded": 100.0,
+          "blur": 100.0,
+          "non_dial_linear": 98.0,
+          "non_dial_digital": 90.0
+        }
+      }
+    }
+  }
+}

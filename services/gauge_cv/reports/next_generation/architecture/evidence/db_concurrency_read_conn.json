@@ -1,0 +1,25 @@
+{
+  "rows": 2000000,
+  "instruments": 4,
+  "db_mb": 425.9,
+  "generate_s": 66.2,
+  "idle": {
+    "writes": 80,
+    "write_ms_p50": 1.55,
+    "write_ms_p95": 2.11,
+    "write_ms_p99": 2.97,
+    "write_ms_max": 38.5,
+    "heavy_query_s": null
+  },
+  "during_heavy_read": {
+    "writes": 1528,
+    "write_ms_p50": 1.53,
+    "write_ms_p95": 2.15,
+    "write_ms_p99": 3.08,
+    "write_ms_max": 41.69,
+    "heavy_query_s": 47.21
+  },
+  "python": "3.12.9",
+  "sqlite": "3.45.3",
+  "machine": "Windows-11-10.0.26300-SP0"
+}

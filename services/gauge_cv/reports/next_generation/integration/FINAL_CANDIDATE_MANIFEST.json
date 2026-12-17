@@ -1,0 +1,501 @@
+{
+  "schema": "gv.candidate_manifest/1",
+  "candidate": "ng-candidate-c3",
+  "code_sha_measured": "7673d06",
+  "head_sha_at_manifest": "2e488a26db4bd09be46c9cbcd7adfc33e9399a3b",
+  "baseline_31": "142f540708376b8cb586de1276f12c86dfc5f459",
+  "control_points": {
+    "math": "4670443",
+    "industrial": "38b81c1",
+    "cv02": "943fb37",
+    "cv_qa_prep": "d3343d5",
+    "cv_perf01": "a051e21",
+    "acceptance_31": "befd25e",
+    "integration_start_cycle2": "afa50ae"
+  },
+  "accepted_sources": {
+    "industrial_v4": [
+      "2a98b34",
+      "a43702f",
+      "89e756b",
+      "1940aab",
+      "13d6857",
+      "7a5f39c",
+      "fb7ba0d",
+      "87d4df1",
+      "3d44f30",
+      "dc74c04",
+      "c0a5d14",
+      "1708ffd"
+    ],
+    "analytics_v4_selective_paths_from": "4670443",
+    "cv_perf01": [
+      "f9be12d",
+      "456fd97",
+      "7a114ea",
+      "b8ba454",
+      "8b7972b"
+    ],
+    "acceptance_31": [
+      "920f165"
+    ]
+  },
+  "not_integrated": {
+    "vision_v4": [
+      "f0e3820",
+      "f4c3b94",
+      "54bedf3",
+      "5824d29",
+      "b00474f",
+      "5029ba5 (Assisted Calibration V3)"
+    ],
+    "analytics_v4": [
+      "app/anomaly_diagnosis.py (EXPERIMENTAL)",
+      "research/",
+      "reports/"
+    ],
+    "acceptance_31": [
+      "78d74c0 (cv_next_gen/run_soak_v31.py: стендовый инструмент, каталог CV read-only)",
+      "befd25e (отчёты)"
+    ],
+    "vision_perf_v4": [
+      "a051e21 (документы CV-PERF-01)"
+    ]
+  },
+  "commits_since_baseline": [
+    {
+      "sha": "1e586a1c2b803c09ae765fdc430e8a9cd698de26",
+      "subject": "Контракты NG 4.0: ng_contracts, карта владельцев, архитектурные правила"
+    },
+    {
+      "sha": "3b0e0e46976750292ec1ab7837b68adcdd145d21",
+      "subject": "DATA-01: версионируемые миграции БД, копия перед миграцией, история калибровки, интервалы недостоверности, агрегаты хранения"
+    },
+    {
+      "sha": "779cbd4232cd6adc5de3b4055c860c45e30d91c3",
+      "subject": "Контракты ng-contracts/1.1: поля геометрии CV-02 в RuntimeStamp, причины отказа геометрии"
+    },
+    {
+      "sha": "bfc3d64043c60df35d0d283e5d9a92434976f546",
+      "subject": "QA-01: матрица приёмки, раннер, реестры экспериментов и наборов данных, автоматические маркеры уровней"
+    },
+    {
+      "sha": "216ec1b893d84a08ebd1bee671d4d5034c8eb7f1",
+      "subject": "Аудит архитектуры, модель данных, отчёт о миграции, план приёмки, трассируемость, тесты пути записи"
+    },
+    {
+      "sha": "0df7a978a21a5ca2ee4267fbbc482503abce23e2",
+      "subject": "Результаты приёмки (standard+extended; hardware/industrial/long/independent — BLOCKED) и матрица трассируемости"
+    },
+    {
+      "sha": "26e23aa63e6d052dd34878ec0cbd7f97199d7691",
+      "subject": "Тест: запись не блокируется долгим чтением"
+    },
+    {
+      "sha": "d766ddc25d3c35fcc3f217a3c5dc54feda11af74",
+      "subject": "fix(streams): stopped capture worker no longer reports status or publishes frames"
+    },
+    {
+      "sha": "40a4ada3ee15c5c643a282330d92d0812d335321",
+      "subject": "fix(security): deny OT/management ports and IPv6 metadata for camera URLs, add exclusive CIDR allowlist"
+    },
+    {
+      "sha": "a2c7fc6659acb6b1d9d88e6f24cac00d69ed3185",
+      "subject": "fix(streams): header-checked frame decode against JPEG/PNG/WebP decompression bombs"
+    },
+    {
+      "sha": "09296e783bb3d7e6711027798fe904d83f170264",
+      "subject": "build(docker): OpenCV decode pixel limit in image env, document Modbus client allowlist"
+    },
+    {
+      "sha": "ce07fdbf8f8a2a94d63f16591d4cecdceeb64faf",
+      "subject": "fix(store-forward): mark the broker-acknowledged prefix of a batch as sent"
+    },
+    {
+      "sha": "4f547d6fa6bf5e2dd90adcc220ecfa7f4993b65e",
+      "subject": "fix(ignition): instrument tags treat a frozen heartbeat as stale data"
+    },
+    {
+      "sha": "15a55f0052d150a96a82e475dd0f5c01f5cb1225",
+      "subject": "perf(streams): 5-8x cheaper motion wake-up thumbnail on the event loop"
+    },
+    {
+      "sha": "ead2cf532572e3726b7b7708a589fa4387a45c3f",
+      "subject": "fix(auth): fail closed on a malformed GAUGEVISION_AUTH_REQUIRED"
+    },
+    {
+      "sha": "490eb647bbbaf0ac219e2180c87c2a83b1452974",
+      "subject": "feat(deploy): offline environment diagnostics with causes and fixes"
+    },
+    {
+      "sha": "1129f9a4bb058987191f39dba3101129bacd36e0",
+      "subject": "Приёмка: необязательные цели матрицы для тестов интегрируемых веток"
+    },
+    {
+      "sha": "8197bd071392fb1045a475fec7584cc511d76860",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "a07d512a7ed513912e5bbce4ff8e7fee9b696585",
+      "subject": "requirements-dev.txt: зависимости проверок"
+    },
+    {
+      "sha": "ab5549da9df3230ea0fb0182e87e8f17bd1dd0a7",
+      "subject": "Интеграция ветки analytics-v4 (выборочно, 4670443): защита ETA от экстраполяции дальше 4x охвата ряда, онлайн-калибровка интервалов прогноза (библиотека, не подключена), инвестиционный планировщик MILP (библиотека, не подключен). anomaly_diagnosis остаётся EXPERIMENTAL в ветке analytics-v4, исследовательские файлы не переносились."
+    },
+    {
+      "sha": "8be78074892a42f59410383289f461652d71eb06",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "56517b25ba692be5e88aac28dee84ccc45f2e40a",
+      "subject": "Результаты приёмки интеграционной ветки (после групп industrial и analytics)"
+    },
+    {
+      "sha": "3d84562dfae97f65e2892f9f50983692cc001a9f",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "af222e403247f07543bf1caf4a2c14951c0f1bd7",
+      "subject": "Запросы IND-REQ-02/04, MATH-REQ-02/03: разбор окружения fail-closed, анализ кадра вне цикла событий, app_state, качество отсчётов, агрегат прибора; ng-contracts/1.2"
+    },
+    {
+      "sha": "3f5899cbaf28c072dd8a451e8a5f3ee2497902b9",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "8c4d023545439f4579ee896050d4420b3cb3d093",
+      "subject": "config: флаг калибровки интервалов прогноза (выключен)"
+    },
+    {
+      "sha": "6c017396f8d5830453c77805997c5072229d7e34",
+      "subject": "Интеграция: безопасное декодирование кадра смартфона (IND-REQ-01), калибровка интервалов прогноза за флагом (MATH-REQ-01, EXPERIMENTAL), API многопериодного плана (MATH-REQ-04)"
+    },
+    {
+      "sha": "b0648ca48a283854083621e35f6a5682f964fc6a",
+      "subject": "fix(certs): create the HTTPS private key owner-only (0600) atomically"
+    },
+    {
+      "sha": "af16319b037393e4ef39ac5c8cb667f50744fd9f",
+      "subject": "chore(chaos): run the corrupted-weights probe only with GV_CHAOS_HEAVY=1"
+    },
+    {
+      "sha": "bd7043e88b5dcf4fd865c4e69173f7dc5e2f8901",
+      "subject": "feat(deploy): Demo/Edge/Industrial profiles and Windows service wrapper (not installed)"
+    },
+    {
+      "sha": "70a0e251896fa796232f0411fe614d5b32032a46",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "ccad064807b6a7069bad7903a530a9e4ded78843",
+      "subject": "Матрица приёмки: случаи тестов интеграционной ветки"
+    },
+    {
+      "sha": "5e54e055d253acf8b8bdeb1f045310fa6c5f3a7f",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "a0311caf1febdd01acb622a3f77a081ec08a44d9",
+      "subject": "Документы: схема 5, контракты 1.2, владельцы, интеграционная приёмка"
+    },
+    {
+      "sha": "1924d7273685eb11235db22c6c58abb17d244f51",
+      "subject": "Результаты приёмки интеграционной ветки (вторая волна)"
+    },
+    {
+      "sha": "e89598f3fed2dad80917a1e42cd4faeeefba9931",
+      "subject": "Трассируемость: интеграционные требования"
+    },
+    {
+      "sha": "ef1f3ff1a712a83038b85807d36707156c09529f",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "d007484679963171f83d5da5aafbaae1413ff626",
+      "subject": "Итоговые документы chief-architect: интеграционный отчёт, состояние исследования, итоговый отчёт"
+    },
+    {
+      "sha": "4364d095c06376f086268795b3ac88df490c50dd",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "33c49a2f68fe5e4c48e40d15922684de8b2839ce",
+      "subject": "Итоговый отчёт: уточнено число находок"
+    },
+    {
+      "sha": "afa50ae9bf5f13f91edfd7bb743667540044aca3",
+      "subject": "Merge branch 'next-gen/architecture-v4' into next-gen/integration-v4"
+    },
+    {
+      "sha": "f29e0eed61e9f15715e764dfe5e318beb518b179",
+      "subject": "Проверять SHA-256 всех весов YOLO перед загрузкой"
+    },
+    {
+      "sha": "8b54ee282dcc751aede691667f220e46021651aa",
+      "subject": "Пропускать Hough, когда он не влияет на найденный циферблат"
+    },
+    {
+      "sha": "936b0c482d9923e8da41403a40ce015ab18a218a",
+      "subject": "Использовать геометрию эллипса без лишней оценки в Multi-Gauge"
+    },
+    {
+      "sha": "f557ae13e8144b31d91fca4f5e7309e93d485f6b",
+      "subject": "Переиспользовать геометрию масок и градиент проверки видимости"
+    },
+    {
+      "sha": "7ee7d7e67ed5fcf0c7e185cf61c9cc73830eaa70",
+      "subject": "Проверять структуру архива PyTorch перед загрузкой весов"
+    },
+    {
+      "sha": "1a48e82228258fdc8ca139fb784975695f99baaa",
+      "subject": "Результаты приёмки после переноса CV-PERF-01 (5 коммитов)"
+    },
+    {
+      "sha": "10006ec3f7da4f6fa7604756f4723ce1284e49cc",
+      "subject": "Ревью IND-REQ-03: отрицательные тесты обходов проверки весов YOLO, перечень путей загрузки; открытые пробелы F-1/F-2 (expectedFailure)"
+    },
+    {
+      "sha": "7813b4a92557be0b6c6bb967e819beebf8eba486",
+      "subject": "Обновить зависимости автономной сборки CPU"
+    },
+    {
+      "sha": "bad150e455010982c2b3828baf428c8f4dd7d555",
+      "subject": "config: диапазон портов Modbus/MQTT (остаток IND-DEP-002), проверки авторизации и chaos цикла 2"
+    },
+    {
+      "sha": "412dc2f88460831ea5dd68c733253b116f874133",
+      "subject": "requirements.lock: filelock 4.2.1, opentelemetry-api 1.45.2 (pip-audit: 13 известных уязвимостей транзитивных пакетов; совместимость проверена полным pytest в чистом окружении)"
+    },
+    {
+      "sha": "0f3ac06ce0dd9a4badc51b732f107f90944ce5d0",
+      "subject": "Цикл интеграции 2: отчёты и материалы (производительность, матрица функций, handoff на независимую приёмку), точка остановки"
+    },
+    {
+      "sha": "efc5a47ce5c8451376460e5da864ce340d4fb4fb",
+      "subject": "Допускать только веса .pt для YOLO и формат по расширению в реестре (F-1)"
+    },
+    {
+      "sha": "f43b13e605bccca86b3d8222befb06b51adb0b2f",
+      "subject": "Ограничить размер весов до копирования и хеширования (F-2)"
+    },
+    {
+      "sha": "fe45fbc6f57413ea7cd16830cd7eceb5ce9d9fc3",
+      "subject": "Загружать модели Needle из сверенных байт без повторного чтения файла (F-3)"
+    },
+    {
+      "sha": "b867a2b30f6161d311e5c821bd05b03b0083afcf",
+      "subject": "Закрепить SHA штатных моделей в коде и проверять манифест целиком (F-4, митигация)"
+    },
+    {
+      "sha": "08208cc86780a3f49630b4f69a52bb9bc93e39b8",
+      "subject": "Обновить устаревшее предупреждение diagnose_env и описание SEC-YOLO в матрице"
+    },
+    {
+      "sha": "7fd226a35229a6bdeae3add9c113232afa46d666",
+      "subject": "Отчёт ревью безопасности загрузки весов (IND-REQ-03, F-1…F-4)"
+    },
+    {
+      "sha": "0f58519bd3ccecd03bcc9a72c3bbf09c6b2d9855",
+      "subject": "Цикл интеграции 2: итоговые результаты регрессии, soak и статус гейтов, влив ревью безопасности весов"
+    },
+    {
+      "sha": "e4e43f87e9ab602c95ae0501dd24436ad9a08949",
+      "subject": "Журналы RTSP-фикстуры soak (доказательство восстановлений)"
+    },
+    {
+      "sha": "72b64e6f7f5fb8b177b9c5b3079f5d6cfdb50444",
+      "subject": "Итоговый манифест кандидата ng-candidate-c2"
+    },
+    {
+      "sha": "81c88f4deb62f1ed7f4563c1857d50c39019846f",
+      "subject": "Раннер приёмки: сопоставление junit по реальным файлам и классам, статус NO_EVIDENCE, тесты раннера"
+    },
+    {
+      "sha": "556e33d6c6fe98c3acc8973670a30890306c8b47",
+      "subject": "Документ исправления раннера и результаты приёмки C3 (56 PASS, 0 FAIL)"
+    },
+    {
+      "sha": "feeaa7cabbc4e8779c6b941c10baa422bfc54e54",
+      "subject": "IND-PERF-003: анализ причин разрыва офлайн/сервис (раздел 9), диагностические данные C3"
+    },
+    {
+      "sha": "999da81d859a76787f2d2117eb9bdbcb9b178483",
+      "subject": "Уточнение числа вызовов в разделе 9"
+    },
+    {
+      "sha": "9b218c5434d98bfcb8314265a1622de44f54fa5c",
+      "subject": "MQTT-форензика: сквозной учёт id по сохранённым данным soak цикла 2"
+    },
+    {
+      "sha": "1229ad9deddcbcdf13d7f4fa331d4cab02928cad",
+      "subject": "Стенд MQTT: шлюз готовности подписчика, журнал PUBLISH/PUBACK и регрессия причины пропусков"
+    },
+    {
+      "sha": "55fc6c9aa942f980b46de6a957294dee4cf264e7",
+      "subject": "Стенд soak цикла 2 в репозитории: копии transport_soak, rtsp_fixture и run_soak_v31 (78d74c0)"
+    },
+    {
+      "sha": "e38d3fd43c7a17dac6024b3737ef8545c44dbfb2",
+      "subject": "Стенд soak: открывать путь приложения к брокеру после повторной подписки; полный учёт id"
+    },
+    {
+      "sha": "2df4be13ed9ac34635865ce940246a8907ad9213",
+      "subject": "RTSP: проверка восстановления на уровне приложения, а не фикстуры"
+    },
+    {
+      "sha": "c4d33c0b3d034b9f8a9681442c1053e31dcd095f",
+      "subject": "MQTT: воспроизведение на 142f540, 412dc2f, 72b64e6 — без шлюза теряется хвост, со шлюзом 0 потерь"
+    },
+    {
+      "sha": "e6bc790df2cf2dc30fdeb266bb4abc86360c149d",
+      "subject": "MQTT_DELIVERY_FORENSICS.md: причина пропусков — гонка готовности подписчика стенда; RTSP PASS"
+    },
+    {
+      "sha": "fa32817e7adf0016153dfe4d215ed337405f2985",
+      "subject": "Результаты приёмки C3b после переноса Reliability (56 PASS, 0 FAIL)"
+    },
+    {
+      "sha": "d9ac8ddc5a77b1d54900f90f4977a2a3a1d3b805",
+      "subject": "fix(predictive): причинность ряда прогноза — только отсчёты с t ≤ now (P-01)"
+    },
+    {
+      "sha": "faf1affd35c3b10c22ede98a48b4db8a84c0b276",
+      "subject": "fix(predictive): ряд прогноза только из сегмента действующей ревизии шкалы (P-02)"
+    },
+    {
+      "sha": "7323c4e19be8b729deb031a881d14eb831a3fb6a",
+      "subject": "fix(planner): единая схема результата MILP и статусы без KeyError в API (M-01)"
+    },
+    {
+      "sha": "6e3530d4aa13202a817c3fd30fe7cf9f5bd8b3b9",
+      "subject": "fix(planner): обязательная позиция не пропадает из-за ID или фильтра группы (M-04)"
+    },
+    {
+      "sha": "62f3d15b9141d429d28810ec3f2e16ee4e945d7c",
+      "subject": "fix(planner): maxmin выполняет бюджет в каждом сценарии CAPEX, политика бюджета явная (M-02)"
+    },
+    {
+      "sha": "707bea56a1f3cfbc5cfcae005f468aa86a25e8b6",
+      "subject": "fix(calibration): цель — объявленная метка прогноза, наблюдение другой ревизии не обучает (I-01, частично)"
+    },
+    {
+      "sha": "fd0597f0fa787e8d3c0e4f2857b5c393322c01be",
+      "subject": "docs(math-fix-01): отчёт, результаты регрессии и пакет для повторного аудита"
+    },
+    {
+      "sha": "7673d063b2cee6b0e684d37d9329e90c50d4f5f0",
+      "subject": "Результаты приёмки C3c после MATH-FIX-01 (56 PASS, 0 FAIL)"
+    },
+    {
+      "sha": "2e488a26db4bd09be46c9cbcd7adfc33e9399a3b",
+      "subject": "Цикл 3: итоговый soak, статус гейтов, пакет повторного аудита, отчёт цикла"
+    }
+  ],
+  "ng_contracts_version": "ng-contracts/1.2",
+  "db_schema_latest_version": 5,
+  "models": {
+    "gauge_yolov8.pt": {
+      "sha256": "0bcc644b40023ec281464c9a1d5d0431718708d9caa4fc2ed677d1b470ea9e68",
+      "bytes": 6503658
+    },
+    "needle_keypoint_v31.pt": {
+      "sha256": "1ab9e7e0540604f9b5fd871bdfe5ebb6c53959b75b2127463a092a8e671192fe",
+      "bytes": 557569
+    },
+    "needle_seg_v31.pt": {
+      "sha256": "ca570bd622507c0e9e92875bb1f417f4df5a162e18b1af82ab679c73ecd605ba",
+      "bytes": 320823
+    },
+    "registry.json": {
+      "sha256": "f387f2c7208e044ae66ee6da7a2dcaa9c52f654f8cc34835091d2ab4087120ce",
+      "bytes": 2373
+    }
+  },
+  "model_registry": {
+    "gauge_yolov8_legacy": {
+      "sha256": "0bcc644b40023ec281464c9a1d5d0431718708d9caa4fc2ed677d1b470ea9e68",
+      "license": "AGPL-3.0 (Ultralytics)"
+    },
+    "needle_keypoint_v31_pt": {
+      "sha256": "1ab9e7e0540604f9b5fd871bdfe5ebb6c53959b75b2127463a092a8e671192fe",
+      "license": "MIT / BSD-3-Clause (PyTorch)"
+    },
+    "needle_seg_v31_pt": {
+      "sha256": "ca570bd622507c0e9e92875bb1f417f4df5a162e18b1af82ab679c73ecd605ba",
+      "license": "MIT / BSD-3-Clause (PyTorch)"
+    }
+  },
+  "dependencies": {
+    "requirements_txt_sha256": "4091c6b2ff915c0cbd7065e10a8a33c7f6791220125f8c70bce6e26462c5ad18",
+    "requirements_lock_sha256": "650e755b83e4d82f3472b09e15cc1c0d9dc48ce6cbbc21db7914423f86ff0078",
+    "requirements_dev_sha256": "3116ee6c90dee1f948b91f47d4f65b24b501decc1da72753f91be4620a4d4aba",
+    "perf_python_C1_GaugeVS": {
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "ultralytics": "8.4.183",
+      "fastapi": "0.156.4",
+      "starlette": "1.9.0",
+      "pydantic": "2.14.1",
+      "numpy": "2.5.2",
+      "opencv-python-headless": "5.0.0.93",
+      "opencv-python": "5.0.0.93",
+      "pillow": "12.3.0",
+      "aiosqlite": "0.22.1",
+      "uvicorn": "0.54.0",
+      "httpx": "0.28.1",
+      "cryptography": "50.0.2",
+      "psutil": "7.2.2",
+      "setuptools": "78.1.0",
+      "onnxruntime": "1.32.0",
+      "websockets": "17.3"
+    },
+    "architecture_venv": {
+      "fastapi": "0.165.0",
+      "starlette": "1.10.0",
+      "pydantic": "2.14.4",
+      "numpy": "2.5.5",
+      "opencv-python-headless": "5.1.0.95",
+      "pillow": "13.0.0",
+      "scipy": "1.18.1",
+      "aiosqlite": "0.22.1",
+      "uvicorn": "0.55.0",
+      "httpx": "0.29.0",
+      "cryptography": "50.0.2",
+      "pytest": "9.2.0",
+      "pytest-asyncio": "1.5.0",
+      "hypothesis": "6.170.26",
+      "psutil": "7.2.2",
+      "websockets": "17.4"
+    }
+  },
+  "base_candidate": "ng-candidate-c2 (72b64e6)",
+  "cycle3_sources": {
+    "reliability_review_mqtt": [
+      "f56449e",
+      "1faccb6",
+      "b63af8b",
+      "f8ba1c0",
+      "2d37b7c",
+      "cdaa32d",
+      "2f156d9"
+    ],
+    "math_fixes_v4": [
+      "1d86ca4",
+      "d6d9764",
+      "e8ccc34",
+      "06f820a",
+      "e36ecdd",
+      "69551ed",
+      "88fc308"
+    ],
+    "cherry_pick_flag": "-x"
+  },
+  "cycle3_results": {
+    "pytest": "296 passed, 1 skipped, 22 subtests",
+    "cv": "8/8",
+    "acceptance_runner": "56 PASS / 1 PARTIAL / 7 BLOCKED / 0 FAIL",
+    "soak_60min": "7673d06, 60.25 min, MQTT 15343 unique, 0 missing, 0 duplicates, exit 0",
+    "ind_perf_003": "FAIL"
+  }
+}

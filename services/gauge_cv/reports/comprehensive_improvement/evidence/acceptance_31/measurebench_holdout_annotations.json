@@ -1,0 +1,17 @@
+{
+  "source": "MeasureBench_unused / LOCKED_FINAL_TEST, releases fixed in dataset_manifest.json",
+  "selection": "First 2 by SHA-256(id + '-acceptance-2026-11-28') per group: ammeter, pressure_gauge, thermometer, voltmeter",
+  "protocol": "Only images with identifiable single reference dial, visible pivot and enough labelled ticks for a defined measurement span are included. Pixel anchors were annotated visually before inference. The target reading intervals are supplied by MeasureBench.",
+  "included": [
+    {"file":"ammeter_54.jpg","center":[298,218],"first_tick":[168,291],"last_tick":[423,300],"scale_min":0,"scale_max":1000,"direction":"cw"},
+    {"file":"pressure_gauge_83.jpg","center":[619,374],"first_tick":[546,378],"last_tick":[645,439],"scale_min":0,"scale_max":60,"direction":"cw"},
+    {"file":"thermometer_23.jpg","center":[367,544],"first_tick":[339,802],"last_tick":[577,544],"scale_min":40,"scale_max":130,"direction":"cw"},
+    {"file":"voltmeter_59.jpg","center":[363,327],"first_tick":[145,413],"last_tick":[272,96],"scale_min":0,"scale_max":500,"direction":"cw"}
+  ],
+  "excluded": [
+    {"file":"ammeter_58.jpg","reason":"Pivot is outside the marked visible gauge face"},
+    {"file":"pressure_gauge_65.jpg","reason":"Two plausible dials and no association with the single reference"},
+    {"file":"thermometer_34.jpg","reason":"Upper end of the scale is not a readable labelled tick"},
+    {"file":"voltmeter_105.jpg","reason":"Pivot is hidden by the instrument housing"}
+  ]
+}

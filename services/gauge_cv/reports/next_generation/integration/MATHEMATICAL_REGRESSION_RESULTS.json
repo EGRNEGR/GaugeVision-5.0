@@ -1,0 +1,80 @@
+{
+  "schema": "gv.math_fix_regression/1",
+  "task": "MATH-FIX-01 (GaugeVision Cycle 3 Extension)",
+  "branch": "next-gen/math-fixes-v4",
+  "base_commit": "72b64e6f7f5fb8b177b9c5b3079f5d6cfdb50444",
+  "base_tag_unchanged": "ng-candidate-c2",
+  "head_commit_code": "69551ed92475ec276f9ed109765be52021d00471",
+  "audit_source": "C:/Users/Egoru/Documents/GaugeVision-Mathematical-Audit/INDEPENDENT_MATHEMATICAL_AUDIT.md (evidence 23/23 SHA256 OK, проверено оркестратором)",
+  "environment": {"python": "3.12.9", "scipy": "1.18.1", "venv_tests": "_venvs/clean-c2", "venv_forecast_replay": "_venvs/analytics", "gpu": false},
+  "defects": [
+    {"id": 1, "audit_id": "P-01", "title": "причинность прогноза", "status": "FIXED", "commit": "1d86ca478976ed73b58fe735f85e9e1d59efb6f7",
+     "regression_tests": "tests/test_math_fix_causality.py", "tests_before": "6 failed", "tests_after": "6 passed",
+     "audit_example_before": {"yhat_h5_past_only": 10.0, "yhat_h5_with_future_point": 10.9167, "first_ts_with_future": "2023-11-14T22:14:15+00:00", "archive_until": "now+10 s", "future_bin": [[1182.0, 50.5]]},
+     "audit_example_after": {"yhat_h5_past_only": 10.0, "yhat_h5_with_future_point": 10.0, "first_ts_with_future": "2023-11-14T22:13:20+00:00", "archive_until": "now", "future_bin": [[1180.0, 1.0]]},
+     "depends_on": []},
+    {"id": 2, "audit_id": "P-02", "title": "ревизии калибровки", "status": "FIXED", "commit": "d6d97640b545da390802723f137ff71e034c2cf3",
+     "regression_tests": "tests/test_math_fix_calibration_rev.py", "tests_before": "4 failed (2 по поведению, 2 из-за отсутствующего интерфейса)", "tests_after": "4 passed",
+     "audit_example_before": {"collect_points": 7, "mixed_revisions": true},
+     "audit_example_after": {"collect_points": 1, "forecast_status": "insufficient_data", "eta": null},
+     "depends_on": [1]},
+    {"id": 3, "audit_id": "M-01", "title": "недопустимые задачи MILP / статусы API", "status": "FIXED", "commit": "e8ccc34fe99414d409c904b54e9037979432601f",
+     "regression_tests": "tests/test_math_fix_milp_status.py", "tests_before": "6 failed", "tests_after": "6 passed",
+     "audit_example_before": {"empty": "KeyError 'assumptions'", "infeasible": "KeyError 'assumptions'", "timeout_no_incumbent": "KeyError 'assumptions'", "empty_with_quota": "empty", "model_error": "infeasible"},
+     "audit_example_after": {"empty": "status=empty", "infeasible": "status=infeasible, plan=[]", "timeout_no_incumbent": "status=time_limit, has_feasible_solution=false; save_as -> HTTP 422, запись не вызывается", "empty_with_quota": "infeasible", "model_error": "numerical_error"},
+     "depends_on": []},
+    {"id": 4, "audit_id": "M-04", "title": "обязательные позиции MILP", "status": "FIXED", "commit": "06f820af6a71d93bf9526f4562bbdc03d5542e07",
+     "regression_tests": "tests/test_math_fix_mandatory.py", "tests_before": "5 failed (на e8ccc34)", "tests_after": "5 passed",
+     "audit_example_before": {"unknown_id": "optimal (ID проигнорирован)", "filtered_by_group": "optimal без обязательной позиции"},
+     "audit_example_after": {"unknown_id": "invalid_input", "filtered_by_group": "infeasible + mandatory_scope.out_of_scope"},
+     "depends_on": [3]},
+    {"id": 5, "audit_id": "M-02", "title": "maxmin и бюджет по сценариям", "status": "FIXED", "commit": "e36ecdd21185756bab70b47ad9e5f85e7e75e51b",
+     "regression_tests": "tests/test_math_fix_maxmin_budget.py", "tests_before": "3 failed (поведение: позиция выбрана при дефиците 100; перебор — расхождение уже на задаче 25)", "tests_after": "3 passed",
+     "accepted_semantics": "budget_policy=robust по умолчанию для maxmin: бюджеты для номинального CAPEX и CAPEX каждого сценария; nominal — явно, со сценарными затратами в ответе; цель maxmin не изменена",
+     "audit_example_before": {"schedule": ["A"], "npv_by_scenario": [190.0, 90.0], "scenario_x2_spend": 200, "budget": 100},
+     "audit_example_after": {"schedule": [], "budget_policy": "robust", "mandatory_variant": "infeasible"},
+     "depends_on": [3, 4]}
+  ],
+  "additional_commits": [
+    {"commit": "69551ed92475ec276f9ed109765be52021d00471", "audit_id": "I-01 (частично)", "status": "PARTIAL",
+     "regression_tests": "tests/test_math_fix_interval_calibrator.py", "tests_before": "2 failed, 1 passed", "tests_after": "3 passed",
+     "note": "калибратор выключен по умолчанию; цель — объявленная метка ts, наблюдение другой ревизии не обучает; I-02 и сглаженный CV-отсчёт не исправлены"}
+  ],
+  "pytest_full": {
+    "before_72b64e6_export": "251 passed, 1 skipped (совпадает с заявленной базой 251/1; segfault интерпретатора после итоговой строки)",
+    "after_69551ed": "278 passed, 1 skipped (+27 новых тестов, 0 изменённых ожиданий)",
+    "stabilization_fa32817_base": "269 passed, 1 skipped",
+    "stabilization_fa32817_plus_6_cherry_picks_simulated_912d829": "296 passed, 1 skipped (= 269 + 27)"
+  },
+  "milp_oracle": {
+    "script": "evidence/math_fix_01/milp_oracle_mathfix.py (копия checks/milp_oracle.py аудита с параметром режима)",
+    "historical_72b64e6_audit": {"original_1500": "1500/1500", "additional_180": "180/180", "note": "evidence/milp_oracle.json аудита"},
+    "after_nominal_semantics": {"original_1500": "1500/1500 (feasible 1114)", "additional_180": "180/180 (feasible 151)", "modes": {"npv/maxmin": "60/60", "weighted/maxmin": "30/30"}, "note": "maxmin с явным budget_policy=nominal — повтор исторической постановки"},
+    "after_robust_semantics_default": {"original_1500": "1500/1500", "additional_180": "180/180 (feasible 150)", "note": "оракул требует бюджет для номинала и каждого сценария CAPEX"},
+    "72b64e6_under_robust_semantics": {"original_1500": "1500/1500", "additional_180": "177/180", "maxmin_failures": 3, "note": "кандидат нарушал робастную бюджетную допустимость в 3 из 90 maxmin-задач"},
+    "new_defect_tasks": {"maxmin_robust_bruteforce": "240/240 (tests/test_math_fix_maxmin_budget.py, seed 20261201)", "status_cases": 6, "mandatory_cases": 5},
+    "legacy_single_period_ilp": "не менялся; не перезапускался в этом цикле (аудит: 2000/2000 bnb и HiGHS)"
+  },
+  "forecast_metrics": {
+    "legacy_locked_test_82_series": {
+      "before_72b64e6": {"h30_confusion_tp_fp_fn_tn": [122, 37, 1406, 1397], "h30_recall_pct": 7.98, "h30_precision_pct": 76.73, "h30_fpr_pct": 2.58, "pi95_cov_h5_h15_h30_h60": [90.46, 87.97, 84.82, 82.55]},
+      "after_69551ed": {"h30_confusion_tp_fp_fn_tn": [122, 37, 1406, 1397], "h30_recall_pct": 7.98, "h30_precision_pct": 76.73, "h30_fpr_pct": 2.58, "pi95_cov_h5_h15_h30_h60": [90.46, 87.97, 84.82, 82.55], "anomaly_far_pct": 33.75, "anomaly_f1_pct": 52.23},
+      "identical": true,
+      "why_unchanged": "протокол вызывает analyze_series с now = последний отсчёт, без будущих точек, дубликатов меток и смены ревизии — исправленные пути им не задействуются; S-01 (уставки по всему ряду) этим циклом не устранялся"
+    },
+    "p4_holdout_spot_192_origins": {"centers_different": 0, "widths_different": 0, "alarms_different": 0, "points": 768},
+    "historical_kept_as_historical": {
+      "recall_h30": "7,98 % (122 из 1 528), код 72b64e6 и 69551ed, протокол LOCKED TEST, 82 ряда",
+      "pi_calibration_p4": "покрытие 95,47–96,62 %, Winkler +21,8…104,3 % — ретроспектива P4 с точным y[t+h], код калибратора 72b64e6; рантайм-калибратор выключен",
+      "t2q_metropt": "ложные эпизоды 8,16 → 0,24 в сутки, архив одного компрессора, research/mathematical (в кандидате отсутствует)",
+      "failures_predicted_in_advance": "2 из 4 (за 4 и 5 мин) — T²+Q, ретроспектива",
+      "milp": "1500/1500 и 180/180 — код 72b64e6, номинальная постановка"
+    },
+    "degradations_found": "нет: на исторических протоколах метрики идентичны; на живом контуре прогноз после смены шкалы честно уходит в insufficient_data до накопления 6 точек и 20 с охвата нового сегмента (раньше выдавался прогноз по склейке)"
+  },
+  "cherry_pick_check": {
+    "sequence": ["1d86ca4", "d6d9764", "e8ccc34", "06f820a", "e36ecdd", "69551ed"],
+    "onto_stabilization_v4_fa32817": "чисто (git merge-tree), pytest 296/1",
+    "onto_integration_v4_72b64e6": "чисто (fast-forward эквивалент)"
+  }
+}

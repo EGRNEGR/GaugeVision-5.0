@@ -1,0 +1,23 @@
+# Данные и локальное окружение
+datasets/
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Веса LLM, видео и файлы времени выполнения
+*.gguf
+*.mp4
+logs/
+*.log
+*.log.*
+*.db-wal
+*.db-shm
+certs/
+*.key
+*.pem
+

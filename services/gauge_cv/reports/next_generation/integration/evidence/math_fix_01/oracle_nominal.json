@@ -1,0 +1,49 @@
+{
+  "mode": "nominal",
+  "tree": "C:\\Hakatons\\GaugeVision AI\\Research\\ng-v4\\math-fixes",
+  "original_inputs": {
+    "total": 1500,
+    "matched": 1500,
+    "feasible": 1114,
+    "mismatches": [],
+    "modes": {
+      "npv/single": [
+        500,
+        500
+      ],
+      "risk_years/single": [
+        500,
+        500
+      ],
+      "utility/single": [
+        500,
+        500
+      ]
+    }
+  },
+  "additional_inputs": {
+    "total": 180,
+    "matched": 180,
+    "feasible": 151,
+    "mismatches": [],
+    "modes": {
+      "weighted/expected": [
+        30,
+        30
+      ],
+      "npv/expected": [
+        60,
+        60
+      ],
+      "npv/maxmin": [
+        60,
+        60
+      ],
+      "weighted/maxmin": [
+        30,
+        30
+      ]
+    }
+  },
+  "elapsed_s": 13.948
+}

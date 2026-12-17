@@ -1,0 +1,29 @@
+{
+  "slides": 13,
+  "nativeLayerObjects": {
+    "text": 197,
+    "shape": 195,
+    "svg": 2,
+    "image": 9
+  },
+  "svgStates": 27,
+  "sourceImageCount": 11,
+  "svgFileCount": 40,
+  "pdfPages": 13,
+  "pdfPerPageTextChecks": [
+    "Целый щит",
+    "Цифровой журнал",
+    "Независимые потоки",
+    "Показание принято",
+    "Шкалы трубопроводов",
+    "Диспетчерская",
+    "Показать Ignition",
+    "Интервал прогноза",
+    "Ценность времени",
+    "383 040",
+    "PI-104",
+    "Башкортостан",
+    "Карточка для первого выезда"
+  ],
+  "importSmokeTest": "13 slides exercised with a mock Figma API"
+}

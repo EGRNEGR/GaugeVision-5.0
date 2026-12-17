@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<title>Камера создаёт историю измерений</title><desc>Мы ставим камеру там, откуда хорошо видно циферблат. Инженер один раз задаёт шкалу по кадру. После этого журнал начинает получать цифровые показания.</desc>
+<defs><pattern id="paper" width="10" height="69" patternUnits="userSpaceOnUse"><path d="M0 68.5h10" stroke="#B7C3BF" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#E9EBE4"/><rect width="100%" height="100%" fill="url(#paper)"/><path d="M41 0v1080" stroke="#B7C3BF"/>
+<rect x="86.390625" y="82.59375" width="1747.21875" height="1" fill="rgb(23, 25, 28)"/>
+<rect x="884.734375" y="395.5" width="948.875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="502.25" width="948.875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="609" width="948.875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="715.75" width="948.875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="738.78125" width="948.875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="809.5" width="948.875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="86.390625" y="1006.0625" width="1747.21875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<text x="86.390625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">GaugeVision AI</text>
+<text x="1737.65625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Лист 03</text>
+<text x="86.390625" y="337.1574" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">Камера </text>
+<text x="86.390625" y="450.2824" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">создаёт </text>
+<text x="86.390625" y="563.4073999999999" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">историю </text>
+<text x="86.390625" y="676.5323999999999" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">измерений</text>
+<text x="86.390625" y="770.5624" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">Точка наблюдения остаётся на </text>
+<text x="86.390625" y="820.953025" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">действующем оборудовании.</text>
+<text x="931.046875" y="351.049" font-family="Sofia Sans, sans-serif" font-size="43.2" font-weight="400" fill="rgb(23, 25, 28)">Кадр камеры</text>
+<text x="931.046875" y="457.799" font-family="Sofia Sans, sans-serif" font-size="43.2" font-weight="400" fill="rgb(23, 25, 28)">Положение стрелки</text>
+<text x="931.046875" y="564.549" font-family="Sofia Sans, sans-serif" font-size="43.2" font-weight="400" fill="rgb(23, 25, 28)">Калибровка</text>
+<text x="931.046875" y="671.299" font-family="Sofia Sans, sans-serif" font-size="43.2" font-weight="400" fill="rgb(23, 25, 28)">Запись в журнал</text>
+<text x="884.734375" y="781.118225" font-family="Martian Mono, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">PI-102</text>
+<text x="1058.109375" y="781.118225" font-family="Martian Mono, sans-serif" font-size="31.68" font-weight="700" fill="rgb(23, 25, 28)">1,21 МПа</text>
+<text x="1275.84375" y="781.118225" font-family="Martian Mono, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">Записала камера</text>
+<text x="1648.796875" y="779.320625" font-family="Martian Mono, sans-serif" font-size="24" font-weight="400" fill="rgb(69, 75, 83)">Иллюстрация</text>
+<text x="86.390625" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Журнал измерений и модернизации</text>
+<text x="1765.078125" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">2 / 2</text>
+</svg>

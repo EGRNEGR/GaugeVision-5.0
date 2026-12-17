@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<title>Время до уставки</title><desc>Давление растёт. Когда построим прогноз, на экране окажется оценка 13,18 минуты при 12,7 в известном сценарии. Это информационный сигнал для инженера. Спросите, какое действие он предпримет по штатному регламенту.</desc>
+<defs><pattern id="paper" width="10" height="69" patternUnits="userSpaceOnUse"><path d="M0 68.5h10" stroke="#B7C3BF" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#E9EBE4"/><rect width="100%" height="100%" fill="url(#paper)"/><path d="M41 0v1080" stroke="#B7C3BF"/>
+<g transform="translate(884.734375 229.671875)"><svg width="948.875" height="458.609375" viewBox="0 0 600 290" role="img" aria-label="Схема роста давления, уставка и диапазон прогноза" xmlns="http://www.w3.org/2000/svg"><path d="M44 18 V245 H575 M44 94 H575 M44 169 H575" class="grid" fill="none" stroke="rgba(66, 104, 150, 0.42)" stroke-width="1px" stroke-dasharray="none"></path><path d="M44 94 H575" class="threshold" fill="none" stroke="rgb(184, 50, 28)" stroke-width="3px" stroke-dasharray="7px, 8px"></path><path d="M50 231 L87 230 L126 212 L158 215 L197 196 L231 186 L271 166" class="observed" fill="none" stroke="rgb(23, 25, 28)" stroke-width="3px" stroke-dasharray="none"></path><path d="M271 166 L565 32 L565 137 Z" class="interval" fill="color(srgb 0.227451 0.172549 0.611765 / 0.15)" stroke="none" stroke-width="3px" stroke-dasharray="none"></path><path d="M271 166 L565 86" class="prediction" fill="none" stroke="rgb(58, 44, 156)" stroke-width="3px" stroke-dasharray="none"></path></svg></g>
+<rect x="86.390625" y="82.59375" width="1747.21875" height="1" fill="rgb(23, 25, 28)"/>
+<rect x="86.390625" y="1006.0625" width="1747.21875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<text x="86.390625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">GaugeVision AI</text>
+<text x="1737.65625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Лист 09</text>
+<text x="86.390625" y="425.079275" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">Время до </text>
+<text x="86.390625" y="538.2042749999999" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">уставки</text>
+<text x="86.390625" y="632.234275" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">При устойчивом росте инженер </text>
+<text x="86.390625" y="682.6249" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">получает прогноз и диапазон </text>
+<text x="86.390625" y="733.015525" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">неопределённости.</text>
+<text x="884.734375" y="747.25725" font-family="Martian Mono, sans-serif" font-size="76.8" font-weight="500" fill="rgb(58, 44, 156)">13,18 мин</text>
+<text x="884.734375" y="803.524475" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(69, 75, 83)">Оценка до уставки в стендовом сценарии</text>
+<text x="884.734375" y="849.664375" font-family="Sofia Sans, sans-serif" font-size="24" font-weight="400" fill="rgb(69, 75, 83)">Схема по результатам прогона 3.0. Ряды на схеме иллюстративные.</text>
+<text x="86.390625" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Журнал измерений и модернизации</text>
+<text x="1765.078125" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">2 / 2</text>
+</svg>

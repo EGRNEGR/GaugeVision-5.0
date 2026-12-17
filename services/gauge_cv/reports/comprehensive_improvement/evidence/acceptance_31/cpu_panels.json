@@ -1,0 +1,2291 @@
+{
+  "commit": "6482e703705fe16306c2136d414f466ccd0b719d",
+  "device": "cpu",
+  "detector_device": "CPU",
+  "scope": "Synthetic moving calibrated fixture; MultiGaugeProcessor including detection, tracking and reading",
+  "detector_weights": "gauge_yolov8.pt",
+  "torch": "2.14.1+cu130",
+  "opencv": "5.0.0",
+  "panels": [
+    {
+      "profile": "legacy",
+      "gauges": 1,
+      "frames": 8,
+      "expected_readings": 8,
+      "valid_readings": 8,
+      "readings_per_second": 16.88992687149767,
+      "fps": 16.88992687149767,
+      "duration_ms": {
+        "p50": 52.119,
+        "p95": 80.885,
+        "p99": 81.03,
+        "p100": 81.066
+      },
+      "redetection_ms_with_reading": {
+        "p50": 80.808,
+        "p95": 81.04,
+        "p99": 81.061,
+        "p100": 81.066
+      },
+      "tracking_ms_with_reading": {
+        "p50": 51.622,
+        "p95": 53.499,
+        "p99": 53.742,
+        "p100": 53.802
+      },
+      "mae_pct_of_span": 0.12478593053278503,
+      "rmse_pct_of_span": 0.1434038164125448,
+      "reading_error_pct_of_span": {
+        "p50": 0.115,
+        "p95": 0.235,
+        "p99": 0.237,
+        "p100": 0.238
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 8,
+      "rss_peak_mib": 763.15234375,
+      "cpu_pct_of_machine": 51.25,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 80.55040001636371,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 27.7
+          }
+        },
+        {
+          "total_ms": 51.59429996274412,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 51.053799979854375,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 52.58899996988475,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 81.0658999835141,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 29.0
+          }
+        },
+        {
+          "total_ms": 53.802300011739135,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 51.649700035341084,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 51.34969996288419,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "eco",
+      "gauges": 1,
+      "frames": 8,
+      "expected_readings": 8,
+      "valid_readings": 8,
+      "readings_per_second": 15.201076996896568,
+      "fps": 15.201076996896568,
+      "duration_ms": {
+        "p50": 58.347,
+        "p95": 87.637,
+        "p99": 88.355,
+        "p100": 88.535
+      },
+      "redetection_ms_with_reading": {
+        "p50": 87.253,
+        "p95": 88.407,
+        "p99": 88.509,
+        "p100": 88.535
+      },
+      "tracking_ms_with_reading": {
+        "p50": 58.079,
+        "p95": 62.058,
+        "p99": 63.009,
+        "p100": 63.246
+      },
+      "mae_pct_of_span": 0.12572217355434762,
+      "rmse_pct_of_span": 0.16777229075360003,
+      "reading_error_pct_of_span": {
+        "p50": 0.078,
+        "p95": 0.318,
+        "p99": 0.358,
+        "p100": 0.368
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 8,
+      "rss_peak_mib": 764.41796875,
+      "cpu_pct_of_machine": 49.9625,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 85.97040001768619,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 25.5
+          }
+        },
+        {
+          "total_ms": 63.246099976822734,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 58.19850001716986,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 58.49550000857562,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 88.53479998651892,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 32.0
+          }
+        },
+        {
+          "total_ms": 57.04290000721812,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 57.96010000631213,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 56.83019995922223,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "balanced",
+      "gauges": 1,
+      "frames": 8,
+      "expected_readings": 8,
+      "valid_readings": 8,
+      "readings_per_second": 12.156665377237161,
+      "fps": 12.156665377237161,
+      "duration_ms": {
+        "p50": 73.032,
+        "p95": 114.881,
+        "p99": 119.878,
+        "p100": 121.128
+      },
+      "redetection_ms_with_reading": {
+        "p50": 112.204,
+        "p95": 120.235,
+        "p99": 120.949,
+        "p100": 121.128
+      },
+      "tracking_ms_with_reading": {
+        "p50": 72.128,
+        "p95": 77.816,
+        "p99": 78.852,
+        "p100": 79.111
+      },
+      "mae_pct_of_span": 0.08050009733574989,
+      "rmse_pct_of_span": 0.09320322665990008,
+      "reading_error_pct_of_span": {
+        "p50": 0.086,
+        "p95": 0.142,
+        "p99": 0.155,
+        "p100": 0.158
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 8,
+      "rss_peak_mib": 782.27734375,
+      "cpu_pct_of_machine": 53.65625,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 121.12780002644286,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 49.7
+          }
+        },
+        {
+          "total_ms": 79.1112000006251,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 72.12189998244867,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 68.49950004834682,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 103.27939997659996,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 31.5
+          }
+        },
+        {
+          "total_ms": 67.87100003566593,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 73.9311000215821,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 72.13329995283857,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "precision",
+      "gauges": 1,
+      "frames": 8,
+      "expected_readings": 8,
+      "valid_readings": 8,
+      "readings_per_second": 11.639204449674034,
+      "fps": 11.639204449674034,
+      "duration_ms": {
+        "p50": 75.447,
+        "p95": 123.228,
+        "p99": 127.515,
+        "p100": 128.587
+      },
+      "redetection_ms_with_reading": {
+        "p50": 120.932,
+        "p95": 127.822,
+        "p99": 128.434,
+        "p100": 128.587
+      },
+      "tracking_ms_with_reading": {
+        "p50": 74.621,
+        "p95": 75.929,
+        "p99": 76.013,
+        "p100": 76.034
+      },
+      "mae_pct_of_span": 0.35746286562721025,
+      "rmse_pct_of_span": 0.3594358009731498,
+      "reading_error_pct_of_span": {
+        "p50": 0.348,
+        "p95": 0.416,
+        "p99": 0.425,
+        "p100": 0.427
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 8,
+      "rss_peak_mib": 790.57421875,
+      "cpu_pct_of_machine": 58.28125,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 128.5871000145562,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 42.9
+          }
+        },
+        {
+          "total_ms": 72.37489998806268,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 75.28049999382347,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 72.20340002095327,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 113.27590001747012,
+          "valid": 1,
+          "redetected": true,
+          "detections": 1,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 1,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 1,
+            "from_ellipse": 0,
+            "detect_ms": 42.1
+          }
+        },
+        {
+          "total_ms": 73.96219996735454,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 76.03389996802434,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 75.61429997440428,
+          "valid": 1,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "legacy",
+      "gauges": 2,
+      "frames": 8,
+      "expected_readings": 16,
+      "valid_readings": 16,
+      "readings_per_second": 24.53275076488729,
+      "fps": 12.266375382443645,
+      "duration_ms": {
+        "p50": 69.199,
+        "p95": 130.007,
+        "p99": 141.328,
+        "p100": 144.158
+      },
+      "redetection_ms_with_reading": {
+        "p50": 123.942,
+        "p95": 142.136,
+        "p99": 143.753,
+        "p100": 144.158
+      },
+      "tracking_ms_with_reading": {
+        "p50": 66.401,
+        "p95": 73.181,
+        "p99": 73.52,
+        "p100": 73.605
+      },
+      "mae_pct_of_span": 0.21422440310656915,
+      "rmse_pct_of_span": 0.23034400306021366,
+      "reading_error_pct_of_span": {
+        "p50": 0.171,
+        "p95": 0.349,
+        "p99": 0.376,
+        "p100": 0.382
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 16,
+      "rss_peak_mib": 795.12890625,
+      "cpu_pct_of_machine": 45.1875,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 103.72709995135665,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 37.4
+          }
+        },
+        {
+          "total_ms": 64.9455999955535,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 73.60529998550192,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 71.90639997133985,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 144.1577000077814,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 74.9
+          }
+        },
+        {
+          "total_ms": 66.31029996788129,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 66.49140000808984,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 61.04560004314408,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "eco",
+      "gauges": 2,
+      "frames": 8,
+      "expected_readings": 16,
+      "valid_readings": 16,
+      "readings_per_second": 25.155725731829875,
+      "fps": 12.577862865914938,
+      "duration_ms": {
+        "p50": 70.074,
+        "p95": 111.2,
+        "p99": 112.374,
+        "p100": 112.668
+      },
+      "redetection_ms_with_reading": {
+        "p50": 110.57,
+        "p95": 112.458,
+        "p99": 112.626,
+        "p100": 112.668
+      },
+      "tracking_ms_with_reading": {
+        "p50": 68.309,
+        "p95": 74.048,
+        "p99": 74.838,
+        "p100": 75.035
+      },
+      "mae_pct_of_span": 0.16652555261439053,
+      "rmse_pct_of_span": 0.19244190606550646,
+      "reading_error_pct_of_span": {
+        "p50": 0.167,
+        "p95": 0.334,
+        "p99": 0.359,
+        "p100": 0.365
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 16,
+      "rss_peak_mib": 796.72265625,
+      "cpu_pct_of_machine": 46.08125,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 108.47250005463138,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 41.4
+          }
+        },
+        {
+          "total_ms": 75.03549999091774,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 67.55509995855391,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 66.31699996069074,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 112.66810004599392,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 39.5
+          }
+        },
+        {
+          "total_ms": 71.08560000779107,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 69.06260002870113,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 65.84170000860468,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "balanced",
+      "gauges": 2,
+      "frames": 8,
+      "expected_readings": 16,
+      "valid_readings": 16,
+      "readings_per_second": 19.523849907844692,
+      "fps": 9.761924953922346,
+      "duration_ms": {
+        "p50": 86.464,
+        "p95": 150.326,
+        "p99": 150.612,
+        "p100": 150.683
+      },
+      "redetection_ms_with_reading": {
+        "p50": 150.174,
+        "p95": 150.632,
+        "p99": 150.673,
+        "p100": 150.683
+      },
+      "tracking_ms_with_reading": {
+        "p50": 86.159,
+        "p95": 88.499,
+        "p99": 89.035,
+        "p100": 89.169
+      },
+      "mae_pct_of_span": 0.10848910290977234,
+      "rmse_pct_of_span": 0.12347352354414741,
+      "reading_error_pct_of_span": {
+        "p50": 0.091,
+        "p95": 0.216,
+        "p99": 0.222,
+        "p100": 0.224
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 16,
+      "rss_peak_mib": 811.09765625,
+      "cpu_pct_of_machine": 56.49375,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 150.68279998376966,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 51.7
+          }
+        },
+        {
+          "total_ms": 89.16939998744056,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 85.41100000729784,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 86.43819997087121,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 149.66470003128052,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 61.7
+          }
+        },
+        {
+          "total_ms": 85.7759999926202,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 85.87920002173632,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 86.4892000099644,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "precision",
+      "gauges": 2,
+      "frames": 8,
+      "expected_readings": 16,
+      "valid_readings": 16,
+      "readings_per_second": 16.33979252273121,
+      "fps": 8.169896261365604,
+      "duration_ms": {
+        "p50": 101.957,
+        "p95": 207.583,
+        "p99": 226.693,
+        "p100": 231.47
+      },
+      "redetection_ms_with_reading": {
+        "p50": 197.346,
+        "p95": 228.058,
+        "p99": 230.787,
+        "p100": 231.47
+      },
+      "tracking_ms_with_reading": {
+        "p50": 93.464,
+        "p95": 111.264,
+        "p99": 112.044,
+        "p100": 112.239
+      },
+      "mae_pct_of_span": 0.1471697107455417,
+      "rmse_pct_of_span": 0.1539448520205826,
+      "reading_error_pct_of_span": {
+        "p50": 0.128,
+        "p95": 0.243,
+        "p99": 0.243,
+        "p100": 0.243
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 16,
+      "rss_peak_mib": 814.9375,
+      "cpu_pct_of_machine": 48.575,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 231.46989999804646,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 83.3
+          }
+        },
+        {
+          "total_ms": 108.34109998540953,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 112.23869997775182,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 86.25980000942945,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 163.22260000742972,
+          "valid": 2,
+          "redetected": true,
+          "detections": 2,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 2,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 2,
+            "from_ellipse": 0,
+            "detect_ms": 62.7
+          }
+        },
+        {
+          "total_ms": 95.57339997263625,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 90.74479999253526,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 91.3542999769561,
+          "valid": 2,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "legacy",
+      "gauges": 4,
+      "frames": 8,
+      "expected_readings": 32,
+      "valid_readings": 32,
+      "readings_per_second": 38.01293104259509,
+      "fps": 9.503232760648773,
+      "duration_ms": {
+        "p50": 93.469,
+        "p95": 146.356,
+        "p99": 146.65,
+        "p100": 146.724
+      },
+      "redetection_ms_with_reading": {
+        "p50": 146.199,
+        "p95": 146.671,
+        "p99": 146.713,
+        "p100": 146.724
+      },
+      "tracking_ms_with_reading": {
+        "p50": 90.765,
+        "p95": 96.673,
+        "p99": 97.152,
+        "p100": 97.272
+      },
+      "mae_pct_of_span": 0.23461959569585103,
+      "rmse_pct_of_span": 0.27303870563040594,
+      "reading_error_pct_of_span": {
+        "p50": 0.244,
+        "p95": 0.46,
+        "p99": 0.531,
+        "p100": 0.549
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 32,
+      "rss_peak_mib": 821.08984375,
+      "cpu_pct_of_machine": 46.53125,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 146.72399999108166,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 43.9
+          }
+        },
+        {
+          "total_ms": 94.87470000749454,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 88.53480004472658,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 92.0629000174813,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 145.67330002319068,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 45.1
+          }
+        },
+        {
+          "total_ms": 97.27180004119873,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 87.2096000239253,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 89.46769998874515,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "eco",
+      "gauges": 4,
+      "frames": 8,
+      "expected_readings": 32,
+      "valid_readings": 32,
+      "readings_per_second": 33.09965323147595,
+      "fps": 8.274913307868987,
+      "duration_ms": {
+        "p50": 105.131,
+        "p95": 177.38,
+        "p99": 187.298,
+        "p100": 189.778
+      },
+      "redetection_ms_with_reading": {
+        "p50": 172.067,
+        "p95": 188.007,
+        "p99": 189.423,
+        "p100": 189.778
+      },
+      "tracking_ms_with_reading": {
+        "p50": 102.708,
+        "p95": 110.077,
+        "p99": 111.142,
+        "p100": 111.409
+      },
+      "mae_pct_of_span": 0.23484743166938143,
+      "rmse_pct_of_span": 0.27318719468432445,
+      "reading_error_pct_of_span": {
+        "p50": 0.242,
+        "p95": 0.46,
+        "p99": 0.532,
+        "p100": 0.55
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 32,
+      "rss_peak_mib": 821.328125,
+      "cpu_pct_of_machine": 39.50625,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 189.77759999688715,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 70.3
+          }
+        },
+        {
+          "total_ms": 106.08439997304231,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 111.40850000083447,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 104.17820001021028,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 154.35609995620325,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 42.7
+          }
+        },
+        {
+          "total_ms": 101.23839997686446,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 100.91010003816336,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 98.82419998757541,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "balanced",
+      "gauges": 4,
+      "frames": 8,
+      "expected_readings": 32,
+      "valid_readings": 32,
+      "readings_per_second": 27.365770893895892,
+      "fps": 6.841442723473973,
+      "duration_ms": {
+        "p50": 128.827,
+        "p95": 204.684,
+        "p99": 210.059,
+        "p100": 211.402
+      },
+      "redetection_ms_with_reading": {
+        "p50": 201.805,
+        "p95": 210.442,
+        "p99": 211.21,
+        "p100": 211.402
+      },
+      "tracking_ms_with_reading": {
+        "p50": 128.04,
+        "p95": 129.19,
+        "p99": 129.208,
+        "p100": 129.213
+      },
+      "mae_pct_of_span": 0.12143042859089243,
+      "rmse_pct_of_span": 0.14068883634585613,
+      "reading_error_pct_of_span": {
+        "p50": 0.117,
+        "p95": 0.228,
+        "p99": 0.253,
+        "p100": 0.265
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 32,
+      "rss_peak_mib": 851.80078125,
+      "cpu_pct_of_machine": 54.99375,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 211.4020999870263,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 82.9
+          }
+        },
+        {
+          "total_ms": 127.54729995504022,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 129.1209000046365,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 125.56810001842678,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 192.2082999954,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 53.8
+          }
+        },
+        {
+          "total_ms": 128.53260000701994,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 125.75220002327114,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 129.21250000363216,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "precision",
+      "gauges": 4,
+      "frames": 8,
+      "expected_readings": 32,
+      "valid_readings": 32,
+      "readings_per_second": 23.5327184559446,
+      "fps": 5.88317961398615,
+      "duration_ms": {
+        "p50": 152.415,
+        "p95": 242.906,
+        "p99": 265.361,
+        "p100": 270.975
+      },
+      "redetection_ms_with_reading": {
+        "p50": 230.876,
+        "p95": 266.965,
+        "p99": 270.173,
+        "p100": 270.975
+      },
+      "tracking_ms_with_reading": {
+        "p50": 144.348,
+        "p95": 175.387,
+        "p99": 180.662,
+        "p100": 181.981
+      },
+      "mae_pct_of_span": 0.31682002408401055,
+      "rmse_pct_of_span": 0.3795369532170535,
+      "reading_error_pct_of_span": {
+        "p50": 0.3,
+        "p95": 0.697,
+        "p99": 0.735,
+        "p100": 0.746
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 32,
+      "rss_peak_mib": 851.0703125,
+      "cpu_pct_of_machine": 51.4125,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 270.97500005038455,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 66.7
+          }
+        },
+        {
+          "total_ms": 155.60569998342544,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 181.98069999925792,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 133.570600009989,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 190.77690003905445,
+          "valid": 4,
+          "redetected": true,
+          "detections": 4,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 4,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 4,
+            "from_ellipse": 0,
+            "detect_ms": 49.7
+          }
+        },
+        {
+          "total_ms": 138.20320001104847,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 139.472900016699,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 149.2238999926485,
+          "valid": 4,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "legacy",
+      "gauges": 8,
+      "frames": 8,
+      "expected_readings": 64,
+      "valid_readings": 64,
+      "readings_per_second": 40.62044943921486,
+      "fps": 5.077556179901857,
+      "duration_ms": {
+        "p50": 184.559,
+        "p95": 244.502,
+        "p99": 248.644,
+        "p100": 249.68
+      },
+      "redetection_ms_with_reading": {
+        "p50": 242.283,
+        "p95": 248.94,
+        "p99": 249.532,
+        "p100": 249.68
+      },
+      "tracking_ms_with_reading": {
+        "p50": 179.947,
+        "p95": 200.265,
+        "p99": 203.724,
+        "p100": 204.588
+      },
+      "mae_pct_of_span": 0.2621521509717009,
+      "rmse_pct_of_span": 0.32723626818178103,
+      "reading_error_pct_of_span": {
+        "p50": 0.213,
+        "p95": 0.572,
+        "p99": 0.742,
+        "p100": 0.836
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 64,
+      "rss_peak_mib": 850.546875,
+      "cpu_pct_of_machine": 32.8625,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 249.67960000503808,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 51.1
+          }
+        },
+        {
+          "total_ms": 187.29719996917993,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 181.81999999796972,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 204.5881999656558,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 234.88549998728558,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 49.2
+          }
+        },
+        {
+          "total_ms": 168.04330004379153,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 178.07349999202415,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 171.17380001582205,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "eco",
+      "gauges": 8,
+      "frames": 8,
+      "expected_readings": 64,
+      "valid_readings": 64,
+      "readings_per_second": 36.3456700381423,
+      "fps": 4.543208754767788,
+      "duration_ms": {
+        "p50": 206.83,
+        "p95": 276.103,
+        "p99": 283.329,
+        "p100": 285.136
+      },
+      "redetection_ms_with_reading": {
+        "p50": 272.232,
+        "p95": 283.845,
+        "p99": 284.877,
+        "p100": 285.136
+      },
+      "tracking_ms_with_reading": {
+        "p50": 204.349,
+        "p95": 211.153,
+        "p99": 212.152,
+        "p100": 212.402
+      },
+      "mae_pct_of_span": 0.26202588283847783,
+      "rmse_pct_of_span": 0.3272543188788195,
+      "reading_error_pct_of_span": {
+        "p50": 0.214,
+        "p95": 0.573,
+        "p99": 0.743,
+        "p100": 0.838
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 64,
+      "rss_peak_mib": 851.640625,
+      "cpu_pct_of_machine": 33.425,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 259.3277000123635,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 51.9
+          }
+        },
+        {
+          "total_ms": 193.82909999694675,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 212.40199997555465,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 202.44540000567213,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 285.13550001662225,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 67.5
+          }
+        },
+        {
+          "total_ms": 206.2521999469027,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 194.07020002836362,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 207.40790001582354,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "balanced",
+      "gauges": 8,
+      "frames": 8,
+      "expected_readings": 64,
+      "valid_readings": 64,
+      "readings_per_second": 28.40185428652157,
+      "fps": 3.550231785815196,
+      "duration_ms": {
+        "p50": 254.702,
+        "p95": 378.31,
+        "p99": 401.289,
+        "p100": 407.034
+      },
+      "redetection_ms_with_reading": {
+        "p50": 365.999,
+        "p95": 402.931,
+        "p99": 406.214,
+        "p100": 407.034
+      },
+      "tracking_ms_with_reading": {
+        "p50": 252.214,
+        "p95": 263.649,
+        "p99": 265.501,
+        "p100": 265.964
+      },
+      "mae_pct_of_span": 0.16302704542548976,
+      "rmse_pct_of_span": 0.20363875647345592,
+      "reading_error_pct_of_span": {
+        "p50": 0.119,
+        "p95": 0.391,
+        "p99": 0.416,
+        "p100": 0.435
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 64,
+      "rss_peak_mib": 853.55859375,
+      "cpu_pct_of_machine": 52.2125,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 324.96329996502027,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 75.6
+          }
+        },
+        {
+          "total_ms": 249.93290001293644,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 244.34829998062924,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 265.9640000201762,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 407.0343999774195,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 97.6
+          }
+        },
+        {
+          "total_ms": 256.70319999335334,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 251.72709999606013,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 252.7008000179194,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "precision",
+      "gauges": 8,
+      "frames": 8,
+      "expected_readings": 64,
+      "valid_readings": 64,
+      "readings_per_second": 24.890115970808296,
+      "fps": 3.111264496351037,
+      "duration_ms": {
+        "p50": 298.25,
+        "p95": 391.411,
+        "p99": 404.86,
+        "p100": 408.222
+      },
+      "redetection_ms_with_reading": {
+        "p50": 356.167,
+        "p95": 359.788,
+        "p99": 360.11,
+        "p100": 360.19
+      },
+      "tracking_ms_with_reading": {
+        "p50": 289.077,
+        "p95": 382.842,
+        "p99": 403.146,
+        "p100": 408.222
+      },
+      "mae_pct_of_span": 0.4149930022404389,
+      "rmse_pct_of_span": 0.4644190941082647,
+      "reading_error_pct_of_span": {
+        "p50": 0.453,
+        "p95": 0.669,
+        "p99": 0.9,
+        "p100": 1.003
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 64,
+      "rss_peak_mib": 853.3359375,
+      "cpu_pct_of_machine": 50.8375,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 352.1441000048071,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 72.3
+          }
+        },
+        {
+          "total_ms": 278.2230000011623,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 408.2217000541277,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 306.70089996419847,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 360.19040003884584,
+          "valid": 8,
+          "redetected": true,
+          "detections": 8,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 8,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 8,
+            "from_ellipse": 0,
+            "detect_ms": 71.3
+          }
+        },
+        {
+          "total_ms": 288.3550000260584,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 289.79870001785457,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 287.6679999753833,
+          "valid": 8,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "legacy",
+      "gauges": 16,
+      "frames": 8,
+      "expected_readings": 128,
+      "valid_readings": 123,
+      "readings_per_second": 40.42683772682512,
+      "fps": 2.629387819630902,
+      "duration_ms": {
+        "p50": 361.451,
+        "p95": 438.189,
+        "p99": 438.452,
+        "p100": 438.518
+      },
+      "redetection_ms_with_reading": {
+        "p50": 438.048,
+        "p95": 438.471,
+        "p99": 438.509,
+        "p100": 438.518
+      },
+      "tracking_ms_with_reading": {
+        "p50": 359.623,
+        "p95": 400.851,
+        "p99": 410.957,
+        "p100": 413.484
+      },
+      "mae_pct_of_span": 0.4266267962571774,
+      "rmse_pct_of_span": 0.5163464784742903,
+      "reading_error_pct_of_span": {
+        "p50": 0.418,
+        "p95": 0.885,
+        "p99": 1.542,
+        "p100": 1.829
+      },
+      "gross_error_count": 0,
+      "loc_center_within_quarter_radius": 128,
+      "rss_peak_mib": 853.5546875,
+      "cpu_pct_of_machine": 30.68125,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 437.5780000118539,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 93.7
+          }
+        },
+        {
+          "total_ms": 359.95110002113506,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 335.36010002717376,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 362.95149999205023,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 438.51820001145825,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 84.1
+          }
+        },
+        {
+          "total_ms": 335.3963000117801,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 413.4840000187978,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 359.2940999660641,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "eco",
+      "gauges": 16,
+      "frames": 8,
+      "expected_readings": 128,
+      "valid_readings": 124,
+      "readings_per_second": 37.249152491704365,
+      "fps": 2.4031711284970556,
+      "duration_ms": {
+        "p50": 398.509,
+        "p95": 489.034,
+        "p99": 503.648,
+        "p100": 507.302
+      },
+      "redetection_ms_with_reading": {
+        "p50": 481.205,
+        "p95": 504.692,
+        "p99": 506.78,
+        "p100": 507.302
+      },
+      "tracking_ms_with_reading": {
+        "p50": 395.837,
+        "p95": 415.048,
+        "p99": 419.271,
+        "p100": 420.327
+      },
+      "mae_pct_of_span": 0.9653359243596765,
+      "rmse_pct_of_span": 6.058703017522367,
+      "reading_error_pct_of_span": {
+        "p50": 0.419,
+        "p95": 0.955,
+        "p99": 1.782,
+        "p100": 67.223
+      },
+      "gross_error_count": 1,
+      "loc_center_within_quarter_radius": 128,
+      "rss_peak_mib": 854.83203125,
+      "cpu_pct_of_machine": 31.19375,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 455.1083000260405,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 78.4
+          }
+        },
+        {
+          "total_ms": 420.3272000304423,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 382.83039996167645,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 397.8090000455268,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 507.30179995298386,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 108.4
+          }
+        },
+        {
+          "total_ms": 399.2085999925621,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 393.86409998405725,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 372.4854000029154,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "balanced",
+      "gauges": 16,
+      "frames": 8,
+      "expected_readings": 128,
+      "valid_readings": 128,
+      "readings_per_second": 27.861218135615438,
+      "fps": 1.7413261334759649,
+      "duration_ms": {
+        "p50": 528.406,
+        "p95": 745.844,
+        "p99": 788.973,
+        "p100": 799.755
+      },
+      "redetection_ms_with_reading": {
+        "p50": 722.739,
+        "p95": 792.054,
+        "p99": 798.215,
+        "p100": 799.755
+      },
+      "tracking_ms_with_reading": {
+        "p50": 523.367,
+        "p95": 547.929,
+        "p99": 552.758,
+        "p100": 553.965
+      },
+      "mae_pct_of_span": 5.508412766650704,
+      "rmse_pct_of_span": 18.392125636067913,
+      "reading_error_pct_of_span": {
+        "p50": 0.323,
+        "p95": 65.274,
+        "p99": 66.727,
+        "p100": 66.751
+      },
+      "gross_error_count": 10,
+      "loc_center_within_quarter_radius": 128,
+      "rss_peak_mib": 854.26953125,
+      "cpu_pct_of_machine": 51.825,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 645.7229999941774,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 123.6
+          }
+        },
+        {
+          "total_ms": 504.41490003140643,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 529.8208000021987,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 526.9910999923013,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 799.7551999869756,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 109.8
+          }
+        },
+        {
+          "total_ms": 519.7424999787472,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 553.964700025972,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 513.787499978207,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    },
+    {
+      "profile": "precision",
+      "gauges": 16,
+      "frames": 8,
+      "expected_readings": 128,
+      "valid_readings": 125,
+      "readings_per_second": 24.608442278965754,
+      "fps": 1.5749403058538083,
+      "duration_ms": {
+        "p50": 650.141,
+        "p95": 699.691,
+        "p99": 708.947,
+        "p100": 711.261
+      },
+      "redetection_ms_with_reading": {
+        "p50": 673.032,
+        "p95": 677.687,
+        "p99": 678.101,
+        "p100": 678.204
+      },
+      "tracking_ms_with_reading": {
+        "p50": 612.279,
+        "p95": 700.972,
+        "p99": 709.203,
+        "p100": 711.261
+      },
+      "mae_pct_of_span": 3.0465388106526685,
+      "rmse_pct_of_span": 13.0656499660474,
+      "reading_error_pct_of_span": {
+        "p50": 0.354,
+        "p95": 1.325,
+        "p99": 65.303,
+        "p100": 66.084
+      },
+      "gross_error_count": 5,
+      "loc_center_within_quarter_radius": 128,
+      "rss_peak_mib": 855.76953125,
+      "cpu_pct_of_machine": 50.6375,
+      "peak_torch_cuda_mib": null,
+      "samples": [
+        {
+          "total_ms": 667.859299981501,
+          "valid": 16,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 97.5
+          }
+        },
+        {
+          "total_ms": 553.4957000054419,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 670.1038999599405,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 632.4235999491066,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 678.2044999999925,
+          "valid": 15,
+          "redetected": true,
+          "detections": 16,
+          "detect_info": {
+            "yolo": true,
+            "yolo_boxes": 21,
+            "tiled": false,
+            "tiled_boxes": 0,
+            "from_yolo": 16,
+            "from_ellipse": 0,
+            "detect_ms": 93.3
+          }
+        },
+        {
+          "total_ms": 592.1351000433788,
+          "valid": 15,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 574.074300006032,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        },
+        {
+          "total_ms": 711.2611999618821,
+          "valid": 16,
+          "redetected": false,
+          "detections": 0,
+          "detect_info": {}
+        }
+      ]
+    }
+  ]
+}

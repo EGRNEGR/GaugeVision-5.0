@@ -1,0 +1,33 @@
+{
+  "tree": "C:\\Hakatons\\GaugeVision AI\\Research\\ng-v4\\math-fixes",
+  "report": {
+    "GasTurbine": {
+      "origins": 48,
+      "centers_different": 0,
+      "widths_different": 0,
+      "points_evaluated": 192,
+      "alarms_different": 0
+    },
+    "Hydraulic": {
+      "origins": 48,
+      "centers_different": 0,
+      "widths_different": 0,
+      "points_evaluated": 192,
+      "alarms_different": 0
+    },
+    "MetroPT3": {
+      "origins": 48,
+      "centers_different": 0,
+      "widths_different": 0,
+      "points_evaluated": 192,
+      "alarms_different": 0
+    },
+    "SKAB": {
+      "origins": 48,
+      "centers_different": 0,
+      "widths_different": 0,
+      "points_evaluated": 192,
+      "alarms_different": 0
+    }
+  }
+}

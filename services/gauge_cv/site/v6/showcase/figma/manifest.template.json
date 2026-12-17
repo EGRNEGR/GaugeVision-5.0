@@ -1,0 +1,10 @@
+{
+  "name": "GaugeVision AI — импорт журнала",
+  "id": "REPLACE_WITH_LOCAL_DEVELOPMENT_PLUGIN_ID",
+  "api": "1.0.0",
+  "main": "import.js",
+  "ui": "import.html",
+  "editorType": ["slides"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

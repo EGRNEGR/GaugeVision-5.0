@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><title>До расчёта</title><rect x="0" y="0" width="1920" height="1080" fill="#E9EBE4"/>
+<rect x="0" y="32" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="64" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="96" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="128" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="160" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="192" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="224" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="256" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="288" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="320" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="352" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="384" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="416" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="448" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="480" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="512" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="544" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="576" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="608" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="640" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="672" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="704" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="736" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="768" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="800" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="832" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="864" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="896" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="928" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="960" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="992" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1024" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1056" width="1920" height="1" fill="#C7D1D3"/>
+<text x="81.818" y="490.208" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">План</text>
+<text x="81.818" y="593.476" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">превращается в ТЗ</text>
+<text x="81.818" y="641.377" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">Выбранные позиции, требования к</text>
+<text x="81.818" y="674.979" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">интеграции и порядок приёмки.</text>
+<rect x="860.797" y="404.045" width="977.385" height="271.91" fill="#ecede7"/>
+<rect x="860.797" y="404.045" width="1.01" height="271.91" fill="#a3b4c3"/>
+<rect x="860.797" y="404.045" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="1837.172" y="404.045" width="1.01" height="271.91" fill="#a3b4c3"/>
+<rect x="860.797" y="674.945" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="871.954" y="411.139" width="511.683" height="257.721" fill="#f1f2ec"/>
+<rect x="871.954" y="411.139" width="1.01" height="257.721" fill="#a3b4c3"/>
+<rect x="871.954" y="411.139" width="511.683" height="1.01" fill="#a3b4c3"/>
+<rect x="1382.627" y="411.139" width="1.01" height="257.721" fill="#a3b4c3"/>
+<rect x="871.954" y="667.851" width="511.683" height="1.01" fill="#a3b4c3"/>
+<text x="886.47" y="458.575" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">GaugeVision AI</text>
+<text x="887.108" y="504.218" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="40.404" font-weight="700" letter-spacing="0">Черновик</text>
+<text x="1011.213" y="500.968" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="40.404" font-weight="700" letter-spacing="0">ТЗ</text>
+<text x="905.124" y="539.801" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">Спецификация</text>
+<text x="1001.213" y="536.9" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">оборудования</text>
+<text x="905.785" y="561.699" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">Монтаж и</text>
+<text x="968.477" y="559.648" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">интеграция</text>
+<text x="906.446" y="583.302" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">Порядок</text>
+<text x="962.575" y="581.584" fill="#17191c" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">приёмки</text>
+<rect x="1394.589" y="469.829" width="209.091" height="43.372" fill="#17191c"/>
+<text x="1409.819" y="496.767" fill="#f1f2ec" font-family="Sofia Sans" font-size="16.162" font-weight="660" letter-spacing="0">Сформировать черновик</text>
+<text x="1394.589" y="539.46" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Состав работ берётся из текущего расчёта.</text>
+<text x="1394.589" y="603.287" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="650" letter-spacing="0">Пример ТЗ со стенда, DOCX</text></svg>

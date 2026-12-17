@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.env
+
+# Runtime data: TLS keys and readings database are generated locally
+certs/
+data/
+# Разметка и состав выборок валидации — не runtime-данные, публикуются
+!reports/industrial_validation/data/
+*.db
+*.db-journal
+*.pem
+*.key
+
+# Exports and logs
+*.csv
+!reports/**/REQUIREMENTS_TRACEABILITY_MATRIX*.csv
+!reports/industrial_validation/evidence/scada/*.csv
+!reports/next_generation/evidence/**/*.csv
+!reports/final_integration/RTM_*.csv
+*.log
+!reports/industrial_validation/evidence/scada/*.log
+!reports/final_integration/evidence/test_runs/*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+# Secrets and JS deps
+.env.*
+!.env.example
+node_modules/
+.autopilot/serve.*
+
+# Локальные материалы: референсы и исходники видео — вне git
+references/
+desktop.ini
+
+# Локальные пути стендовых инструментов валидации
+reports/remediation/tests/.validation_tools.json

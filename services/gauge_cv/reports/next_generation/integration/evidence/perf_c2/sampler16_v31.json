@@ -1,0 +1,341 @@
+{
+ "cams": 16,
+ "seconds": 25.0,
+ "readings": {
+  "34e3d057": 6,
+  "a1553513": 6,
+  "c821e99d": 6,
+  "c21bfe48": 7,
+  "ebff4930": 7,
+  "82e9cf5c": 5,
+  "3827a8b1": 7,
+  "dcaca54c": 6,
+  "b9896d41": 7,
+  "82169164": 5,
+  "ece97ab3": 5,
+  "63ffe67f": 6,
+  "246dd6c6": 5,
+  "11f41c52": 6,
+  "699f9345": 6,
+  "9dc41d21": 6
+ },
+ "process_ms": {
+  "34e3d057": [
+   356.9,
+   7.0,
+   7.7,
+   401.1,
+   395.7,
+   423.3
+  ],
+  "a1553513": [
+   2221.3,
+   35.1,
+   45.3,
+   2057.4,
+   2223.9,
+   2274.6
+  ],
+  "c821e99d": [
+   518.7,
+   109.3,
+   109.9,
+   112.4,
+   99.0,
+   108.9
+  ],
+  "c21bfe48": [
+   593.9,
+   89.6,
+   103.2,
+   79.7,
+   89.6,
+   75.3,
+   86.5
+  ],
+  "ebff4930": [
+   716.5,
+   75.9,
+   74.4,
+   86.6,
+   72.1,
+   99.0,
+   83.2
+  ],
+  "82e9cf5c": [
+   3866.2,
+   6.9,
+   10.8,
+   3570.2,
+   4086.9
+  ],
+  "3827a8b1": [
+   681.7,
+   69.2,
+   82.8,
+   89.0,
+   96.0,
+   76.6,
+   86.2
+  ],
+  "dcaca54c": [
+   399.2,
+   99.0,
+   81.0,
+   75.9,
+   155.2,
+   33.8
+  ],
+  "b9896d41": [
+   1007.9,
+   39.2,
+   38.5,
+   1149.7,
+   1030.4,
+   1035.0,
+   1089.2
+  ],
+  "82169164": [
+   3201.6,
+   101.9,
+   38.9,
+   29.3,
+   38.2
+  ],
+  "ece97ab3": [
+   3731.7,
+   11.6,
+   11.5,
+   3419.9,
+   3692.4
+  ],
+  "63ffe67f": [
+   218.5,
+   38.2,
+   46.8,
+   251.3,
+   348.4,
+   73.3
+  ],
+  "246dd6c6": [
+   2962.8,
+   40.9,
+   67.5,
+   3088.9,
+   35.9
+  ],
+  "11f41c52": [
+   1637.5,
+   129.9,
+   155.0,
+   113.7,
+   87.0,
+   141.5
+  ],
+  "699f9345": [
+   877.6,
+   38.7,
+   34.8,
+   969.4,
+   1025.2,
+   932.6
+  ],
+  "9dc41d21": [
+   332.1,
+   65.1,
+   82.8,
+   86.5,
+   72.8,
+   82.0
+  ]
+ },
+ "adaptive_modes": {
+  "34e3d057": {
+   "eco_idle": 125
+  },
+  "a1553513": {
+   "event_burst": 66,
+   "eco_idle": 59
+  },
+  "c821e99d": {
+   "event_burst": 44,
+   "eco_idle": 81
+  },
+  "c21bfe48": {
+   "event_burst": 59,
+   "eco_idle": 66
+  },
+  "ebff4930": {
+   "event_burst": 51,
+   "eco_idle": 74
+  },
+  "82e9cf5c": {
+   "event_burst": 43,
+   "eco_idle": 82
+  },
+  "3827a8b1": {
+   "event_burst": 45,
+   "eco_idle": 80
+  },
+  "dcaca54c": {
+   "eco_idle": 35,
+   "event_burst": 90
+  },
+  "b9896d41": {
+   "event_burst": 41,
+   "eco_idle": 84
+  },
+  "82169164": {
+   "eco_idle": 42,
+   "event_burst": 83
+  },
+  "ece97ab3": {
+   "event_burst": 58,
+   "eco_idle": 67
+  },
+  "63ffe67f": {
+   "eco_idle": 36,
+   "event_burst": 89
+  },
+  "246dd6c6": {
+   "eco_idle": 41,
+   "event_burst": 84
+  },
+  "11f41c52": {
+   "event_burst": 91,
+   "eco_idle": 34
+  },
+  "699f9345": {
+   "event_burst": 50,
+   "eco_idle": 75
+  },
+  "9dc41d21": {
+   "event_burst": 44,
+   "eco_idle": 81
+  }
+ },
+ "executor_queue_len": {
+  "max": 14,
+  "mean": 13.76
+ },
+ "top_frames": {
+  "vision": [
+   [
+    "vision.py:_find_dial_opencv:407 -> vision.py:_find_dial_opencv",
+    1896
+   ],
+   [
+    "vision.py:_needle_angle_hough:734 -> vision.py:_needle_angle_hough",
+    36
+   ],
+   [
+    "vision.py:assess_dial_suitability:557 -> vision.py:assess_dial_suitability",
+    30
+   ],
+   [
+    "vision.py:yolo_gauge_boxes:217 -> conv.py:_conv_forward",
+    20
+   ],
+   [
+    "vision.py:needle_masks:647 -> vision.py:needle_masks",
+    13
+   ],
+   [
+    "vision.py:needle_masks:652 -> vision.py:needle_masks",
+    11
+   ],
+   [
+    "vision.py:needle_masks:648 -> vision.py:needle_masks",
+    10
+   ],
+   [
+    "vision.py:assess_dial_suitability:561 -> vision.py:assess_dial_suitability",
+    10
+   ],
+   [
+    "vision.py:assess_dial_suitability:556 -> _index_tricks_impl.py:__getitem__",
+    8
+   ],
+   [
+    "vision.py:normalize_dial:323 -> vision.py:normalize_dial",
+    7
+   ],
+   [
+    "vision.py:_ellipse_candidates:350 -> vision.py:_ellipse_candidates",
+    6
+   ],
+   [
+    "streamer.py:encode_jpeg:52 -> streamer.py:encode_jpeg",
+    6
+   ]
+  ],
+  "capture": [
+   [
+    "stream_manager.py:_run:865 -> threading.py:wait",
+    16570
+   ],
+   [
+    "stream_manager.py:_run:865 -> stream_manager.py:_run",
+    367
+   ],
+   [
+    "stream_manager.py:_run:853 -> stream_manager.py:_run",
+    229
+   ],
+   [
+    "stream_manager.py:_run:853 -> threading.py:wait",
+    167
+   ],
+   [
+    "stream_manager.py:_run:856 -> stream_manager.py:_run",
+    11
+   ]
+  ],
+  "loop": [
+   [
+    "windows_events.py:_poll",
+    1070
+   ],
+   [
+    "stream_manager.py:_detect_partial_occlusion:161 -> _methods.py:_var",
+    2
+   ],
+   [
+    "config.py:get_sf_db_path:84 -> <frozen ntpath>:realpath",
+    2
+   ],
+   [
+    "stream_manager.py:analyze:179 -> stream_manager.py:analyze",
+    2
+   ],
+   [
+    "stream_manager.py:_detect_partial_occlusion:161 -> _methods.py:_mean",
+    2
+   ],
+   [
+    "stream_manager.py:analyze:179 -> _methods.py:_var",
+    1
+   ],
+   [
+    "stream_manager.py:analyze:182 -> stream_manager.py:analyze",
+    1
+   ],
+   [
+    "stream_manager.py:check_motion_wakeup:338 -> stream_manager.py:check_motion_wakeup",
+    1
+   ],
+   [
+    "stream_manager.py:check_motion_wakeup:321 -> stream_manager.py:check_motion_wakeup",
+    1
+   ],
+   [
+    "windows_events.py:recv",
+    1
+   ],
+   [
+    "stream_manager.py:analyze:179 -> _methods.py:_mean",
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "started": "2026-11-28T19:31:38.613713+00:00",
+  "test": "gpu_panels",
+  "reason_stopped": null,
+  "exit_code": 0,
+  "samples": [
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 154,
+      "vram_free_mib": 7746,
+      "utilization_pct": 0,
+      "elapsed_s": 0.1
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 299,
+      "vram_free_mib": 7601,
+      "utilization_pct": 4,
+      "elapsed_s": 3.0
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 6.1
+    },
+    {
+      "temperature_c": 58,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 2,
+      "elapsed_s": 9.1
+    },
+    {
+      "temperature_c": 57,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 12.1
+    },
+    {
+      "temperature_c": 58,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 3,
+      "elapsed_s": 15.2
+    },
+    {
+      "temperature_c": 58,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 18.5
+    },
+    {
+      "temperature_c": 58,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 21.6
+    },
+    {
+      "temperature_c": 59,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 24.9
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 29,
+      "elapsed_s": 28.1
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 31.2
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 34.4
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 4,
+      "elapsed_s": 37.5
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 40.8
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 44.0
+    },
+    {
+      "temperature_c": 60,
+      "vram_used_mib": 305,
+      "vram_free_mib": 7595,
+      "utilization_pct": 0,
+      "elapsed_s": 47.1
+    }
+  ],
+  "whea": []
+}

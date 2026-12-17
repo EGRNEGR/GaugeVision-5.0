@@ -1,0 +1,91 @@
+{
+ "schema": "gv.candidate_manifest/1",
+ "candidate": "ng-candidate-final-r2 (имя «4.0» не присвоено)",
+ "code_sha_measured": "5f631e25a879d04d6ca3d98c0d41688b9fadc7d7",
+ "branch": "next-gen/final-v4",
+ "base": "6c4fe4771cf9e23266b3091d036247f06c55feb3 (ng-candidate-c3)",
+ "baseline_31": "142f540708376b8cb586de1276f12c86dfc5f459",
+ "commits_over_c3": [
+  {
+   "sha": "c4c409b",
+   "subject": "perf: настраиваемое число потоков CV через окружение"
+  },
+  {
+   "sha": "01da8a4",
+   "subject": "perf: ужесточение чтения потоков CV, верхняя граница workers 32, предупреждение о конкуренции потоков, тесты"
+  },
+  {
+   "sha": "072dc81",
+   "subject": "perf: потоки CV применяются при любом исходе загрузки YOLO, явный 0 допустим, герметичные тесты без .env"
+  },
+  {
+   "sha": "254e411",
+   "subject": "docs: профили потоков CV (по умолчанию C3 и высокая нагрузка)"
+  },
+  {
+   "sha": "ed9cc71",
+   "subject": "Манифест кандидата final-v4 и результаты раннера приёмки"
+  },
+  {
+   "sha": "97c0701",
+   "subject": "fix: точки бюджетной кривой без решения не выдаются за недопустимые"
+  },
+  {
+   "sha": "26fecc9",
+   "subject": "fix: бюджетная кривая не называется фронтом Парето"
+  },
+  {
+   "sha": "5f631e2",
+   "subject": "fix: сводка многопериодного плана и ТЗ — годовой эффект и статус решателя"
+  }
+ ],
+ "integrated_sources": {
+  "perf_final": "93d6d3f (cherry-pick -x -> c4c409b)",
+  "math_final": "588e662, fab5a79, 86fb022 (cherry-pick -x -> 97c0701, 26fecc9, 5f631e2)"
+ },
+ "not_integrated": [
+  "5334a2a, 5bda0e7 (диагностика Sol, не нужна коду)"
+ ],
+ "trees": {
+  "final": "ng-v4/final",
+  "bench_tree": "ng-v4/_bench/final-c4/tree (detached 254e411 + untracked perf02 probe и perf_scale_bench.py)"
+ },
+ "file_sha256": {
+  "app/config.py": "884a9e6c46734d6155ebeaf3d24d1146a3d59b5635a333306565791044d49001",
+  "app/vision.py": "c23bb0b83c3929e2fa3fe3dd2c30f7040bb8bdf86087a2fd2572c7f5d7f23189",
+  "tests/test_vision_thread_config.py": "067fdd1687c2014637b2825def895ab27e152472ff389bfd21eb0ba45ad1f2e5",
+  "docs/CV_THREAD_PROFILES.md": "0d733571437d2a109b485aa2459cd5cdfd40177d38607f0fab7bccc802a1c0f2",
+  "requirements.lock": "650e755b83e4d82f3472b09e15cc1c0d9dc48ce6cbbc21db7914423f86ff0078",
+  "models/gauge_yolov8.pt": "0bcc644b40023ec281464c9a1d5d0431718708d9caa4fc2ed677d1b470ea9e68",
+  "models/needle_keypoint_v31.pt": "1ab9e7e0540604f9b5fd871bdfe5ebb6c53959b75b2127463a092a8e671192fe",
+  "models/needle_seg_v31.pt": "ca570bd622507c0e9e92875bb1f417f4df5a162e18b1af82ab679c73ecd605ba",
+  "app/investment_planner.py": "e500d8e0a4287c025bd377cc62c73fb6a1c6339cc0245a3932fadc7494a70af8",
+  "app/main.py": "f02bbe9793e38c9c16a508dc72661512b1ad29055e1d1bc946a4d6e20975cbf1",
+  "app/modernization_optimizer.py": "4a9dcf80c4c4d2daf2b45519daee88746986758bee37166f3db6b7437c0c282c",
+  "app/spec_generator.py": "7d6c3a66a9da338efca3256d112948f5a4ed2aea844cce44346d42458c9cd6bc"
+ },
+ "versions": {
+  "python": "3.12.9",
+  "torch_bench_c1": "2.14.1+cu130 (CUDA не использовалась)",
+  "torch_lock_clean_c2": "2.15.0+cpu",
+  "opencv": "5.0.0",
+  "ultralytics": "8.4.183"
+ },
+ "tests": {
+  "pytest_full_clean_c2": "343 passed, 1 skipped (2 прогона с faulthandler, rc=0)",
+  "targeted_r2": "44 passed (math_final x2 + thread_config)",
+  "acceptance_runner": {
+   "PASS": 56,
+   "PARTIAL": 1,
+   "BLOCKED": 7,
+   "FAIL": 0
+  },
+  "carried_from_ed9cc71": "реплеи, сервисные прогоны, soak 15 мин (код доставки и CV не менялся)"
+ },
+ "evidence_dir": "ng-v4/_bench/final-c4/out",
+ "default_behaviour": "идентично C3 (см. FINAL_INTEGRATION_REPORT.md раздел 2)",
+ "previous_point": {
+  "tag": "ng-candidate-final",
+  "sha": "ed9cc715ef94a924c6fe61698da8b77a39b3759a"
+ }
+}

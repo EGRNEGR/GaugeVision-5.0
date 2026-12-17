@@ -1,0 +1,78 @@
+{
+  "cycles": [
+    {
+      "off_s": 1796105056.835,
+      "on_s": 1796105071.84,
+      "outage_s": 15.0,
+      "detected_after_off_s": 0.9,
+      "stale_presented_as_current": 0,
+      "stale_examples": [],
+      "status_online_during_outage_samples": [],
+      "frames_resumed_after_on_s": 4.43,
+      "status_online_after_on_s": 4.43,
+      "first_new_measurement": {
+        "observed_after_on_s": 4.93,
+        "reading_ts_after_on_s": 4.82,
+        "age_at_observation_s": 0.12,
+        "instruments_fresh": 4,
+        "instruments_total": 4
+      },
+      "all_instruments_fresh_after_on_s": 4.93,
+      "fail_count_max_during": 4,
+      "pass": true
+    },
+    {
+      "off_s": 1796105116.84,
+      "on_s": 1796105131.855,
+      "outage_s": 15.02,
+      "detected_after_off_s": 1.01,
+      "stale_presented_as_current": 0,
+      "stale_examples": [],
+      "status_online_during_outage_samples": [],
+      "frames_resumed_after_on_s": 4.52,
+      "status_online_after_on_s": 4.52,
+      "first_new_measurement": {
+        "observed_after_on_s": 5.02,
+        "reading_ts_after_on_s": 4.85,
+        "age_at_observation_s": 0.18,
+        "instruments_fresh": 4,
+        "instruments_total": 4
+      },
+      "all_instruments_fresh_after_on_s": 5.02,
+      "fail_count_max_during": 4,
+      "pass": true
+    }
+  ],
+  "cycles_n": 2,
+  "windows_outside_observation": 1,
+  "identity": {
+    "initial": [
+      [
+        "49182ba2-5778-4762-9ff2-e1134a127306",
+        "RTSP-PI-103",
+        "897e094e-3f25-4231-a86b-90b89b291830",
+        37
+      ],
+      [
+        "595287af-9403-45b0-9dfd-598b43de254a",
+        "RTSP-PI-104",
+        "897e094e-3f25-4231-a86b-90b89b291830",
+        38
+      ],
+      [
+        "7ee0ff2c-8e68-44a7-90c9-69009941df7d",
+        "RTSP-PI-102",
+        "897e094e-3f25-4231-a86b-90b89b291830",
+        39
+      ],
+      [
+        "897e094e-3f25-4231-a86b-90b89b291830",
+        "RTSP-PI-101",
+        "897e094e-3f25-4231-a86b-90b89b291830",
+        36
+      ]
+    ],
+    "changes_observed": 0
+  },
+  "pass": true
+}

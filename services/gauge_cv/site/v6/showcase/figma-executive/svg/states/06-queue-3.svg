@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><title>Локальная очередь</title><rect x="0" y="0" width="1920" height="1080" fill="#E9EBE4"/>
+<rect x="0" y="32" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="64" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="96" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="128" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="160" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="192" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="224" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="256" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="288" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="320" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="352" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="384" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="416" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="448" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="480" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="512" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="544" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="576" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="608" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="640" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="672" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="704" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="736" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="768" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="800" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="832" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="864" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="896" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="928" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="960" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="992" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1024" width="1920" height="1" fill="#C7D1D3"/>
+<rect x="0" y="1056" width="1920" height="1" fill="#C7D1D3"/>
+<text x="81.818" y="421.773" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">Связь прервалась.</text>
+<text x="81.818" y="525.041" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">Измерения</text>
+<text x="81.818" y="628.309" fill="#17191c" font-family="Sofia Sans Extra Condensed" font-size="114.748" font-weight="760" letter-spacing="-2.869">сохранились.</text>
+<text x="81.818" y="676.211" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">Обработка на площадке. Локальная</text>
+<text x="81.818" y="709.813" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">запись и доставка после</text>
+<text x="81.818" y="743.415" fill="#17191c" font-family="Sofia Sans" font-size="25.859" font-weight="400" letter-spacing="0">восстановления.</text>
+<rect x="860.797" y="393.25" width="977.385" height="293.501" fill="#ecede7"/>
+<rect x="860.797" y="393.25" width="1.01" height="293.501" fill="#a3b4c3"/>
+<rect x="860.797" y="393.25" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="1837.172" y="393.25" width="1.01" height="293.501" fill="#a3b4c3"/>
+<rect x="860.797" y="685.74" width="977.385" height="1.01" fill="#a3b4c3"/>
+<rect x="886.854" y="427.688" width="10.496" height="10.496" fill="#1d6640"/>
+<text x="905.431" y="439.308" fill="#17191c" font-family="Sofia Sans" font-size="18.182" font-weight="700" letter-spacing="0">Данные остаются на узле</text>
+<rect x="886.854" y="460.312" width="1.01" height="96.971" fill="#a3b4c3"/>
+<rect x="886.854" y="460.312" width="336.459" height="1.01" fill="#a3b4c3"/>
+<rect x="1222.303" y="460.312" width="1.01" height="96.971" fill="#a3b4c3"/>
+<rect x="886.854" y="556.272" width="336.459" height="1.01" fill="#a3b4c3"/>
+<text x="987.091" y="489.602" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Локальный журнал</text>
+<text x="1040.942" y="532.623" fill="#17191c" font-family="Martian Mono" font-size="40.404" font-weight="680" letter-spacing="0">3</text>
+<text x="1331.82" y="515.363" fill="#17191c" font-family="Sofia Sans" font-size="12.121" font-weight="400" letter-spacing="0">Обрыв</text>
+<rect x="1475.65" y="460.312" width="1.01" height="96.971" fill="#a3b4c3"/>
+<rect x="1475.65" y="460.312" width="336.475" height="1.01" fill="#a3b4c3"/>
+<rect x="1811.114" y="460.312" width="1.01" height="96.971" fill="#a3b4c3"/>
+<rect x="1475.65" y="556.272" width="336.475" height="1.01" fill="#a3b4c3"/>
+<text x="1589.46" y="489.602" fill="#17191c" font-family="Sofia Sans" font-size="16.162" font-weight="400" letter-spacing="0">Диспетчерская</text>
+<text x="1629.738" y="532.623" fill="#17191c" font-family="Martian Mono" font-size="40.404" font-weight="680" letter-spacing="0">0</text>
+<rect x="886.854" y="571.014" width="30.224" height="35.543" fill="#ebd45a"/>
+<rect x="886.854" y="571.014" width="1.01" height="35.543" fill="#a3b4c3"/>
+<rect x="886.854" y="571.014" width="30.224" height="1.01" fill="#a3b4c3"/>
+<rect x="916.068" y="571.014" width="1.01" height="35.543" fill="#a3b4c3"/>
+<rect x="886.854" y="605.547" width="30.224" height="1.01" fill="#a3b4c3"/>
+<text x="892.063" y="589.96" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="400" letter-spacing="0">01</text>
+<rect x="922.24" y="571.014" width="30.224" height="35.543" fill="#ebd45a"/>
+<rect x="922.24" y="571.014" width="1.01" height="35.543" fill="#a3b4c3"/>
+<rect x="922.24" y="571.014" width="30.224" height="1.01" fill="#a3b4c3"/>
+<rect x="951.454" y="571.014" width="1.01" height="35.543" fill="#a3b4c3"/>
+<rect x="922.24" y="605.547" width="30.224" height="1.01" fill="#a3b4c3"/>
+<text x="927.448" y="589.96" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="400" letter-spacing="0">02</text>
+<rect x="957.625" y="571.014" width="30.224" height="35.543" fill="#ebd45a"/>
+<rect x="957.625" y="571.014" width="1.01" height="35.543" fill="#a3b4c3"/>
+<rect x="957.625" y="571.014" width="30.224" height="1.01" fill="#a3b4c3"/>
+<rect x="986.839" y="571.014" width="1.01" height="35.543" fill="#a3b4c3"/>
+<rect x="957.625" y="605.547" width="30.224" height="1.01" fill="#a3b4c3"/>
+<text x="962.833" y="589.96" fill="#17191c" font-family="Martian Mono" font-size="14.141" font-weight="400" letter-spacing="0">03</text>
+<text x="886.854" y="645.595" fill="#454b53" font-family="Sofia Sans" font-size="14.141" font-weight="400" letter-spacing="0">Сценарий восстановления связи</text>
+<rect x="1480.085" y="620.288" width="1.01" height="40.405" fill="#a3b4c3"/>
+<rect x="1480.085" y="620.288" width="174.495" height="1.01" fill="#a3b4c3"/>
+<rect x="1653.57" y="620.288" width="1.01" height="40.405" fill="#a3b4c3"/>
+<rect x="1480.085" y="659.683" width="174.495" height="1.01" fill="#a3b4c3"/>
+<text x="1495.315" y="645.98" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="660" letter-spacing="0">Восстановить связь</text>
+<rect x="1660.23" y="620.288" width="1.01" height="40.405" fill="#a3b4c3"/>
+<rect x="1660.23" y="620.288" width="151.894" height="1.01" fill="#a3b4c3"/>
+<rect x="1811.114" y="620.288" width="1.01" height="40.405" fill="#a3b4c3"/>
+<rect x="1660.23" y="659.683" width="151.894" height="1.01" fill="#a3b4c3"/>
+<text x="1675.46" y="645.98" fill="#454b53" font-family="Sofia Sans" font-size="16.162" font-weight="660" letter-spacing="0">Проиграть сцену</text></svg>

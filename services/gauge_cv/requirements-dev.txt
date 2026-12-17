@@ -1,0 +1,7 @@
+# GaugeVision AI — зависимости проверок (не нужны для работы сервиса). Установка: pip install -r requirements.txt -r requirements-dev.txt
+pytest>=8.0
+pytest-asyncio>=1.0         # asyncio_mode=auto задан в pytest.ini
+pytest-timeout>=2.3         # раннер приёмки запускает pytest с --timeout
+hypothesis>=6.100           # tests/test_investment_planner.py (ветка analytics-v4)
+psutil>=5.9                 # tests/industrial/test_frame_decode_limits.py (ветка industrial-v4)
+scipy>=1.11                 # опционально: решатель HiGHS investment_planner, исследовательские скрипты

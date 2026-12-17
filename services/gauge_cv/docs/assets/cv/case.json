@@ -1,0 +1,28 @@
+{
+  "commit": "9fe9db71ee28dda083ede8861385d041bac0c1cd",
+  "file": "voc_new_425.jpg",
+  "dataset": "MeterFL",
+  "license": "CC BY-SA 4.0",
+  "source_sha256": "74dcd2d9acf65e3579b3384087baa2abc251807c7152d5940b9b26d27cda5cf9",
+  "benchmark": "historical Primary, exploratory per-frame evaluation",
+  "reference": {
+    "kind": "point",
+    "value": 0.0375
+  },
+  "scale": [
+    0.0,
+    0.1
+  ],
+  "legacy": {
+    "value": 0.06226271468115235,
+    "angle": 308.6598082540901,
+    "localized": true
+  },
+  "engine": {
+    "value": 0.03733029092983457,
+    "angle": 243.1,
+    "localized": true,
+    "confidence": 0.7597,
+    "method": "fusion/seg+kpt"
+  }
+}

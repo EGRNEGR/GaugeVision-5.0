@@ -1,0 +1,168 @@
+{
+  "evidence": "..\\..\\_bench\\out\\soak_60min_c2",
+  "commit": "412dc2f88460831ea5dd68c733253b116f874133",
+  "duration_min": 60.21,
+  "outages": [
+    {
+      "start_s": 305.07,
+      "released_s": 366.85,
+      "drained_s": 397.5
+    },
+    {
+      "start_s": 912.09,
+      "released_s": 976.27,
+      "drained_s": 1036.94
+    },
+    {
+      "start_s": 1516.22,
+      "released_s": 1583.89,
+      "drained_s": 1614.26
+    },
+    {
+      "start_s": 2117.97,
+      "released_s": 2181.94,
+      "drained_s": 2212.8
+    },
+    {
+      "start_s": 2723.62,
+      "released_s": 2786.39,
+      "drained_s": 2816.63
+    },
+    {
+      "start_s": 3330.92,
+      "released_s": 3396.3,
+      "drained_s": 3438.44
+    }
+  ],
+  "stages": {
+    "created_in_queue": 15101,
+    "id_range_last": 15101,
+    "absent_from_queue_table": 0,
+    "marked_sent_after_puback": 15101,
+    "still_pending": 0,
+    "received_unique": 15101,
+    "received_duplicates": 0,
+    "received_not_in_queue": 0
+  },
+  "missing_total": 0,
+  "missing_by_class": {
+    "acked_before_subscriber_ready": {
+      "n": 0,
+      "ranges": []
+    },
+    "boundary_batch": {
+      "n": 0,
+      "ranges": []
+    },
+    "acked_with_subscriber": {
+      "n": 0,
+      "ranges": []
+    },
+    "not_sent": {
+      "n": 0,
+      "ranges": []
+    }
+  },
+  "not_sent_created_s": [],
+  "broker_restarts": [
+    {
+      "epoch": 1,
+      "bind_s": 366.715,
+      "tcp_connections_s": [
+        366.847,
+        367.123,
+        381.633
+      ],
+      "app_first_puback_s": 393.278,
+      "subscriber_first_rx_s": 393.259,
+      "app_before_subscriber": false,
+      "lead_s": -0.018,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 2,
+      "bind_s": 975.307,
+      "tcp_connections_s": [
+        975.679,
+        976.273,
+        990.011
+      ],
+      "app_first_puback_s": 1001.399,
+      "subscriber_first_rx_s": 1001.378,
+      "app_before_subscriber": false,
+      "lead_s": -0.021,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 3,
+      "bind_s": 1583.825,
+      "tcp_connections_s": [
+        1583.845,
+        1583.892,
+        1584.347
+      ],
+      "app_first_puback_s": 1604.324,
+      "subscriber_first_rx_s": 1604.308,
+      "app_before_subscriber": false,
+      "lead_s": -0.016,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 4,
+      "bind_s": 2181.786,
+      "tcp_connections_s": [
+        2181.941,
+        2181.955,
+        2192.325
+      ],
+      "app_first_puback_s": 2203.875,
+      "subscriber_first_rx_s": 2203.862,
+      "app_before_subscriber": false,
+      "lead_s": -0.013,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 5,
+      "bind_s": 2786.238,
+      "tcp_connections_s": [
+        2786.394,
+        2786.657,
+        2800.561
+      ],
+      "app_first_puback_s": 2812.267,
+      "subscriber_first_rx_s": 2812.246,
+      "app_before_subscriber": false,
+      "lead_s": -0.021,
+      "lost_ids": [],
+      "lost_n": 0
+    },
+    {
+      "epoch": 6,
+      "bind_s": 3396.059,
+      "tcp_connections_s": [
+        3396.305,
+        3396.523,
+        3409.146
+      ],
+      "app_first_puback_s": 3420.63,
+      "subscriber_first_rx_s": 3420.619,
+      "app_before_subscriber": false,
+      "lead_s": -0.01,
+      "lost_ids": [],
+      "lost_n": 0
+    }
+  ],
+  "harness_summary": {
+    "receipts_with_seq": 15101,
+    "unique_receipts": 15101,
+    "first_seq": 1,
+    "last_seq": 15101,
+    "sent_database_rows_in_observed_range": 15101,
+    "missing_database_rows_in_observed_range": 0,
+    "seq_gaps_in_observed_range": 0
+  }
+}

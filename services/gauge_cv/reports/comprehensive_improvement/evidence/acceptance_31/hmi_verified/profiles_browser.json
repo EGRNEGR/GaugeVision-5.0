@@ -1,0 +1,57 @@
+{
+  "screens": [
+    {
+      "viewport": "1920x1080",
+      "profiles": [
+        "legacy",
+        "eco",
+        "balanced",
+        "precision"
+      ],
+      "calibration": true,
+      "sourceRows": 8,
+      "overlay": true,
+      "websockets": 1,
+      "wsMessages": 15,
+      "errors": []
+    },
+    {
+      "viewport": "1440x900",
+      "profiles": [
+        "legacy",
+        "eco",
+        "balanced",
+        "precision"
+      ],
+      "calibration": true,
+      "sourceRows": 8,
+      "overlay": true,
+      "websockets": 1,
+      "wsMessages": 6,
+      "errors": []
+    },
+    {
+      "viewport": "1280x720",
+      "profiles": [
+        "legacy",
+        "eco",
+        "balanced",
+        "precision"
+      ],
+      "calibration": true,
+      "sourceRows": 8,
+      "overlay": true,
+      "websockets": 1,
+      "wsMessages": 14,
+      "errors": []
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "docWidth": 390,
+    "hasVideo": true,
+    "hasCameraControls": true,
+    "httpStatus": 200
+  },
+  "issues": []
+}

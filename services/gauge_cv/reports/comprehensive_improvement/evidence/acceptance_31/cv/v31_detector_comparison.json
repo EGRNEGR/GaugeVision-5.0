@@ -1,0 +1,2257 @@
+{
+  "commit": "e34c6e4f86736b1c514e1b049836c4da910380ca",
+  "manifest_sha256": "e545afe8866da0e4fcab8e1323b0abb1d48c8bf1a7999fd7348989affb962465",
+  "device": "CPU",
+  "scope": "Retrospective research recipes, not a new independent holdout",
+  "subsets": {
+    "val": {
+      "legacy_v8": {
+        "n": 71,
+        "loc_pct": 94.37,
+        "valid_n": 65,
+        "valid_pct": 91.55,
+        "mae_pct": 1.26,
+        "mae_ci95_pct": [
+          1.07,
+          1.45
+        ],
+        "rmse_pct": 1.517,
+        "med_pct": 1.0,
+        "p90_pct": 2.4,
+        "p95_pct": 2.79,
+        "max_pct": 3.699,
+        "gross_n": 0,
+        "gross_pct": 0.0,
+        "gross_ci95_pct": [
+          0.0,
+          0.0
+        ],
+        "needle_ms_mean": 28.84,
+        "needle_ms_p95": 41.27,
+        "expected_images": 71,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 6,
+        "p99_pct": 3.544,
+        "det_ms_mean": 189.61,
+        "by_model": {
+          "M5": {
+            "n": 71,
+            "loc_pct": 94.37,
+            "valid_n": 65,
+            "valid_pct": 91.55,
+            "mae_pct": 1.26,
+            "mae_ci95_pct": [
+              1.07,
+              1.45
+            ],
+            "rmse_pct": 1.52,
+            "med_pct": 1.0,
+            "p90_pct": 2.4,
+            "p95_pct": 2.79,
+            "max_pct": 3.7,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 28.84,
+            "needle_ms_p95": 41.27
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 91.55,
+            "mae_pct": 1.26,
+            "p95_pct": 2.79,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 91.55,
+            "mae_pct": 1.26,
+            "p95_pct": 2.79,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 91.55,
+            "mae_pct": 1.26,
+            "p95_pct": 2.79,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 88.73,
+            "mae_pct": 1.27,
+            "p95_pct": 2.79,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 47.89,
+            "mae_pct": 1.26,
+            "p95_pct": 2.69,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 2.82,
+            "mae_pct": 1.18,
+            "p95_pct": 2.11,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_prec_olddet": {
+        "n": 71,
+        "loc_pct": 94.37,
+        "valid_n": 68,
+        "valid_pct": 95.77,
+        "mae_pct": 1.99,
+        "mae_ci95_pct": [
+          1.05,
+          3.68
+        ],
+        "rmse_pct": 6.842,
+        "med_pct": 1.03,
+        "p90_pct": 2.42,
+        "p95_pct": 2.92,
+        "max_pct": 55.124,
+        "gross_n": 1,
+        "gross_pct": 1.47,
+        "gross_ci95_pct": [
+          0.0,
+          4.41
+        ],
+        "needle_ms_mean": 54.1,
+        "needle_ms_p95": 74.49,
+        "expected_images": 71,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 3,
+        "p99_pct": 20.454,
+        "det_ms_mean": 189.61,
+        "by_model": {
+          "M5": {
+            "n": 71,
+            "loc_pct": 94.37,
+            "valid_n": 68,
+            "valid_pct": 95.77,
+            "mae_pct": 1.99,
+            "mae_ci95_pct": [
+              1.05,
+              3.68
+            ],
+            "rmse_pct": 6.84,
+            "med_pct": 1.03,
+            "p90_pct": 2.42,
+            "p95_pct": 2.92,
+            "max_pct": 55.12,
+            "gross_n": 1,
+            "gross_pct": 1.47,
+            "gross_ci95_pct": [
+              0.0,
+              4.41
+            ],
+            "needle_ms_mean": 54.1,
+            "needle_ms_p95": 74.49
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 95.77,
+            "mae_pct": 1.99,
+            "p95_pct": 2.92,
+            "gross_pct": 1.47
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 95.77,
+            "mae_pct": 1.99,
+            "p95_pct": 2.92,
+            "gross_pct": 1.47
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 94.37,
+            "mae_pct": 1.19,
+            "p95_pct": 2.74,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 94.37,
+            "mae_pct": 1.19,
+            "p95_pct": 2.74,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 94.37,
+            "mae_pct": 1.19,
+            "p95_pct": 2.74,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 83.1,
+            "mae_pct": 1.2,
+            "p95_pct": 2.8,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_eco_newdet": {
+        "n": 71,
+        "loc_pct": 95.77,
+        "valid_n": 66,
+        "valid_pct": 92.96,
+        "mae_pct": 2.24,
+        "mae_ci95_pct": [
+          1.11,
+          4.32
+        ],
+        "rmse_pct": 8.246,
+        "med_pct": 1.0,
+        "p90_pct": 2.4,
+        "p95_pct": 2.75,
+        "max_pct": 65.908,
+        "gross_n": 1,
+        "gross_pct": 1.52,
+        "gross_ci95_pct": [
+          0.0,
+          4.55
+        ],
+        "needle_ms_mean": 36.66,
+        "needle_ms_p95": 53.47,
+        "expected_images": 71,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 5,
+        "p99_pct": 25.473,
+        "det_ms_mean": 158.0,
+        "by_model": {
+          "M5": {
+            "n": 71,
+            "loc_pct": 95.77,
+            "valid_n": 66,
+            "valid_pct": 92.96,
+            "mae_pct": 2.24,
+            "mae_ci95_pct": [
+              1.11,
+              4.32
+            ],
+            "rmse_pct": 8.25,
+            "med_pct": 1.0,
+            "p90_pct": 2.4,
+            "p95_pct": 2.75,
+            "max_pct": 65.91,
+            "gross_n": 1,
+            "gross_pct": 1.52,
+            "gross_ci95_pct": [
+              0.0,
+              4.55
+            ],
+            "needle_ms_mean": 36.66,
+            "needle_ms_p95": 53.47
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 92.96,
+            "mae_pct": 2.24,
+            "p95_pct": 2.75,
+            "gross_pct": 1.52
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 92.96,
+            "mae_pct": 2.24,
+            "p95_pct": 2.75,
+            "gross_pct": 1.52
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 91.55,
+            "mae_pct": 1.26,
+            "p95_pct": 2.6,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 88.73,
+            "mae_pct": 1.26,
+            "p95_pct": 2.62,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 49.3,
+            "mae_pct": 1.28,
+            "p95_pct": 2.68,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 4.23,
+            "mae_pct": 1.04,
+            "p95_pct": 2.06,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_seg_newdet": {
+        "n": 71,
+        "loc_pct": 95.77,
+        "valid_n": 70,
+        "valid_pct": 98.59,
+        "mae_pct": 1.53,
+        "mae_ci95_pct": [
+          1.03,
+          2.31
+        ],
+        "rmse_pct": 3.27,
+        "med_pct": 1.09,
+        "p90_pct": 2.43,
+        "p95_pct": 2.84,
+        "max_pct": 23.581,
+        "gross_n": 1,
+        "gross_pct": 1.43,
+        "gross_ci95_pct": [
+          0.0,
+          4.29
+        ],
+        "needle_ms_mean": 7.69,
+        "needle_ms_p95": 11.66,
+        "expected_images": 71,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 1,
+        "p99_pct": 13.076,
+        "det_ms_mean": 158.0,
+        "by_model": {
+          "M5": {
+            "n": 71,
+            "loc_pct": 95.77,
+            "valid_n": 70,
+            "valid_pct": 98.59,
+            "mae_pct": 1.53,
+            "mae_ci95_pct": [
+              1.03,
+              2.31
+            ],
+            "rmse_pct": 3.27,
+            "med_pct": 1.09,
+            "p90_pct": 2.43,
+            "p95_pct": 2.84,
+            "max_pct": 23.58,
+            "gross_n": 1,
+            "gross_pct": 1.43,
+            "gross_ci95_pct": [
+              0.0,
+              4.29
+            ],
+            "needle_ms_mean": 7.69,
+            "needle_ms_p95": 11.66
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 98.59,
+            "mae_pct": 1.53,
+            "p95_pct": 2.84,
+            "gross_pct": 1.43
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 98.59,
+            "mae_pct": 1.53,
+            "p95_pct": 2.84,
+            "gross_pct": 1.43
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 98.59,
+            "mae_pct": 1.53,
+            "p95_pct": 2.84,
+            "gross_pct": 1.43
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 95.77,
+            "mae_pct": 1.21,
+            "p95_pct": 2.65,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 92.96,
+            "mae_pct": 1.22,
+            "p95_pct": 2.65,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 76.06,
+            "mae_pct": 1.12,
+            "p95_pct": 2.63,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_prec_newdet": {
+        "n": 71,
+        "loc_pct": 95.77,
+        "valid_n": 70,
+        "valid_pct": 98.59,
+        "mae_pct": 2.05,
+        "mae_ci95_pct": [
+          1.1,
+          3.79
+        ],
+        "rmse_pct": 6.817,
+        "med_pct": 1.03,
+        "p90_pct": 2.5,
+        "p95_pct": 3.15,
+        "max_pct": 55.124,
+        "gross_n": 1,
+        "gross_pct": 1.43,
+        "gross_ci95_pct": [
+          0.0,
+          4.29
+        ],
+        "needle_ms_mean": 54.37,
+        "needle_ms_p95": 69.82,
+        "expected_images": 71,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 1,
+        "p99_pct": 22.855,
+        "det_ms_mean": 158.0,
+        "by_model": {
+          "M5": {
+            "n": 71,
+            "loc_pct": 95.77,
+            "valid_n": 70,
+            "valid_pct": 98.59,
+            "mae_pct": 2.05,
+            "mae_ci95_pct": [
+              1.1,
+              3.79
+            ],
+            "rmse_pct": 6.82,
+            "med_pct": 1.03,
+            "p90_pct": 2.5,
+            "p95_pct": 3.15,
+            "max_pct": 55.12,
+            "gross_n": 1,
+            "gross_pct": 1.43,
+            "gross_ci95_pct": [
+              0.0,
+              4.29
+            ],
+            "needle_ms_mean": 54.37,
+            "needle_ms_p95": 69.82
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 98.59,
+            "mae_pct": 2.05,
+            "p95_pct": 3.15,
+            "gross_pct": 1.43
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 98.59,
+            "mae_pct": 2.05,
+            "p95_pct": 3.15,
+            "gross_pct": 1.43
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 97.18,
+            "mae_pct": 1.28,
+            "p95_pct": 2.91,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 97.18,
+            "mae_pct": 1.28,
+            "p95_pct": 2.91,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 95.77,
+            "mae_pct": 1.18,
+            "p95_pct": 2.74,
+            "gross_pct": 0.0
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 84.51,
+            "mae_pct": 1.18,
+            "p95_pct": 2.79,
+            "gross_pct": 0.0
+          }
+        ]
+      }
+    },
+    "primary": {
+      "legacy_v8": {
+        "n": 315,
+        "loc_pct": 79.05,
+        "valid_n": 210,
+        "valid_pct": 66.67,
+        "mae_pct": 5.82,
+        "mae_ci95_pct": [
+          4.02,
+          7.9
+        ],
+        "rmse_pct": 16.055,
+        "med_pct": 1.08,
+        "p90_pct": 13.09,
+        "p95_pct": 32.71,
+        "max_pct": 88.078,
+        "gross_n": 24,
+        "gross_pct": 11.43,
+        "gross_ci95_pct": [
+          7.62,
+          16.19
+        ],
+        "needle_ms_mean": 29.58,
+        "needle_ms_p95": 59.71,
+        "expected_images": 315,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 105,
+        "p99_pct": 79.968,
+        "det_ms_mean": 223.01,
+        "by_model": {
+          "M1": {
+            "n": 127,
+            "loc_pct": 96.06,
+            "valid_n": 86,
+            "valid_pct": 67.72,
+            "mae_pct": 5.56,
+            "mae_ci95_pct": [
+              3.68,
+              7.9
+            ],
+            "rmse_pct": 11.3,
+            "med_pct": 1.54,
+            "p90_pct": 23.3,
+            "p95_pct": 31.75,
+            "max_pct": 46.18,
+            "gross_n": 13,
+            "gross_pct": 15.12,
+            "gross_ci95_pct": [
+              8.14,
+              23.26
+            ],
+            "needle_ms_mean": 35.86,
+            "needle_ms_p95": 61.89
+          },
+          "M4": {
+            "n": 44,
+            "loc_pct": 88.64,
+            "valid_n": 41,
+            "valid_pct": 93.18,
+            "mae_pct": 4.49,
+            "mae_ci95_pct": [
+              1.05,
+              9.95
+            ],
+            "rmse_pct": 15.77,
+            "med_pct": 0.97,
+            "p90_pct": 3.72,
+            "p95_pct": 5.62,
+            "max_pct": 88.08,
+            "gross_n": 2,
+            "gross_pct": 4.88,
+            "gross_ci95_pct": [
+              0.0,
+              12.2
+            ],
+            "needle_ms_mean": 35.49,
+            "needle_ms_p95": 54.27
+          },
+          "M6": {
+            "n": 22,
+            "loc_pct": 90.91,
+            "valid_n": 19,
+            "valid_pct": 86.36,
+            "mae_pct": 1.33,
+            "mae_ci95_pct": [
+              1.02,
+              1.65
+            ],
+            "rmse_pct": 1.5,
+            "med_pct": 1.13,
+            "p90_pct": 2.31,
+            "p95_pct": 2.55,
+            "max_pct": 2.77,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 26.35,
+            "needle_ms_p95": 42.01
+          },
+          "misc": {
+            "n": 122,
+            "loc_pct": 55.74,
+            "valid_n": 64,
+            "valid_pct": 52.46,
+            "mae_pct": 8.37,
+            "mae_ci95_pct": [
+              3.61,
+              13.62
+            ],
+            "rmse_pct": 22.68,
+            "med_pct": 0.47,
+            "p90_pct": 18.49,
+            "p95_pct": 70.63,
+            "max_pct": 81.97,
+            "gross_n": 9,
+            "gross_pct": 14.06,
+            "gross_ci95_pct": [
+              6.25,
+              21.88
+            ],
+            "needle_ms_mean": 21.49,
+            "needle_ms_p95": 51.79
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 66.67,
+            "mae_pct": 5.82,
+            "p95_pct": 32.71,
+            "gross_pct": 11.43
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 64.76,
+            "mae_pct": 5.21,
+            "p95_pct": 30.51,
+            "gross_pct": 10.29
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 59.05,
+            "mae_pct": 4.92,
+            "p95_pct": 24.8,
+            "gross_pct": 8.6
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 45.71,
+            "mae_pct": 4.07,
+            "p95_pct": 19.4,
+            "gross_pct": 6.94
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 26.03,
+            "mae_pct": 5.35,
+            "p95_pct": 21.75,
+            "gross_pct": 9.76
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 7.94,
+            "mae_pct": 0.77,
+            "p95_pct": 2.97,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_prec_olddet": {
+        "n": 315,
+        "loc_pct": 79.05,
+        "valid_n": 253,
+        "valid_pct": 80.32,
+        "mae_pct": 2.56,
+        "mae_ci95_pct": [
+          1.86,
+          3.54
+        ],
+        "rmse_pct": 7.324,
+        "med_pct": 1.15,
+        "p90_pct": 4.21,
+        "p95_pct": 6.56,
+        "max_pct": 67.865,
+        "gross_n": 8,
+        "gross_pct": 3.16,
+        "gross_ci95_pct": [
+          1.19,
+          5.53
+        ],
+        "needle_ms_mean": 53.93,
+        "needle_ms_p95": 74.87,
+        "expected_images": 315,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 62,
+        "p99_pct": 41.376,
+        "det_ms_mean": 223.01,
+        "by_model": {
+          "M1": {
+            "n": 127,
+            "loc_pct": 96.06,
+            "valid_n": 123,
+            "valid_pct": 96.85,
+            "mae_pct": 1.74,
+            "mae_ci95_pct": [
+              1.47,
+              2.05
+            ],
+            "rmse_pct": 2.36,
+            "med_pct": 1.19,
+            "p90_pct": 3.78,
+            "p95_pct": 4.62,
+            "max_pct": 8.45,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 52.26,
+            "needle_ms_p95": 73.84
+          },
+          "M4": {
+            "n": 44,
+            "loc_pct": 88.64,
+            "valid_n": 38,
+            "valid_pct": 86.36,
+            "mae_pct": 1.34,
+            "mae_ci95_pct": [
+              1.05,
+              1.63
+            ],
+            "rmse_pct": 1.62,
+            "med_pct": 1.21,
+            "p90_pct": 2.19,
+            "p95_pct": 2.87,
+            "max_pct": 4.67,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 57.14,
+            "needle_ms_p95": 69.14
+          },
+          "M6": {
+            "n": 22,
+            "loc_pct": 90.91,
+            "valid_n": 21,
+            "valid_pct": 95.45,
+            "mae_pct": 3.13,
+            "mae_ci95_pct": [
+              1.01,
+              7.04
+            ],
+            "rmse_pct": 9.12,
+            "med_pct": 1.18,
+            "p90_pct": 2.2,
+            "p95_pct": 2.81,
+            "max_pct": 41.3,
+            "gross_n": 1,
+            "gross_pct": 4.76,
+            "gross_ci95_pct": [
+              0.0,
+              14.29
+            ],
+            "needle_ms_mean": 52.25,
+            "needle_ms_p95": 64.12
+          },
+          "misc": {
+            "n": 122,
+            "loc_pct": 55.74,
+            "valid_n": 71,
+            "valid_pct": 58.2,
+            "mae_pct": 4.46,
+            "mae_ci95_pct": [
+              2.18,
+              7.92
+            ],
+            "rmse_pct": 12.47,
+            "med_pct": 1.03,
+            "p90_pct": 9.67,
+            "p95_pct": 12.77,
+            "max_pct": 67.86,
+            "gross_n": 7,
+            "gross_pct": 9.86,
+            "gross_ci95_pct": [
+              2.82,
+              16.94
+            ],
+            "needle_ms_mean": 54.82,
+            "needle_ms_p95": 77.37
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 80.32,
+            "mae_pct": 2.56,
+            "p95_pct": 6.56,
+            "gross_pct": 3.16
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 80.32,
+            "mae_pct": 2.56,
+            "p95_pct": 6.56,
+            "gross_pct": 3.16
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 79.37,
+            "mae_pct": 2.4,
+            "p95_pct": 6.3,
+            "gross_pct": 2.8
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 76.51,
+            "mae_pct": 2.25,
+            "p95_pct": 6.19,
+            "gross_pct": 2.49
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 67.94,
+            "mae_pct": 1.87,
+            "p95_pct": 4.7,
+            "gross_pct": 1.4
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 43.49,
+            "mae_pct": 1.55,
+            "p95_pct": 4.54,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_eco_newdet": {
+        "n": 315,
+        "loc_pct": 82.54,
+        "valid_n": 216,
+        "valid_pct": 68.57,
+        "mae_pct": 3.1,
+        "mae_ci95_pct": [
+          1.81,
+          4.74
+        ],
+        "rmse_pct": 11.342,
+        "med_pct": 0.98,
+        "p90_pct": 3.75,
+        "p95_pct": 6.47,
+        "max_pct": 89.0,
+        "gross_n": 6,
+        "gross_pct": 2.78,
+        "gross_ci95_pct": [
+          0.93,
+          5.09
+        ],
+        "needle_ms_mean": 31.95,
+        "needle_ms_p95": 55.49,
+        "expected_images": 315,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 99,
+        "p99_pct": 73.886,
+        "det_ms_mean": 246.16,
+        "by_model": {
+          "M1": {
+            "n": 127,
+            "loc_pct": 94.49,
+            "valid_n": 85,
+            "valid_pct": 66.93,
+            "mae_pct": 2.2,
+            "mae_ci95_pct": [
+              1.36,
+              3.67
+            ],
+            "rmse_pct": 5.92,
+            "med_pct": 1.26,
+            "p90_pct": 3.6,
+            "p95_pct": 4.07,
+            "max_pct": 50.43,
+            "gross_n": 1,
+            "gross_pct": 1.18,
+            "gross_ci95_pct": [
+              0.0,
+              4.71
+            ],
+            "needle_ms_mean": 31.16,
+            "needle_ms_p95": 50.35
+          },
+          "M4": {
+            "n": 44,
+            "loc_pct": 93.18,
+            "valid_n": 42,
+            "valid_pct": 95.45,
+            "mae_pct": 3.57,
+            "mae_ci95_pct": [
+              1.11,
+              7.89
+            ],
+            "rmse_pct": 13.9,
+            "med_pct": 0.98,
+            "p90_pct": 3.91,
+            "p95_pct": 6.3,
+            "max_pct": 89.0,
+            "gross_n": 1,
+            "gross_pct": 2.38,
+            "gross_ci95_pct": [
+              0.0,
+              7.14
+            ],
+            "needle_ms_mean": 44.78,
+            "needle_ms_p95": 55.81
+          },
+          "M6": {
+            "n": 22,
+            "loc_pct": 95.45,
+            "valid_n": 20,
+            "valid_pct": 90.91,
+            "mae_pct": 1.23,
+            "mae_ci95_pct": [
+              0.95,
+              1.54
+            ],
+            "rmse_pct": 1.41,
+            "med_pct": 1.12,
+            "p90_pct": 2.17,
+            "p95_pct": 2.27,
+            "max_pct": 2.52,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 35.31,
+            "needle_ms_p95": 56.63
+          },
+          "misc": {
+            "n": 122,
+            "loc_pct": 63.93,
+            "valid_n": 69,
+            "valid_pct": 56.56,
+            "mae_pct": 4.47,
+            "mae_ci95_pct": [
+              1.36,
+              8.46
+            ],
+            "rmse_pct": 15.53,
+            "med_pct": 0.45,
+            "p90_pct": 5.73,
+            "p95_pct": 10.94,
+            "max_pct": 79.32,
+            "gross_n": 4,
+            "gross_pct": 5.8,
+            "gross_ci95_pct": [
+              1.45,
+              11.59
+            ],
+            "needle_ms_mean": 27.54,
+            "needle_ms_p95": 55.74
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 68.57,
+            "mae_pct": 3.1,
+            "p95_pct": 6.47,
+            "gross_pct": 2.78
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 66.35,
+            "mae_pct": 2.54,
+            "p95_pct": 5.79,
+            "gross_pct": 1.91
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 59.68,
+            "mae_pct": 2.66,
+            "p95_pct": 6.12,
+            "gross_pct": 2.13
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 46.67,
+            "mae_pct": 2.8,
+            "p95_pct": 4.94,
+            "gross_pct": 2.72
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 26.35,
+            "mae_pct": 2.89,
+            "p95_pct": 5.18,
+            "gross_pct": 3.61
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 8.89,
+            "mae_pct": 0.92,
+            "p95_pct": 2.98,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_seg_newdet": {
+        "n": 315,
+        "loc_pct": 82.54,
+        "valid_n": 285,
+        "valid_pct": 90.48,
+        "mae_pct": 4.75,
+        "mae_ci95_pct": [
+          3.43,
+          6.3
+        ],
+        "rmse_pct": 12.671,
+        "med_pct": 1.63,
+        "p90_pct": 7.33,
+        "p95_pct": 23.55,
+        "max_pct": 96.075,
+        "gross_n": 24,
+        "gross_pct": 8.42,
+        "gross_ci95_pct": [
+          5.26,
+          11.59
+        ],
+        "needle_ms_mean": 7.89,
+        "needle_ms_p95": 14.42,
+        "expected_images": 315,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 30,
+        "p99_pct": 59.129,
+        "det_ms_mean": 246.16,
+        "by_model": {
+          "M1": {
+            "n": 127,
+            "loc_pct": 94.49,
+            "valid_n": 127,
+            "valid_pct": 100.0,
+            "mae_pct": 2.61,
+            "mae_ci95_pct": [
+              1.94,
+              3.7
+            ],
+            "rmse_pct": 5.94,
+            "med_pct": 1.73,
+            "p90_pct": 4.16,
+            "p95_pct": 6.25,
+            "max_pct": 58.77,
+            "gross_n": 2,
+            "gross_pct": 1.57,
+            "gross_ci95_pct": [
+              0.0,
+              3.94
+            ],
+            "needle_ms_mean": 8.02,
+            "needle_ms_p95": 13.91
+          },
+          "M4": {
+            "n": 44,
+            "loc_pct": 93.18,
+            "valid_n": 42,
+            "valid_pct": 95.45,
+            "mae_pct": 4.33,
+            "mae_ci95_pct": [
+              1.49,
+              8.47
+            ],
+            "rmse_pct": 12.06,
+            "med_pct": 1.46,
+            "p90_pct": 3.51,
+            "p95_pct": 19.72,
+            "max_pct": 57.2,
+            "gross_n": 3,
+            "gross_pct": 7.14,
+            "gross_ci95_pct": [
+              0.0,
+              16.67
+            ],
+            "needle_ms_mean": 8.09,
+            "needle_ms_p95": 14.84
+          },
+          "M6": {
+            "n": 22,
+            "loc_pct": 95.45,
+            "valid_n": 22,
+            "valid_pct": 100.0,
+            "mae_pct": 3.1,
+            "mae_ci95_pct": [
+              1.07,
+              6.86
+            ],
+            "rmse_pct": 8.93,
+            "med_pct": 1.52,
+            "p90_pct": 2.05,
+            "p95_pct": 3.03,
+            "max_pct": 41.3,
+            "gross_n": 1,
+            "gross_pct": 4.55,
+            "gross_ci95_pct": [
+              0.0,
+              13.64
+            ],
+            "needle_ms_mean": 8.51,
+            "needle_ms_p95": 15.84
+          },
+          "misc": {
+            "n": 122,
+            "loc_pct": 63.93,
+            "valid_n": 94,
+            "valid_pct": 77.05,
+            "mae_pct": 8.23,
+            "mae_ci95_pct": [
+              4.79,
+              11.67
+            ],
+            "rmse_pct": 18.86,
+            "med_pct": 1.54,
+            "p90_pct": 27.31,
+            "p95_pct": 49.18,
+            "max_pct": 96.08,
+            "gross_n": 18,
+            "gross_pct": 19.15,
+            "gross_ci95_pct": [
+              11.7,
+              27.66
+            ],
+            "needle_ms_mean": 7.56,
+            "needle_ms_p95": 13.92
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 90.48,
+            "mae_pct": 4.75,
+            "p95_pct": 23.55,
+            "gross_pct": 8.42
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 88.89,
+            "mae_pct": 4.48,
+            "p95_pct": 20.56,
+            "gross_pct": 7.86
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 85.71,
+            "mae_pct": 3.81,
+            "p95_pct": 12.35,
+            "gross_pct": 5.56
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 79.68,
+            "mae_pct": 2.72,
+            "p95_pct": 6.99,
+            "gross_pct": 3.19
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 72.7,
+            "mae_pct": 1.95,
+            "p95_pct": 4.5,
+            "gross_pct": 0.87
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 34.6,
+            "mae_pct": 2.18,
+            "p95_pct": 4.36,
+            "gross_pct": 0.92
+          }
+        ]
+      },
+      "v31_prec_newdet": {
+        "n": 315,
+        "loc_pct": 82.54,
+        "valid_n": 267,
+        "valid_pct": 84.76,
+        "mae_pct": 2.77,
+        "mae_ci95_pct": [
+          2.0,
+          3.81
+        ],
+        "rmse_pct": 7.766,
+        "med_pct": 1.19,
+        "p90_pct": 4.57,
+        "p95_pct": 7.09,
+        "max_pct": 67.865,
+        "gross_n": 10,
+        "gross_pct": 3.75,
+        "gross_ci95_pct": [
+          1.5,
+          5.99
+        ],
+        "needle_ms_mean": 53.98,
+        "needle_ms_p95": 79.1,
+        "expected_images": 315,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 48,
+        "p99_pct": 43.589,
+        "det_ms_mean": 246.16,
+        "by_model": {
+          "M1": {
+            "n": 127,
+            "loc_pct": 94.49,
+            "valid_n": 124,
+            "valid_pct": 97.64,
+            "mae_pct": 1.85,
+            "mae_ci95_pct": [
+              1.55,
+              2.19
+            ],
+            "rmse_pct": 2.61,
+            "med_pct": 1.36,
+            "p90_pct": 3.84,
+            "p95_pct": 4.73,
+            "max_pct": 12.18,
+            "gross_n": 1,
+            "gross_pct": 0.81,
+            "gross_ci95_pct": [
+              0.0,
+              2.42
+            ],
+            "needle_ms_mean": 51.07,
+            "needle_ms_p95": 71.44
+          },
+          "M4": {
+            "n": 44,
+            "loc_pct": 93.18,
+            "valid_n": 39,
+            "valid_pct": 88.64,
+            "mae_pct": 1.43,
+            "mae_ci95_pct": [
+              1.11,
+              1.79
+            ],
+            "rmse_pct": 1.78,
+            "med_pct": 1.28,
+            "p90_pct": 2.41,
+            "p95_pct": 3.32,
+            "max_pct": 4.95,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 56.96,
+            "needle_ms_p95": 69.38
+          },
+          "M6": {
+            "n": 22,
+            "loc_pct": 95.45,
+            "valid_n": 22,
+            "valid_pct": 100.0,
+            "mae_pct": 3.0,
+            "mae_ci95_pct": [
+              0.97,
+              6.76
+            ],
+            "rmse_pct": 8.91,
+            "med_pct": 1.16,
+            "p90_pct": 2.18,
+            "p95_pct": 2.78,
+            "max_pct": 41.3,
+            "gross_n": 1,
+            "gross_pct": 4.55,
+            "gross_ci95_pct": [
+              0.0,
+              13.64
+            ],
+            "needle_ms_mean": 55.3,
+            "needle_ms_p95": 74.52
+          },
+          "misc": {
+            "n": 122,
+            "loc_pct": 63.93,
+            "valid_n": 82,
+            "valid_pct": 67.21,
+            "mae_pct": 4.72,
+            "mae_ci95_pct": [
+              2.36,
+              7.15
+            ],
+            "rmse_pct": 12.78,
+            "med_pct": 1.15,
+            "p90_pct": 9.38,
+            "p95_pct": 12.95,
+            "max_pct": 67.86,
+            "gross_n": 8,
+            "gross_pct": 9.76,
+            "gross_ci95_pct": [
+              3.66,
+              15.85
+            ],
+            "needle_ms_mean": 55.7,
+            "needle_ms_p95": 82.49
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 84.76,
+            "mae_pct": 2.77,
+            "p95_pct": 7.09,
+            "gross_pct": 3.75
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 84.76,
+            "mae_pct": 2.77,
+            "p95_pct": 7.09,
+            "gross_pct": 3.75
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 83.81,
+            "mae_pct": 2.44,
+            "p95_pct": 6.36,
+            "gross_pct": 3.03
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 81.59,
+            "mae_pct": 2.3,
+            "p95_pct": 6.23,
+            "gross_pct": 2.72
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 70.48,
+            "mae_pct": 1.93,
+            "p95_pct": 4.94,
+            "gross_pct": 1.8
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 46.67,
+            "mae_pct": 1.63,
+            "p95_pct": 4.66,
+            "gross_pct": 0.68
+          }
+        ]
+      }
+    },
+    "final": {
+      "legacy_v8": {
+        "n": 985,
+        "loc_pct": 89.14,
+        "valid_n": 726,
+        "valid_pct": 73.71,
+        "mae_pct": 5.12,
+        "mae_ci95_pct": [
+          4.36,
+          6.03
+        ],
+        "rmse_pct": 12.435,
+        "med_pct": 1.22,
+        "p90_pct": 16.14,
+        "p95_pct": 31.79,
+        "max_pct": 88.078,
+        "gross_n": 89,
+        "gross_pct": 12.26,
+        "gross_ci95_pct": [
+          10.06,
+          14.74
+        ],
+        "needle_ms_mean": 32.67,
+        "needle_ms_p95": 58.76,
+        "expected_images": 985,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 259,
+        "p99_pct": 57.726,
+        "det_ms_mean": 158.43,
+        "by_model": {
+          "M1": {
+            "n": 664,
+            "loc_pct": 99.1,
+            "valid_n": 515,
+            "valid_pct": 77.56,
+            "mae_pct": 5.48,
+            "mae_ci95_pct": [
+              4.68,
+              6.3
+            ],
+            "rmse_pct": 11.43,
+            "med_pct": 1.48,
+            "p90_pct": 23.22,
+            "p95_pct": 32.03,
+            "max_pct": 57.8,
+            "gross_n": 77,
+            "gross_pct": 14.95,
+            "gross_ci95_pct": [
+              12.04,
+              17.86
+            ],
+            "needle_ms_mean": 35.47,
+            "needle_ms_p95": 59.05
+          },
+          "M4": {
+            "n": 105,
+            "loc_pct": 94.29,
+            "valid_n": 97,
+            "valid_pct": 92.38,
+            "mae_pct": 2.97,
+            "mae_ci95_pct": [
+              1.19,
+              5.25
+            ],
+            "rmse_pct": 11.08,
+            "med_pct": 0.94,
+            "p90_pct": 3.17,
+            "p95_pct": 3.97,
+            "max_pct": 88.08,
+            "gross_n": 3,
+            "gross_pct": 3.09,
+            "gross_ci95_pct": [
+              0.0,
+              7.22
+            ],
+            "needle_ms_mean": 35.91,
+            "needle_ms_p95": 55.32
+          },
+          "M6": {
+            "n": 53,
+            "loc_pct": 96.23,
+            "valid_n": 47,
+            "valid_pct": 88.68,
+            "mae_pct": 1.44,
+            "mae_ci95_pct": [
+              1.2,
+              1.69
+            ],
+            "rmse_pct": 1.68,
+            "med_pct": 1.22,
+            "p90_pct": 2.78,
+            "p95_pct": 2.92,
+            "max_pct": 3.44,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 27.17,
+            "needle_ms_p95": 37.99
+          },
+          "misc": {
+            "n": 163,
+            "loc_pct": 42.94,
+            "valid_n": 67,
+            "valid_pct": 41.1,
+            "mae_pct": 8.11,
+            "mae_ci95_pct": [
+              3.48,
+              13.56
+            ],
+            "rmse_pct": 22.18,
+            "med_pct": 0.55,
+            "p90_pct": 16.66,
+            "p95_pct": 69.59,
+            "max_pct": 81.97,
+            "gross_n": 9,
+            "gross_pct": 13.43,
+            "gross_ci95_pct": [
+              5.97,
+              22.39
+            ],
+            "needle_ms_mean": 21.0,
+            "needle_ms_p95": 63.44
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 73.5,
+            "mae_pct": 5.04,
+            "p95_pct": 30.9,
+            "gross_pct": 12.02
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 69.14,
+            "mae_pct": 4.06,
+            "p95_pct": 25.5,
+            "gross_pct": 9.25
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 60.2,
+            "mae_pct": 3.55,
+            "p95_pct": 18.07,
+            "gross_pct": 6.91
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 40.51,
+            "mae_pct": 2.75,
+            "p95_pct": 6.99,
+            "gross_pct": 4.26
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 19.59,
+            "mae_pct": 3.18,
+            "p95_pct": 6.2,
+            "gross_pct": 4.66
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 3.25,
+            "mae_pct": 1.02,
+            "p95_pct": 3.16,
+            "gross_pct": 0.0
+          }
+        ]
+      },
+      "v31_prec_olddet": {
+        "n": 985,
+        "loc_pct": 89.14,
+        "valid_n": 858,
+        "valid_pct": 87.11,
+        "mae_pct": 2.43,
+        "mae_ci95_pct": [
+          1.86,
+          3.19
+        ],
+        "rmse_pct": 10.37,
+        "med_pct": 1.19,
+        "p90_pct": 3.25,
+        "p95_pct": 4.48,
+        "max_pct": 238.719,
+        "gross_n": 17,
+        "gross_pct": 1.98,
+        "gross_ci95_pct": [
+          1.05,
+          2.91
+        ],
+        "needle_ms_mean": 51.87,
+        "needle_ms_p95": 74.77,
+        "expected_images": 985,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 127,
+        "p99_pct": 40.313,
+        "det_ms_mean": 158.43,
+        "by_model": {
+          "M1": {
+            "n": 664,
+            "loc_pct": 99.1,
+            "valid_n": 631,
+            "valid_pct": 95.03,
+            "mae_pct": 1.83,
+            "mae_ci95_pct": [
+              1.51,
+              2.22
+            ],
+            "rmse_pct": 4.86,
+            "med_pct": 1.27,
+            "p90_pct": 3.07,
+            "p95_pct": 3.85,
+            "max_pct": 68.49,
+            "gross_n": 3,
+            "gross_pct": 0.48,
+            "gross_ci95_pct": [
+              0.0,
+              1.11
+            ],
+            "needle_ms_mean": 49.93,
+            "needle_ms_p95": 69.34
+          },
+          "M4": {
+            "n": 105,
+            "loc_pct": 94.29,
+            "valid_n": 97,
+            "valid_pct": 92.38,
+            "mae_pct": 1.44,
+            "mae_ci95_pct": [
+              0.91,
+              2.37
+            ],
+            "rmse_pct": 4.23,
+            "med_pct": 0.85,
+            "p90_pct": 2.01,
+            "p95_pct": 2.89,
+            "max_pct": 39.57,
+            "gross_n": 1,
+            "gross_pct": 1.03,
+            "gross_ci95_pct": [
+              0.0,
+              3.09
+            ],
+            "needle_ms_mean": 58.4,
+            "needle_ms_p95": 81.41
+          },
+          "M6": {
+            "n": 53,
+            "loc_pct": 96.23,
+            "valid_n": 52,
+            "valid_pct": 98.11,
+            "mae_pct": 2.13,
+            "mae_ci95_pct": [
+              1.2,
+              3.74
+            ],
+            "rmse_pct": 5.93,
+            "med_pct": 1.22,
+            "p90_pct": 2.37,
+            "p95_pct": 2.69,
+            "max_pct": 41.3,
+            "gross_n": 1,
+            "gross_pct": 1.92,
+            "gross_ci95_pct": [
+              0.0,
+              5.77
+            ],
+            "needle_ms_mean": 57.96,
+            "needle_ms_p95": 75.17
+          },
+          "misc": {
+            "n": 163,
+            "loc_pct": 42.94,
+            "valid_n": 78,
+            "valid_pct": 47.85,
+            "mae_pct": 8.7,
+            "mae_ci95_pct": [
+              3.64,
+              16.29
+            ],
+            "rmse_pct": 30.76,
+            "med_pct": 1.18,
+            "p90_pct": 12.69,
+            "p95_pct": 44.39,
+            "max_pct": 238.72,
+            "gross_n": 12,
+            "gross_pct": 15.38,
+            "gross_ci95_pct": [
+              7.69,
+              24.36
+            ],
+            "needle_ms_mean": 53.57,
+            "needle_ms_p95": 77.6
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 87.11,
+            "mae_pct": 2.43,
+            "p95_pct": 4.48,
+            "gross_pct": 1.98
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 87.11,
+            "mae_pct": 2.43,
+            "p95_pct": 4.48,
+            "gross_pct": 1.98
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 86.5,
+            "mae_pct": 2.11,
+            "p95_pct": 4.36,
+            "gross_pct": 1.76
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 84.06,
+            "mae_pct": 1.95,
+            "p95_pct": 4.01,
+            "gross_pct": 1.45
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 72.79,
+            "mae_pct": 1.65,
+            "p95_pct": 3.63,
+            "gross_pct": 0.84
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 48.93,
+            "mae_pct": 1.63,
+            "p95_pct": 3.64,
+            "gross_pct": 0.62
+          }
+        ]
+      },
+      "v31_eco_newdet": {
+        "n": 985,
+        "loc_pct": 89.75,
+        "valid_n": 708,
+        "valid_pct": 71.88,
+        "mae_pct": 2.25,
+        "mae_ci95_pct": [
+          1.79,
+          2.83
+        ],
+        "rmse_pct": 7.554,
+        "med_pct": 1.0,
+        "p90_pct": 3.44,
+        "p95_pct": 4.54,
+        "max_pct": 89.0,
+        "gross_n": 12,
+        "gross_pct": 1.69,
+        "gross_ci95_pct": [
+          0.85,
+          2.68
+        ],
+        "needle_ms_mean": 32.5,
+        "needle_ms_p95": 53.26,
+        "expected_images": 985,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 277,
+        "p99_pct": 39.818,
+        "det_ms_mean": 178.1,
+        "by_model": {
+          "M1": {
+            "n": 664,
+            "loc_pct": 97.74,
+            "valid_n": 488,
+            "valid_pct": 73.49,
+            "mae_pct": 1.88,
+            "mae_ci95_pct": [
+              1.52,
+              2.32
+            ],
+            "rmse_pct": 5.0,
+            "med_pct": 1.01,
+            "p90_pct": 3.35,
+            "p95_pct": 4.22,
+            "max_pct": 57.81,
+            "gross_n": 5,
+            "gross_pct": 1.02,
+            "gross_ci95_pct": [
+              0.2,
+              2.05
+            ],
+            "needle_ms_mean": 32.82,
+            "needle_ms_p95": 49.52
+          },
+          "M4": {
+            "n": 105,
+            "loc_pct": 97.14,
+            "valid_n": 101,
+            "valid_pct": 96.19,
+            "mae_pct": 2.57,
+            "mae_ci95_pct": [
+              1.18,
+              4.73
+            ],
+            "rmse_pct": 9.88,
+            "med_pct": 0.95,
+            "p90_pct": 3.63,
+            "p95_pct": 4.09,
+            "max_pct": 89.0,
+            "gross_n": 2,
+            "gross_pct": 1.98,
+            "gross_ci95_pct": [
+              0.0,
+              4.95
+            ],
+            "needle_ms_mean": 43.82,
+            "needle_ms_p95": 57.99
+          },
+          "M6": {
+            "n": 53,
+            "loc_pct": 98.11,
+            "valid_n": 48,
+            "valid_pct": 90.57,
+            "mae_pct": 1.4,
+            "mae_ci95_pct": [
+              1.16,
+              1.67
+            ],
+            "rmse_pct": 1.64,
+            "med_pct": 1.18,
+            "p90_pct": 2.68,
+            "p95_pct": 2.92,
+            "max_pct": 3.44,
+            "gross_n": 0,
+            "gross_pct": 0.0,
+            "gross_ci95_pct": [
+              0.0,
+              0.0
+            ],
+            "needle_ms_mean": 35.78,
+            "needle_ms_p95": 56.64
+          },
+          "misc": {
+            "n": 163,
+            "loc_pct": 49.69,
+            "valid_n": 71,
+            "valid_pct": 43.56,
+            "mae_pct": 4.91,
+            "mae_ci95_pct": [
+              1.91,
+              8.96
+            ],
+            "rmse_pct": 16.01,
+            "med_pct": 0.48,
+            "p90_pct": 5.84,
+            "p95_pct": 26.2,
+            "max_pct": 79.32,
+            "gross_n": 5,
+            "gross_pct": 7.04,
+            "gross_ci95_pct": [
+              1.41,
+              12.68
+            ],
+            "needle_ms_mean": 22.82,
+            "needle_ms_p95": 57.07
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 71.88,
+            "mae_pct": 2.25,
+            "p95_pct": 4.54,
+            "gross_pct": 1.69
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 67.31,
+            "mae_pct": 1.96,
+            "p95_pct": 4.08,
+            "gross_pct": 1.21
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 57.46,
+            "mae_pct": 2.05,
+            "p95_pct": 4.23,
+            "gross_pct": 1.41
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 39.19,
+            "mae_pct": 2.05,
+            "p95_pct": 3.75,
+            "gross_pct": 1.55
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 18.58,
+            "mae_pct": 2.2,
+            "p95_pct": 3.61,
+            "gross_pct": 2.19
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 3.65,
+            "mae_pct": 2.18,
+            "p95_pct": 3.23,
+            "gross_pct": 2.78
+          }
+        ]
+      },
+      "v31_seg_newdet": {
+        "n": 985,
+        "loc_pct": 89.75,
+        "valid_n": 919,
+        "valid_pct": 93.3,
+        "mae_pct": 3.74,
+        "mae_ci95_pct": [
+          3.01,
+          4.58
+        ],
+        "rmse_pct": 12.952,
+        "med_pct": 1.5,
+        "p90_pct": 4.35,
+        "p95_pct": 9.74,
+        "max_pct": 238.719,
+        "gross_n": 46,
+        "gross_pct": 5.01,
+        "gross_ci95_pct": [
+          3.7,
+          6.42
+        ],
+        "needle_ms_mean": 7.55,
+        "needle_ms_p95": 13.87,
+        "expected_images": 985,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 66,
+        "p99_pct": 65.175,
+        "det_ms_mean": 178.1,
+        "by_model": {
+          "M1": {
+            "n": 664,
+            "loc_pct": 97.74,
+            "valid_n": 659,
+            "valid_pct": 99.25,
+            "mae_pct": 2.66,
+            "mae_ci95_pct": [
+              2.17,
+              3.19
+            ],
+            "rmse_pct": 7.3,
+            "med_pct": 1.59,
+            "p90_pct": 3.9,
+            "p95_pct": 6.91,
+            "max_pct": 70.24,
+            "gross_n": 18,
+            "gross_pct": 2.73,
+            "gross_ci95_pct": [
+              1.52,
+              4.1
+            ],
+            "needle_ms_mean": 7.26,
+            "needle_ms_p95": 12.76
+          },
+          "M4": {
+            "n": 105,
+            "loc_pct": 97.14,
+            "valid_n": 103,
+            "valid_pct": 98.1,
+            "mae_pct": 2.67,
+            "mae_ci95_pct": [
+              1.26,
+              4.49
+            ],
+            "rmse_pct": 8.69,
+            "med_pct": 0.85,
+            "p90_pct": 2.71,
+            "p95_pct": 3.79,
+            "max_pct": 57.2,
+            "gross_n": 4,
+            "gross_pct": 3.88,
+            "gross_ci95_pct": [
+              0.97,
+              7.77
+            ],
+            "needle_ms_mean": 8.27,
+            "needle_ms_p95": 15.85
+          },
+          "M6": {
+            "n": 53,
+            "loc_pct": 98.11,
+            "valid_n": 53,
+            "valid_pct": 100.0,
+            "mae_pct": 2.1,
+            "mae_ci95_pct": [
+              1.21,
+              3.64
+            ],
+            "rmse_pct": 5.87,
+            "med_pct": 1.28,
+            "p90_pct": 2.1,
+            "p95_pct": 3.04,
+            "max_pct": 41.3,
+            "gross_n": 1,
+            "gross_pct": 1.89,
+            "gross_ci95_pct": [
+              0.0,
+              5.66
+            ],
+            "needle_ms_mean": 9.78,
+            "needle_ms_p95": 28.47
+          },
+          "misc": {
+            "n": 163,
+            "loc_pct": 49.69,
+            "valid_n": 104,
+            "valid_pct": 63.8,
+            "mae_pct": 12.45,
+            "mae_ci95_pct": [
+              7.41,
+              18.17
+            ],
+            "rmse_pct": 32.43,
+            "med_pct": 1.86,
+            "p90_pct": 40.61,
+            "p95_pct": 64.8,
+            "max_pct": 238.72,
+            "gross_n": 23,
+            "gross_pct": 22.12,
+            "gross_ci95_pct": [
+              14.42,
+              30.77
+            ],
+            "needle_ms_mean": 7.53,
+            "needle_ms_p95": 13.84
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 93.3,
+            "mae_pct": 3.74,
+            "p95_pct": 9.74,
+            "gross_pct": 5.01
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 91.57,
+            "mae_pct": 3.51,
+            "p95_pct": 7.86,
+            "gross_pct": 4.43
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 89.24,
+            "mae_pct": 3.28,
+            "p95_pct": 7.29,
+            "gross_pct": 3.64
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 85.18,
+            "mae_pct": 2.51,
+            "p95_pct": 4.87,
+            "gross_pct": 2.03
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 80.0,
+            "mae_pct": 2.12,
+            "p95_pct": 3.83,
+            "gross_pct": 1.14
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 38.07,
+            "mae_pct": 2.05,
+            "p95_pct": 3.46,
+            "gross_pct": 1.07
+          }
+        ]
+      },
+      "v31_prec_newdet": {
+        "n": 985,
+        "loc_pct": 89.75,
+        "valid_n": 877,
+        "valid_pct": 89.04,
+        "mae_pct": 2.62,
+        "mae_ci95_pct": [
+          2.02,
+          3.35
+        ],
+        "rmse_pct": 10.841,
+        "med_pct": 1.21,
+        "p90_pct": 3.43,
+        "p95_pct": 4.83,
+        "max_pct": 238.719,
+        "gross_n": 20,
+        "gross_pct": 2.28,
+        "gross_ci95_pct": [
+          1.37,
+          3.31
+        ],
+        "needle_ms_mean": 51.04,
+        "needle_ms_p95": 73.27,
+        "expected_images": 985,
+        "missing_images": 0,
+        "unaccepted_on_eligible": 108,
+        "p99_pct": 42.962,
+        "det_ms_mean": 178.1,
+        "by_model": {
+          "M1": {
+            "n": 664,
+            "loc_pct": 97.74,
+            "valid_n": 633,
+            "valid_pct": 95.33,
+            "mae_pct": 1.88,
+            "mae_ci95_pct": [
+              1.56,
+              2.25
+            ],
+            "rmse_pct": 4.91,
+            "med_pct": 1.27,
+            "p90_pct": 3.16,
+            "p95_pct": 3.99,
+            "max_pct": 68.49,
+            "gross_n": 4,
+            "gross_pct": 0.63,
+            "gross_ci95_pct": [
+              0.16,
+              1.27
+            ],
+            "needle_ms_mean": 49.26,
+            "needle_ms_p95": 67.42
+          },
+          "M4": {
+            "n": 105,
+            "loc_pct": 97.14,
+            "valid_n": 99,
+            "valid_pct": 94.29,
+            "mae_pct": 1.5,
+            "mae_ci95_pct": [
+              0.96,
+              2.38
+            ],
+            "rmse_pct": 4.23,
+            "med_pct": 0.88,
+            "p90_pct": 2.16,
+            "p95_pct": 3.25,
+            "max_pct": 39.57,
+            "gross_n": 1,
+            "gross_pct": 1.01,
+            "gross_ci95_pct": [
+              0.0,
+              3.03
+            ],
+            "needle_ms_mean": 58.5,
+            "needle_ms_p95": 85.1
+          },
+          "M6": {
+            "n": 53,
+            "loc_pct": 98.11,
+            "valid_n": 53,
+            "valid_pct": 100.0,
+            "mae_pct": 2.09,
+            "mae_ci95_pct": [
+              1.18,
+              3.65
+            ],
+            "rmse_pct": 5.87,
+            "med_pct": 1.19,
+            "p90_pct": 2.36,
+            "p95_pct": 2.68,
+            "max_pct": 41.3,
+            "gross_n": 1,
+            "gross_pct": 1.89,
+            "gross_ci95_pct": [
+              0.0,
+              5.66
+            ],
+            "needle_ms_mean": 50.85,
+            "needle_ms_p95": 71.83
+          },
+          "misc": {
+            "n": 163,
+            "loc_pct": 49.69,
+            "valid_n": 92,
+            "valid_pct": 56.44,
+            "mae_pct": 9.24,
+            "mae_ci95_pct": [
+              4.25,
+              16.24
+            ],
+            "rmse_pct": 30.26,
+            "med_pct": 1.34,
+            "p90_pct": 12.93,
+            "p95_pct": 53.71,
+            "max_pct": 238.72,
+            "gross_n": 14,
+            "gross_pct": 15.22,
+            "gross_ci95_pct": [
+              8.7,
+              22.83
+            ],
+            "needle_ms_mean": 53.56,
+            "needle_ms_p95": 79.35
+          }
+        },
+        "risk_coverage": [
+          {
+            "conf_thr": 0.3,
+            "coverage_pct": 89.04,
+            "mae_pct": 2.62,
+            "p95_pct": 4.83,
+            "gross_pct": 2.28
+          },
+          {
+            "conf_thr": 0.45,
+            "coverage_pct": 89.04,
+            "mae_pct": 2.62,
+            "p95_pct": 4.83,
+            "gross_pct": 2.28
+          },
+          {
+            "conf_thr": 0.55,
+            "coverage_pct": 88.12,
+            "mae_pct": 2.15,
+            "p95_pct": 4.54,
+            "gross_pct": 1.84
+          },
+          {
+            "conf_thr": 0.65,
+            "coverage_pct": 85.89,
+            "mae_pct": 1.98,
+            "p95_pct": 4.14,
+            "gross_pct": 1.54
+          },
+          {
+            "conf_thr": 0.75,
+            "coverage_pct": 73.3,
+            "mae_pct": 1.7,
+            "p95_pct": 3.77,
+            "gross_pct": 1.11
+          },
+          {
+            "conf_thr": 0.85,
+            "coverage_pct": 50.15,
+            "mae_pct": 1.66,
+            "p95_pct": 3.67,
+            "gross_pct": 0.81
+          }
+        ]
+      }
+    },
+    "unusable": {
+      "v31_eco_newdet": {
+        "total_n": 300,
+        "reject_pct": 99.0,
+        "by_kind": {
+          "dark": 100.0,
+          "overexposed": 100.0,
+          "occluded": 100.0,
+          "blur": 100.0,
+          "non_dial_linear": 96.0,
+          "non_dial_digital": 90.0
+        }
+      },
+      "v31_seg_newdet": {
+        "total_n": 300,
+        "reject_pct": 99.33,
+        "by_kind": {
+          "dark": 100.0,
+          "overexposed": 100.0,
+          "occluded": 100.0,
+          "blur": 100.0,
+          "non_dial_linear": 96.0,
+          "non_dial_digital": 100.0
+        }
+      },
+      "v31_prec_newdet": {
+        "total_n": 300,
+        "reject_pct": 99.33,
+        "by_kind": {
+          "dark": 100.0,
+          "overexposed": 100.0,
+          "occluded": 100.0,
+          "blur": 100.0,
+          "non_dial_linear": 98.0,
+          "non_dial_digital": 90.0
+        }
+      }
+    }
+  }
+}

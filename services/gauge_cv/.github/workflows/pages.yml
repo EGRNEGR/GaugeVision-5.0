@@ -1,0 +1,24 @@
+# Stage II: проверки выполняются без публикации. Для Pages нужен отдельный проверенный workflow.
+name: Website checks
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Проверка исторической и актуальной версий сайта
+        run: |
+          node site/tests/check.js
+          node site/tests/components.test.js
+          node site/v6/tests/check.js
+          node site/v6/tests/components.test.js

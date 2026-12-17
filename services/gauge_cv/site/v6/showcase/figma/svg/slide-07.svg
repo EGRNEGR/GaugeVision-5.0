@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<title>Обрыв связи</title><desc>Представьте, что пропал канал до диспетчерской. Нажмите «Отключить связь» и дождитесь нескольких записей. После восстановления наблюдайте, как отправляются более ранние записи.</desc>
+<defs><pattern id="paper" width="10" height="69" patternUnits="userSpaceOnUse"><path d="M0 68.5h10" stroke="#B7C3BF" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#E9EBE4"/><rect width="100%" height="100%" fill="url(#paper)"/><path d="M41 0v1080" stroke="#B7C3BF"/>
+<rect x="86.390625" y="82.59375" width="1747.21875" height="1" fill="rgb(23, 25, 28)"/>
+<rect x="86.390625" y="1006.0625" width="1747.21875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<text x="86.390625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">GaugeVision AI</text>
+<text x="1737.65625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Лист 07</text>
+<text x="86.390625" y="481.641775" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">Обрыв связи</text>
+<text x="86.390625" y="575.671775" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">На узле продолжается </text>
+<text x="86.390625" y="626.0624" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">измерение, а записи ждут </text>
+<text x="86.390625" y="676.453025" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">отправки.</text>
+<text x="884.734375" y="362.33175" font-family="Sofia Sans, sans-serif" font-size="38.4" font-weight="800" fill="rgb(23, 25, 28)">Связь установлена</text>
+<text x="884.734375" y="463.743225" font-family="Martian Mono, sans-serif" font-size="31.68" font-weight="700" fill="rgb(58, 44, 156)">0</text>
+<text x="906.921875" y="466.743225" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)"> В очереди</text>
+<text x="1098.28125" y="463.743225" font-family="Martian Mono, sans-serif" font-size="31.68" font-weight="700" fill="rgb(58, 44, 156)">0</text>
+<text x="1120.46875" y="466.743225" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)"> Доставлено</text>
+<text x="884.734375" y="773.43" font-family="Sofia Sans, sans-serif" font-size="24" font-weight="400" fill="rgb(69, 75, 83)">Симуляция Store-and-Forward.</text>
+<text x="86.390625" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Журнал измерений и модернизации</text>
+<text x="1765.078125" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">1 / 1</text>
+</svg>

@@ -1,0 +1,89 @@
+{
+  "commit": "72b64e6f7f5fb8b177b9c5b3079f5d6cfdb50444",
+  "repo": "reliability-runs\\wt-72b64e6",
+  "gate": "none",
+  "sink_reconnect_delay_s": 1.0,
+  "outage_s": 20.0,
+  "outages": [
+    {
+      "stop": 8.016772270202637,
+      "bind": 29.74382996559143
+    },
+    {
+      "stop": 44.74739933013916,
+      "bind": 66.47164058685303
+    },
+    {
+      "stop": 81.48399686813354,
+      "bind": 103.22370147705078
+    }
+  ],
+  "broker_binds_s": [
+    -1.049,
+    29.744,
+    66.472,
+    103.224
+  ],
+  "subscriber_subscribed_s": [
+    -0.084,
+    30.422,
+    66.13,
+    103.916
+  ],
+  "stages": {
+    "created": 448,
+    "stored_queued": 448,
+    "published_on_wire": 448,
+    "puback": 446,
+    "marked_sent": 448,
+    "received_unique": 288,
+    "received_duplicates": 0,
+    "rows_deleted_from_queue": 0,
+    "pending_at_end": 0,
+    "republished_ids": 1,
+    "marked_sent_before_puback": 0
+  },
+  "classes": {
+    "received": 288,
+    "acked_while_subscriber_absent": 160,
+    "acked_while_subscribed_not_received": 0,
+    "not_acked_pending": 0,
+    "missing_row": 0
+  },
+  "lost_ranges_by_outage": [
+    {
+      "outage": 1,
+      "broker_stop_s": 8.017,
+      "app_reconnect_s": 29.557,
+      "app_first_puback_s": 29.561,
+      "subscriber_subscribed_s": 30.422,
+      "first_back": "app",
+      "lost_n": 80,
+      "first_lost": 33,
+      "last_lost": 112
+    },
+    {
+      "outage": 2,
+      "broker_stop_s": 44.747,
+      "app_reconnect_s": 66.282,
+      "app_first_puback_s": 66.287,
+      "subscriber_subscribed_s": 66.13,
+      "first_back": "subscriber",
+      "lost_n": 0,
+      "first_lost": null,
+      "last_lost": null
+    },
+    {
+      "outage": 3,
+      "broker_stop_s": 81.484,
+      "app_reconnect_s": 102.936,
+      "app_first_puback_s": 102.939,
+      "subscriber_subscribed_s": 103.916,
+      "first_back": "app",
+      "lost_n": 80,
+      "first_lost": 313,
+      "last_lost": 392
+    }
+  ],
+  "work_dir": "C:\\Users\\Egoru\\AppData\\Local\\Temp\\gv_mqtt_repro_eb93zm3o"
+}

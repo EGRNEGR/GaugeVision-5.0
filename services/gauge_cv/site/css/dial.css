@@ -1,0 +1,214 @@
+/*
+ * Лист 03 — «От угла θ к мегапаскалям». Колонки 1–7: прибор-чертёж с размерными дугами;
+ * 8–12: значение крупно (Martian Mono, широкое начертание), зона, формула и подстановка, управление.
+ */
+.gv-dial__drawing {
+  grid-column: 1 / span 7;
+  grid-row: 1;
+}
+.gv-dial__svg {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+}
+.gv-dial__svg svg {
+  cursor: crosshair;
+  touch-action: none;
+}
+.gv-dial__cap {
+  margin-top: var(--s2);
+  max-width: 44ch;
+}
+
+.gv-dial__ext {
+  stroke: var(--ink-2);
+  stroke-width: 0.8;
+}
+.gv-dial__span {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 0.8;
+  marker-start: none;
+}
+.gv-dial__delta {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.gv-dial__ray {
+  stroke: var(--ink-2);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+.gv-dial__dim-t {
+  font-family: var(--font-mono);
+  fill: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+.gv-dial__dim-t--span {
+  fill: var(--ink-3);
+}
+
+.gv-dial__panel {
+  grid-column: 8 / span 5;
+  grid-row: 1;
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+  padding-top: var(--s4);
+}
+.gv-dial__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  line-height: 0.9;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: var(--s2);
+}
+.gv-dial__v {
+  font-family: var(--font-mono);
+  font-stretch: 112.5%;
+  font-weight: 500;
+  font-size: clamp(4rem, 2rem + 4.6vw, 7.5rem);
+  letter-spacing: -0.03em;
+}
+.gv-dial__unit {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-2xl);
+}
+.gv-dial__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s2) var(--s4);
+}
+.gv-dial__bar,
+.gv-dial__zone {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-l);
+}
+.gv-dial__zone {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+}
+.gv-dial__zone .gv-mark {
+  font-size: var(--fs-xs);
+  padding: 0.25rem 0.625rem 0.1875rem;
+}
+
+.gv-dial__f {
+  display: grid;
+  gap: 0.375rem;
+}
+.gv-dial__f dd {
+  margin: 0 0 var(--s2);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: var(--fs-s);
+  line-height: 1.5;
+}
+.gv-dial__f dd:last-child {
+  margin-bottom: 0;
+}
+.gv-dial__subst {
+  color: var(--ink);
+  font-weight: 600;
+}
+.gv-dial__f .gv-math {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+@media (max-width: 400px) {
+  .gv-dial__f .gv-math { font-size: var(--fs-xs); }
+}
+.gv-dial__angles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem var(--s2);
+}
+.gv-dial__delta-k {
+  color: var(--ink-3);
+}
+.gv-dial__delta-v {
+  font-weight: 600;
+}
+
+.gv-dial__ctl {
+  display: grid;
+  gap: var(--s1);
+}
+.gv-dial__range {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+.gv-dial__hint {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+}
+
+.gv-dial__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+.gv-dial__write {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 3rem;
+  padding: 0 var(--s3);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-l);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0.1875rem;
+  box-shadow: inset 0 0 0 0.1875rem var(--paper), inset 0 0 0 calc(0.1875rem + 1px) var(--ink);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.gv-dial__write:hover {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 0.1875rem var(--ink), inset 0 0 0 calc(0.1875rem + 1px) var(--paper);
+}
+.gv-dial__write:active {
+  transform: scale(0.97);
+}
+.gv-dial__written {
+  font-family: var(--font-hand);
+  color: var(--violet);
+  font-size: var(--fs-l);
+  opacity: 0;
+  transform: translate3d(-0.5rem, 0, 0);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+.gv-dial__written.is-on {
+  opacity: 1;
+  transform: none;
+}
+.gv-dial__written a {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 1100px) {
+  .gv-dial__drawing { grid-column: 1 / span 6; }
+  .gv-dial__panel { grid-column: 7 / span 6; }
+}
+
+@media (max-width: 900px) {
+  .gv-dial__drawing,
+  .gv-dial__panel { grid-column: 1 / -1; grid-row: auto; }
+  .gv-dial__panel { padding-top: var(--s5); }
+}

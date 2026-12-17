@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<title>С чего начинать модернизацию</title><desc>Я бы начал с участка, где у обходчика мало времени между сигналом и реакцией. История помогает определить, какие точки достаточно наблюдать дальше, а где нужна замена или изменение оптики.</desc>
+<defs><pattern id="paper" width="10" height="69" patternUnits="userSpaceOnUse"><path d="M0 68.5h10" stroke="#B7C3BF" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#E9EBE4"/><rect width="100%" height="100%" fill="url(#paper)"/><path d="M41 0v1080" stroke="#B7C3BF"/>
+<rect x="86.390625" y="82.59375" width="1747.21875" height="1" fill="rgb(23, 25, 28)"/>
+<rect x="86.390625" y="1006.0625" width="1747.21875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<text x="86.390625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">GaugeVision AI</text>
+<text x="1737.65625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Лист 10</text>
+<text x="86.390625" y="378.847175" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="119.04" font-weight="900" fill="rgb(23, 25, 28)">С чего </text>
+<text x="86.390625" y="477.64405" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="119.04" font-weight="900" fill="rgb(23, 25, 28)">начинать </text>
+<text x="86.390625" y="576.440925" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="119.04" font-weight="900" fill="rgb(23, 25, 28)">модернизацию</text>
+<text x="86.390625" y="667.3124" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">Наблюдение показывает, какие </text>
+<text x="86.390625" y="717.703025" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">позиции требуют внимания в </text>
+<text x="86.390625" y="768.09365" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">первую очередь.</text>
+<text x="884.734375" y="358.90387499999997" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="57.6" font-weight="820" fill="rgb(23, 25, 28)">Продолжить наблюдение</text>
+<text x="884.734375" y="427.2276" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">Показания стабильны. Камера ведёт </text>
+<text x="884.734375" y="466.2276" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">историю.</text>
+<text x="884.734375" y="596.060125" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="57.6" font-weight="820" fill="rgb(23, 25, 28)">Внести в план работ</text>
+<text x="884.734375" y="664.38385" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">История выявила повторяющееся </text>
+<text x="884.734375" y="703.38385" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">отклонение. Инженер проверяет причину и </text>
+<text x="884.734375" y="742.38385" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">назначает работы.</text>
+<text x="86.390625" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Журнал измерений и модернизации</text>
+<text x="1765.078125" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">2 / 2</text>
+</svg>

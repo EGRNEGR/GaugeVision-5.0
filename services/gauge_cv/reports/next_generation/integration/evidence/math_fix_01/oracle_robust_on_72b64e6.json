@@ -1,0 +1,68 @@
+{
+  "mode": "robust",
+  "tree": "C:\\Users\\Egoru\\Documents\\GaugeVision-Mathematical-Audit\\candidate",
+  "original_inputs": {
+    "total": 1500,
+    "matched": 1500,
+    "feasible": 1114,
+    "mismatches": [],
+    "modes": {
+      "npv/single": [
+        500,
+        500
+      ],
+      "risk_years/single": [
+        500,
+        500
+      ],
+      "utility/single": [
+        500,
+        500
+      ]
+    }
+  },
+  "additional_inputs": {
+    "total": 180,
+    "matched": 177,
+    "feasible": 150,
+    "mismatches": [
+      {
+        "case": 39,
+        "status": "optimal",
+        "expected": 0.0,
+        "got": 73.076923
+      },
+      {
+        "case": 95,
+        "status": "optimal",
+        "expected": null,
+        "got": -38.450669
+      },
+      {
+        "case": 106,
+        "status": "optimal",
+        "expected": 18.919890260631,
+        "got": 27.700838
+      }
+    ],
+    "modes": {
+      "weighted/expected": [
+        30,
+        30
+      ],
+      "npv/expected": [
+        60,
+        60
+      ],
+      "npv/maxmin": [
+        60,
+        58
+      ],
+      "weighted/maxmin": [
+        30,
+        29
+      ]
+    }
+  },
+  "elapsed_s": 12.364
+}

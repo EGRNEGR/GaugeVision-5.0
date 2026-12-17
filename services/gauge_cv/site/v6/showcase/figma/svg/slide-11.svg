@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<title>План под бюджет жюри</title><desc>Попросите эксперта назвать бюджет. Введите число и покажите состав плана. При бюджете ниже обязательного минимума система показывает дефицит. Расчёт выполняется в браузере по условному парку.</desc>
+<defs><pattern id="paper" width="10" height="69" patternUnits="userSpaceOnUse"><path d="M0 68.5h10" stroke="#B7C3BF" stroke-width="1"/></pattern></defs>
+<rect width="100%" height="100%" fill="#E9EBE4"/><rect width="100%" height="100%" fill="url(#paper)"/><path d="M41 0v1080" stroke="#B7C3BF"/>
+<rect x="86.390625" y="82.59375" width="1747.21875" height="1" fill="rgb(23, 25, 28)"/>
+<rect x="884.734375" y="644.421875" width="941.203125" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="697.859375" width="941.203125" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="751.296875" width="941.203125" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="884.734375" y="804.734375" width="941.203125" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<rect x="86.390625" y="1006.0625" width="1747.21875" height="1" fill="rgba(66, 104, 150, 0.42)"/>
+<text x="86.390625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">GaugeVision AI</text>
+<text x="1737.65625" y="58.293255" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Лист 11</text>
+<text x="86.390625" y="450.2824" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">План под </text>
+<text x="86.390625" y="563.4073999999999" font-family="Sofia Sans Extra Condensed, sans-serif" font-size="136.32" font-weight="900" fill="rgb(23, 25, 28)">бюджет жюри</text>
+<text x="86.390625" y="657.4374" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">В расчёте учитывается </text>
+<text x="86.390625" y="707.828025" font-family="Sofia Sans, sans-serif" font-size="40.32" font-weight="400" fill="rgb(69, 75, 83)">обязательная замена PI-102.</text>
+<text x="884.734375" y="283.086975" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">Бюджет, ₽</text>
+<text x="884.734375" y="512.101" font-family="Martian Mono, sans-serif" font-size="76.8" font-weight="500" fill="rgb(58, 44, 156)">383 040 ₽</text>
+<text x="884.734375" y="568.368225" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(69, 75, 83)">План на 4 поз.</text>
+<text x="918.703125" y="623.680725" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">PI-101 — Давление пара перед клапаном</text>
+<text x="918.703125" y="677.118225" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">PI-102 — Давление питательной воды</text>
+<text x="918.703125" y="730.555725" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">PI-104 — Температура масла</text>
+<text x="918.703125" y="783.993225" font-family="Sofia Sans, sans-serif" font-size="31.68" font-weight="400" fill="rgb(23, 25, 28)">PI-107 — Температура перегретого пара</text>
+<text x="884.734375" y="837.851875" font-family="Sofia Sans, sans-serif" font-size="24" font-weight="400" fill="rgb(69, 75, 83)">Симуляция. Условный парк и стендовые цены.</text>
+<text x="86.390625" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">Журнал измерений и модернизации</text>
+<text x="1765.078125" y="1037.512005" font-family="Martian Mono, sans-serif" font-size="19.584" font-weight="500" fill="rgb(69, 75, 83)">1 / 1</text>
+</svg>

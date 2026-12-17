@@ -1,0 +1,32 @@
+{
+  "git_revision": "e34c6e4f86736b1c514e1b049836c4da910380ca",
+  "python": "3.12.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "ultralytics": "8.4.183",
+    "opencv-python": "5.0.0.93",
+    "opencv-python-headless": "5.0.0.93",
+    "numpy": "2.5.2",
+    "onnxruntime": "1.32.0",
+    "aiosqlite": "0.22.1",
+    "fastapi": "0.156.4",
+    "starlette": "1.9.0",
+    "uvicorn": "0.54.0",
+    "httpx": "0.28.1",
+    "pydantic": "2.14.1",
+    "psutil": "7.2.2"
+  },
+  "sha256": {
+    "requirements.lock": "8cc58e8cd586c18e0c07c598d8814193604687170493323e84a1a89446dc5dba",
+    "requirements.txt": "e9dde9d466767ba611bed65d7191176a24af270b4aac12783985c8e79e0c2d61",
+    "models/registry.json": "f387f2c7208e044ae66ee6da7a2dcaa9c52f654f8cc34835091d2ab4087120ce",
+    "models/gauge_yolov8.pt": "0bcc644b40023ec281464c9a1d5d0431718708d9caa4fc2ed677d1b470ea9e68",
+    "models/needle_keypoint_v31.pt": "1ab9e7e0540604f9b5fd871bdfe5ebb6c53959b75b2127463a092a8e671192fe",
+    "models/needle_seg_v31.pt": "ca570bd622507c0e9e92875bb1f417f4df5a162e18b1af82ab679c73ecd605ba",
+    "reports/cv_next_gen/evidence/dataset_manifest.json": "e545afe8866da0e4fcab8e1323b0abb1d48c8bf1a7999fd7348989affb962465",
+    "reports/industrial_validation/data/dataset_manifest.json": "0da7bec2ae4a1a72fd2288f78d636a917e89e27f178983f616d513e9b638f80c",
+    "reports/comprehensive_improvement/evidence/acceptance_31/measurebench_holdout_annotations.json": "4d66f08c15c38ebb4b485db63177e3f22494ccc627f32264b4edec9e783183be"
+  }
+}
