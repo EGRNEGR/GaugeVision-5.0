@@ -45,7 +45,7 @@ import cv2
 import numpy as np
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator, model_validator
 
@@ -62,9 +62,12 @@ from .modernization_optimizer import (
     optimize_modernization_budget,
 )
 from .ng_contracts.measurement import measurement_key
+from .hard_collector import HardCaseCollector
+from .metrics import PROMETHEUS_CONTENT_TYPE, compute_p95, render_prometheus_metrics
 from .prediction_events import PredictionEventTracker
 from .predictive_analytics import PredictiveAnalyzer
 from .quality_log import QualityIntervalTracker
+from .reduced_ui import classify_diagnostic_status, render_reduced_html
 from .request_limits import RequestBodyLimitMiddleware
 from .scada_gateway import ScadaGateway
 from .security import (
@@ -649,6 +652,11 @@ class GaugeService(MultiGaugeServiceMixin):
         self._sim_prev_levels: dict[str, str] = {}
         self._live_spark: dict[str, list[float]] = {}
         self.active_run: dict[str, Any] | None = None
+        self.hard_collector = HardCaseCollector(
+            config.get_hard_cases_dir(), max_items=config.HARD_CASES_MAX_ITEMS
+        )
+        self._metrics_reading_counts: dict[str, int] = {"valid": 0, "stale": 0, "rejected": 0}
+        self._metrics_frame_ts: collections.deque[float] = collections.deque(maxlen=120)
         self._mg_reset()
 
     def _broadcast_sse(self, event_name: str, payload: dict[str, Any]) -> None:
@@ -724,6 +732,11 @@ class GaugeService(MultiGaugeServiceMixin):
         self._quality_tracker = QualityIntervalTracker(config.QUALITY_INTERVAL_HEARTBEAT_S)
         self._quality_buffer.clear()
         self.active_run = None
+        self.hard_collector = HardCaseCollector(
+            config.get_hard_cases_dir(), max_items=config.HARD_CASES_MAX_ITEMS
+        )
+        self._metrics_reading_counts = {"valid": 0, "stale": 0, "rejected": 0}
+        self._metrics_frame_ts.clear()
         await db.init_db()
         await self.load_interval_calibrator()
         await auth.bootstrap_default_users()
@@ -1518,7 +1531,10 @@ class GaugeService(MultiGaugeServiceMixin):
 
     def _start_camera(self, cam: dict[str, Any]) -> None:
         cam_id = cam["id"]
-        self.pipelines[cam_id] = vision.GaugePipeline(cam_id)
+        self.pipelines[cam_id] = vision.GaugePipeline(
+            cam_id,
+            hard_collector=self.hard_collector if config.HARD_CASES_ENABLED else None,
+        )
         try:
             self.streams.start_camera(
                 cam_id, cam["type"], cam.get("source_url"),
@@ -1706,8 +1722,28 @@ class GaugeService(MultiGaugeServiceMixin):
             "process_ms": r.process_ms,
             "geom": r.debug.get("geom"),
             "last_valid_ts": last_valid_ts,
+            "event_type": r.debug.get("event_type"),
+            "postprocess_status": r.debug.get("postprocess_status"),
         }
         state.update(demo.compute_live_states(cam, stream_info, state))
+        self._metrics_frame_ts.append(time.monotonic())
+        if r.valid:
+            self._metrics_reading_counts["valid"] += 1
+        elif r.debug.get("invalid_reason") in {
+            "rejected_rate",
+            "camera_shifted",
+            "partial_occlusion",
+            "occluded",
+            "severe_glare",
+            "unreadable_dial",
+            "scale_not_visible",
+            "out_of_scale",
+            "low_confidence",
+            "low_confidence_unconfirmed",
+        }:
+            self._metrics_reading_counts["rejected"] += 1
+        else:
+            self._metrics_reading_counts["stale"] += 1
         if r.valid and shown_val is not None:
             buf = self._live_spark.setdefault(cam_id, [])
             buf.append(float(shown_val))
@@ -1826,6 +1862,77 @@ class GaugeService(MultiGaugeServiceMixin):
             return {"n": 0, "p50": None, "p95": None, "p99": None, "max": None}
         q = lambda f: round(vals[min(len(vals) - 1, int(f * (len(vals) - 1)))], 1)  # noqa: E731
         return {"n": len(vals), "p50": q(0.5), "p95": q(0.95), "p99": q(0.99), "max": round(vals[-1], 1)}
+
+    async def collect_metrics_snapshot(self) -> dict[str, Any]:
+        """Собирает срез оперативных метрик для /metrics и /reduced."""
+        fps_vals: list[float] = []
+        for cam_id in self.cameras:
+            info = self.streams.info(cam_id)
+            if isinstance(info, dict) and info.get("fps") is not None:
+                try:
+                    fps_vals.append(float(info["fps"]))
+                except (TypeError, ValueError):
+                    pass
+        if fps_vals:
+            fps = sum(fps_vals) / len(fps_vals)
+        elif len(self._metrics_frame_ts) >= 2:
+            span = max(1e-3, self._metrics_frame_ts[-1] - self._metrics_frame_ts[0])
+            fps = (len(self._metrics_frame_ts) - 1) / span
+        else:
+            fps = 0.0
+
+        now_epoch = time.time()
+        ages: list[float] = []
+        seen_readings: list[dict[str, Any]] = list(self.last.values())
+        if not seen_readings:
+            for inst in self.public_instruments():
+                rd = inst.get("reading")
+                if isinstance(rd, dict):
+                    seen_readings.append(rd)
+        for rd in seen_readings:
+            ts_raw = rd.get("last_valid_ts") or rd.get("ts")
+            if isinstance(ts_raw, str) and ts_raw:
+                try:
+                    dt = _dt.datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+                    ages.append(max(0.0, now_epoch - dt.timestamp()))
+                except ValueError:
+                    pass
+        age_p95 = compute_p95(ages)
+
+        try:
+            mqtt_depth = await self.store_forward.pending_count()
+        except Exception:
+            mqtt_depth = 0
+
+        total_counts = sum(self._metrics_reading_counts.values())
+        if total_counts > 0:
+            valid_ratio = self._metrics_reading_counts["valid"] / total_counts
+            stale_ratio = self._metrics_reading_counts["stale"] / total_counts
+            rejected_ratio = self._metrics_reading_counts["rejected"] / total_counts
+        elif seen_readings:
+            v_cnt = s_cnt = r_cnt = 0
+            for rd in seen_readings:
+                st, _, _ = classify_diagnostic_status({"reading": rd})
+                if st == "VALID":
+                    v_cnt += 1
+                elif st in ("CAMERA_SHIFTED", "REJECTED_RATE", "OCCLUDED"):
+                    r_cnt += 1
+                else:
+                    s_cnt += 1
+            n = len(seen_readings)
+            valid_ratio, stale_ratio, rejected_ratio = v_cnt / n, s_cnt / n, r_cnt / n
+        else:
+            valid_ratio = stale_ratio = rejected_ratio = 0.0
+
+        return {
+            "fps": round(fps, 4),
+            "reading_age_p95_seconds": round(age_p95, 4),
+            "mqtt_queue_depth": int(mqtt_depth),
+            "valid_ratio": round(valid_ratio, 6),
+            "stale_ratio": round(stale_ratio, 6),
+            "rejected_ratio": round(rejected_ratio, 6),
+            "hard_cases_buffered": self.hard_collector.count(),
+        }
 
     async def _housekeeping(self) -> None:
         """Раз в час: актуализация LAN IP, раз в сутки — очистка старой истории."""
@@ -2219,7 +2326,7 @@ async def _security_headers(request: Request, call_next):  # type: ignore[no-unt
             response.headers["Access-Control-Allow-Origin"] = origin
             response.headers["Access-Control-Allow-Credentials"] = "true"
             response.headers["Vary"] = "Origin"
-    if request.url.path in ("/", "/index.html", "/capture", "/capture.html") \
+    if request.url.path in ("/", "/index.html", "/capture", "/capture.html", "/reduced") \
             or request.url.path.startswith("/static/"):
         response.headers.setdefault("Cache-Control", "no-cache")
     return response
@@ -2253,6 +2360,73 @@ async def favicon() -> Response:
            'fill="#0f172a" stroke="#22c55e" stroke-width="5"/><line x1="32" y1="32" x2="48" y2="18" '
            'stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg>')
     return Response(svg, media_type="image/svg+xml")
+
+
+@app.get("/reduced", include_in_schema=False)
+async def page_reduced() -> HTMLResponse:
+    """Аварийный Reduced UI без тяжёлых JS-фреймворков (T-11)."""
+    instruments = service.public_instruments()
+    known_ids = {str(item.get("id")) for item in instruments}
+    for inst_id, rd in service.last.items():
+        if inst_id not in known_ids:
+            instruments.append({
+                "id": inst_id,
+                "code": inst_id,
+                "name": inst_id,
+                "unit": rd.get("unit") or "",
+                "reading": rd,
+            })
+    snap = await service.collect_metrics_snapshot()
+    html_body = render_reduced_html(
+        instruments,
+        hard_cases_count=int(snap["hard_cases_buffered"]),
+        hard_cases_max=service.hard_collector.max_items,
+        fps=float(snap["fps"]),
+        mqtt_queue_depth=int(snap["mqtt_queue_depth"]),
+        generated_at=db.utcnow_iso(),
+    )
+    return HTMLResponse(content=html_body, status_code=200)
+
+
+@app.get("/metrics", include_in_schema=False)
+async def prometheus_metrics() -> Response:
+    """Метрики в текстовом формате Prometheus / OpenMetrics (T-11)."""
+    snap = await service.collect_metrics_snapshot()
+    body = render_prometheus_metrics(
+        fps=float(snap["fps"]),
+        reading_age_p95_seconds=float(snap["reading_age_p95_seconds"]),
+        mqtt_queue_depth=int(snap["mqtt_queue_depth"]),
+        valid_ratio=float(snap["valid_ratio"]),
+        stale_ratio=float(snap["stale_ratio"]),
+        rejected_ratio=float(snap["rejected_ratio"]),
+        hard_cases_buffered=int(snap["hard_cases_buffered"]),
+    )
+    return Response(content=body, media_type=PROMETHEUS_CONTENT_TYPE, status_code=200)
+
+
+@app.get("/api/v1/hard-cases")
+async def api_hard_cases_list(limit: int = Query(200, ge=1, le=1000)) -> dict[str, Any]:
+    """Список накопленных трудных кропов (T-10)."""
+    items = service.hard_collector.list_cases(limit=limit)
+    return {
+        "count": len(items),
+        "max_items": service.hard_collector.max_items,
+        "items": items,
+    }
+
+
+@app.get("/api/v1/hard-cases/export.zip")
+async def api_hard_cases_export_zip() -> Response:
+    """Экспорт всех накопленных трудных кропов и метаданных в ZIP (T-10)."""
+    zip_bytes = service.hard_collector.export_zip_bytes()
+    return Response(
+        content=zip_bytes,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": 'attachment; filename="hard_cases.zip"',
+            "Cache-Control": "no-store",
+        },
+    )
 
 
 # -- аутентификация и RBAC (DEF-07) ------------------------------------------

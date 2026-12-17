@@ -46,6 +46,7 @@ import cv2
 import numpy as np
 
 from . import config
+from .hard_collector import HardCaseCollector
 from .postprocess import (
     STATUS_CONFIRMED_JUMP,
     STATUS_OCCLUDED,
@@ -1465,6 +1466,7 @@ class GaugePipeline:
         alignment_config: AlignmentConfig | None = None,
         postprocess_enabled: bool | None = None,
         postprocess_config: PhysicalFilterConfig | None = None,
+        hard_collector: HardCaseCollector | None = None,
     ) -> None:
         self.cam_id = cam_id
         self.ema = EmaFilter(config.EMA_ALPHA)
@@ -1482,6 +1484,7 @@ class GaugePipeline:
         self.postprocessor: PhysicalPostProcessor | None = (
             PhysicalPostProcessor(postprocess_config) if postprocess_enabled else None
         )
+        self.hard_collector: HardCaseCollector | None = hard_collector
 
     def set_reference_frame(
         self,
@@ -1586,6 +1589,15 @@ class GaugePipeline:
                     if with_overlay:
                         reading.overlay = draw_overlay(
                             frame, None, None, None, unit, "invalid", calibration, thresholds,
+                        )
+                    if self.hard_collector is not None:
+                        self.hard_collector.maybe_collect(
+                            frame,
+                            gauge_id=self.cam_id,
+                            confidence=0.0,
+                            event_type=STATUS_CAMERA_SHIFTED,
+                            invalid_reason="camera_shifted",
+                            extra={"alignment": align_debug},
                         )
                     reading.process_ms = round((time.perf_counter() - t0) * 1000.0, 1)
                     return reading
@@ -1718,5 +1730,35 @@ class GaugePipeline:
                         unit, reading.status_level, calibration, thresholds, labels=False,
                     )
                 self._last_level = reading.status_level
+            if self.hard_collector is not None:
+                parts = _calib_parts(calibration)
+                scale_span = abs(parts[2] - parts[0]) if parts is not None else None
+                opencv_val: float | None = None
+                nn_val: float | None = None
+                if isinstance(ve_diag, dict):
+                    cv_info = ve_diag.get("opencv_v2")
+                    if isinstance(cv_info, dict) and cv_info.get("angle") is not None:
+                        opencv_val = angle_to_value(float(cv_info["angle"]), calibration)
+                    seg_info = ve_diag.get("seg")
+                    kpt_info = ve_diag.get("kpt")
+                    nn_ang = (
+                        seg_info.get("angle")
+                        if isinstance(seg_info, dict) and seg_info.get("angle") is not None
+                        else (kpt_info.get("angle") if isinstance(kpt_info, dict) else None)
+                    )
+                    if nn_ang is not None:
+                        nn_val = angle_to_value(float(nn_ang), calibration)
+                elif reading.debug.get("needle_method", "").startswith(("hough", "moment", "opencv")):
+                    opencv_val = reading.value
+                self.hard_collector.maybe_collect(
+                    dial,
+                    gauge_id=self.cam_id,
+                    confidence=reading.needle_confidence,
+                    opencv_val=opencv_val,
+                    nn_val=nn_val,
+                    scale_span=scale_span,
+                    event_type=reading.debug.get("event_type"),
+                    invalid_reason=reading.debug.get("invalid_reason"),
+                )
             reading.process_ms = round((time.perf_counter() - t0) * 1000.0, 1)
             return reading

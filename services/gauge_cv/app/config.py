@@ -250,6 +250,12 @@ POSTPROCESS_MAX_RATE_PCT_PER_SEC: float = _env_float("GAUGEVISION_POSTPROCESS_MA
 POSTPROCESS_CONFIRM_FRAMES: int = _env_int("GAUGEVISION_POSTPROCESS_CONFIRM_FRAMES", 4, lo=2, hi=10)
 POSTPROCESS_REJECTED_WINDOW_S: float = _env_float("GAUGEVISION_POSTPROCESS_REJECTED_WINDOW_S", 60.0, lo=1.0, hi=3600.0)
 
+# T-10: Сборщик трудных кропов (кольцевой буфер на диске)
+HARD_CASES_ENABLED: bool = _env_bool("GAUGEVISION_HARD_CASES_ENABLED", True, unknown=True)
+HARD_CASES_MAX_ITEMS: int = _env_int("GAUGEVISION_HARD_CASES_MAX_ITEMS", 200, lo=1, hi=10000)
+HARD_CASES_LOW_CONF_THRESHOLD: float = _env_float("GAUGEVISION_HARD_CASES_LOW_CONF", 0.45, lo=0.0, hi=1.0)
+HARD_CASES_DISAGREE_PCT: float = _env_float("GAUGEVISION_HARD_CASES_DISAGREE_PCT", 8.0, lo=0.5, hi=100.0)
+
 # ---------------------------------------------------------------------------
 # Демонстрационный профиль (36 приборов: 1 живая камера + 35 симуляция)
 # ---------------------------------------------------------------------------
@@ -430,6 +436,13 @@ def get_auto_specs_dir() -> Path:
     if explicit:
         return Path(explicit).resolve()
     return (get_db_path().resolve().parent / "auto_specs").resolve()
+
+
+def get_hard_cases_dir() -> Path:
+    explicit = os.environ.get("GAUGEVISION_HARD_CASES_DIR")
+    if explicit:
+        return Path(explicit).resolve()
+    return (get_db_path().resolve().parent / "hard_cases").resolve()
 
 
 # ---------------------------------------------------------------------------

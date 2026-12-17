@@ -1,0 +1,45 @@
+# Конфигурация go2rtc для GaugeVision 5.0 (WebRTC, Two-Way Audio, Browser Ingest, TTS)
+# Смонтировано в контейнер как /config:ro (docker-compose.yml).
+
+api:
+  listen: ":1984"
+  origin: "*"
+
+rtsp:
+  listen: ":8554"
+
+webrtc:
+  listen: ":8555"
+  candidates:
+    - stun:8555
+  ice_servers:
+    - urls:
+        - stun:stun.l.google.com:19302
+
+ffmpeg:
+  bin: ffmpeg
+
+log:
+  level: info
+
+streams:
+  # Шаблон промышленной RTSP-камеры с двусторонним звуком (backchannel=1)
+  cam-01:
+    - "rtsp://${CAM01_USER:-admin}:${CAM01_PASS:-admin}@${CAM01_HOST:-192.168.1.101}:554/stream1#backchannel=1"
+    - "ffmpeg:cam-01#audio=opus#audio=pcmu"
+
+  # Шаблон ONVIF-камеры с поддержкой backchannel=1 (Two-Way Audio)
+  cam-onvif-01:
+    - "onvif://${ONVIF01_USER:-admin}:${ONVIF01_PASS:-admin}@${ONVIF01_HOST:-192.168.1.102}:80?subtype=Profile_1#backchannel=1"
+    - "ffmpeg:cam-onvif-01#audio=opus#audio=pcmu"
+
+  # Динамический поток для режима Browser Ingest (смартфон/ноутбук как IP-камера с двусторонним звуком)
+  demo_phone: []
+
+  # Пример exec/ffmpeg-источника для быстрого голосового предупреждения (TTS / пресет WAV)
+  alert_no_helmet:
+    - "exec:ffmpeg -hide_banner -loglevel warning -re -i /config/alerts/no_helmet.wav -vn -c:a libopus -ar 48000 -ac 1 -f rtsp {output}"
+
+  # Пример преднастроенного аудио-предупреждения через встроенный ffmpeg-модуль go2rtc
+  alert_zone_intrusion:
+    - "ffmpeg:/config/alerts/zone_intrusion.mp3#audio=opus#audio=pcmu"
