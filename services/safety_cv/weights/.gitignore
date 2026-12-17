@@ -1,0 +1,5 @@
+*.pt
+*.onnx
+*.engine
+!README.md
+!weights_manifest.json

@@ -42,6 +42,7 @@ export const ENDPOINTS = {
   RAG_GENERATE_REPORT: "/api/v1/rag/generate-report",
   WEBRTC_STREAMS: "/api/v1/webrtc/streams",
   webrtcOffer: (cameraId) => `/api/v1/webrtc/${encodeURIComponent(cameraId)}/offer`,
+  webrtcPtt: (cameraId) => `/api/v1/webrtc/${encodeURIComponent(cameraId)}/ptt`,
   WS_OPERATOR: "/ws/operator",
   WS_INCIDENTS: "/ws/incidents",
 };

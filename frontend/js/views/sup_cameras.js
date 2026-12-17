@@ -1,6 +1,10 @@
-import { fetchSafetyCameras, sendWebRtcOffer } from "../api.js";
+import { acquirePttLock, fetchSafetyCameras, releasePttLock, sendWebRtcOffer } from "../api.js";
 import { TTS_PRESETS } from "../config.js";
 import { escapeHtml, fmtNumber, showToast } from "../utils.js";
+
+const PTT_TTL_S = 30;
+const PTT_HOLD_MS = 300;
+const PTT_READY = `Готов (TTL ${PTT_TTL_S} с)`;
 
 function drawCameraCanvas(canvas, cam, tick) {
   const ctx = canvas.getContext("2d");
@@ -66,10 +70,8 @@ export function renderSupCamerasTab(container) {
     cameras: [],
     gridCols: 2,
     selectedId: null,
-    pttActive: false,
-    pttTimer: null,
-    pttRemaining: 0,
-    micStream: null,
+    ptt: null,
+    disposed: false,
     peerConn: null,
     ttsLog: [],
     demoTick: 0,
@@ -107,8 +109,8 @@ export function renderSupCamerasTab(container) {
             <div class="kv-grid" id="cam-focus-meta"></div>
 
             <div class="toolbar">
-              <button type="button" class="btn" id="ptt-btn">Push-to-Talk (удерживать / нажать)</button>
-              <span class="mono dim" id="ptt-status">Готов (TTL 30 с)</span>
+              <button type="button" class="btn" id="ptt-btn" aria-pressed="false">Push-to-Talk (удерживать / нажать)</button>
+              <span class="mono dim" id="ptt-status">${PTT_READY}</span>
             </div>
 
             <div>
@@ -130,6 +132,9 @@ export function renderSupCamerasTab(container) {
       </aside>
     </div>
   `;
+
+  const pttButton = container.querySelector("#ptt-btn");
+  const pttStatus = container.querySelector("#ptt-status");
 
   function selectedCam() {
     return state.cameras.find((c) => c.camera_id === state.selectedId) || state.cameras[0] || null;
@@ -215,33 +220,43 @@ export function renderSupCamerasTab(container) {
       .join("");
   }
 
-  async function negotiateWebRtc(cameraId, withMic = false) {
+  function stopMic(ptt) {
+    ptt.micStream?.getTracks().forEach((track) => track.stop());
+    ptt.micStream = null;
+  }
+
+  async function negotiateWebRtc(cameraId, ptt = null) {
     if (state.peerConn) {
       state.peerConn.close();
       state.peerConn = null;
     }
     const videoEl = container.querySelector("#cam-focus-video");
     const focusCanvas = container.querySelector("#cam-focus-canvas");
-    if (typeof RTCPeerConnection === "undefined") {
-      return { demo: true };
-    }
+    if (typeof RTCPeerConnection === "undefined") return false;
+    let pc;
     try {
-      const pc = new RTCPeerConnection();
+      pc = new RTCPeerConnection();
       state.peerConn = pc;
       pc.addTransceiver("video", { direction: "recvonly" });
-      pc.addTransceiver("audio", { direction: withMic ? "sendrecv" : "recvonly" });
+      pc.addTransceiver("audio", { direction: ptt ? "sendrecv" : "recvonly" });
 
-      if (withMic && navigator.mediaDevices?.getUserMedia) {
+      if (ptt && navigator.mediaDevices?.getUserMedia) {
         try {
-          state.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          state.micStream.getAudioTracks().forEach((track) => pc.addTrack(track, state.micStream));
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (ptt.stopped || state.peerConn !== pc) {
+            stream.getTracks().forEach((track) => track.stop());
+          } else {
+            ptt.micStream = stream;
+            stream.getAudioTracks().forEach((track) => pc.addTrack(track, stream));
+          }
         } catch {
-          showToast("Микрофон недоступен — используется сигнальный канал PTT", "warn");
+          if (!ptt.stopped) showToast("Микрофон недоступен", "warn");
         }
       }
 
+      if (state.peerConn !== pc) return false;
       pc.ontrack = (evt) => {
-        if (videoEl && evt.streams?.[0]) {
+        if (state.peerConn === pc && videoEl && evt.streams?.[0]) {
           videoEl.srcObject = evt.streams[0];
           videoEl.hidden = false;
           if (focusCanvas) focusCanvas.hidden = true;
@@ -250,79 +265,111 @@ export function renderSupCamerasTab(container) {
 
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
+      if (state.peerConn !== pc) return false;
       const res = await sendWebRtcOffer(cameraId, {
         type: "offer",
         sdp: pc.localDescription?.sdp || offer.sdp,
       });
+      if (state.peerConn !== pc) return false;
       if (res.answer?.sdp) {
         await pc.setRemoteDescription(res.answer);
-        return { demo: false };
+        return state.peerConn === pc;
       }
-      pc.close();
-      state.peerConn = null;
     } catch {
       /* fallback to canvas */
     }
+    if (ptt) stopMic(ptt);
+    if (pc && state.peerConn !== pc) return false;
+    pc?.close();
+    state.peerConn = null;
     if (videoEl) videoEl.hidden = true;
     if (focusCanvas) focusCanvas.hidden = false;
-    return { demo: true };
+    return false;
   }
 
   async function selectCamera(cameraId) {
+    if (state.ptt) {
+      if (cameraId === state.selectedId) return;
+      void stopPtt();
+    }
     state.selectedId = cameraId;
     renderGrid();
     renderFocusMeta();
-    await negotiateWebRtc(cameraId, false);
+    await negotiateWebRtc(cameraId);
   }
 
-  function stopPtt() {
-    if (state.pttTimer) {
-      clearInterval(state.pttTimer);
-      state.pttTimer = null;
-    }
-    if (state.micStream) {
-      state.micStream.getTracks().forEach((t) => t.stop());
-      state.micStream = null;
-    }
-    state.pttActive = false;
-    state.pttRemaining = 0;
-    const btn = container.querySelector("#ptt-btn");
-    const st = container.querySelector("#ptt-status");
-    if (btn) btn.classList.remove("ptt-active");
-    if (st) st.textContent = "Готов (TTL 30 с)";
+  function setPttActive(active) {
+    pttButton.classList.toggle("ptt-active", active);
+    pttButton.setAttribute("aria-pressed", String(active));
   }
 
-  async function togglePtt() {
+  async function stopPtt(message = PTT_READY) {
+    const ptt = state.ptt;
+    if (!ptt || ptt.stopped) return;
+    ptt.stopped = true;
+    clearTimeout(ptt.timer);
+    stopMic(ptt);
+    setPttActive(false);
+    pttButton.disabled = true;
+    pttStatus.textContent = "Освобождаем канал…";
+
+    // A release during acquisition must still unlock a late successful response.
+    const result = await ptt.request;
+    if (result.locked) {
+      const release = await releasePttLock(ptt.cameraId);
+      if (release.error || release.offline) {
+        message = "Не удалось снять блокировку. Она снимется по TTL";
+      }
+    }
+    state.ptt = null;
+    if (!state.disposed) {
+      pttButton.disabled = false;
+      pttStatus.textContent = message;
+    }
+  }
+
+  async function startPtt() {
     const cam = selectedCam();
-    if (!cam) return;
-    if (state.pttActive) {
-      stopPtt();
-      showToast(`Push-to-Talk на ${cam.camera_id} завершён`, "info");
+    if (!cam || state.ptt || state.disposed) return;
+    const requestStarted = performance.now();
+    const ptt = { cameraId: cam.camera_id, request: acquirePttLock(cam.camera_id), stopped: false };
+    state.ptt = ptt;
+    pttStatus.textContent = "Запрашиваем канал…";
+    const result = await ptt.request;
+    if (ptt.stopped) return;
+    if (result.status === 409 || result.error) {
+      state.ptt = null;
+      const warning = result.status === 409 ? "Канал занят другим оператором" : result.error;
+      pttStatus.textContent = warning;
+      showToast(warning, "warn");
       return;
     }
-    state.pttActive = true;
-    state.pttRemaining = 30;
-    const btn = container.querySelector("#ptt-btn");
-    const st = container.querySelector("#ptt-status");
-    if (btn) btn.classList.add("ptt-active");
-    if (st) st.textContent = `Эфир -> ${cam.camera_id} (${state.pttRemaining} с)`;
-    await negotiateWebRtc(cam.camera_id, true);
+
+    const demo = result.offline === true;
+    const deadline = demo ? performance.now() + PTT_TTL_S * 1000 : requestStarted + result.remaining_s * 1000;
+    const label = demo ? "Демо-режим" : "Канал закреплён";
+    setPttActive(true);
+    function renderCountdown() {
+      const remainingMs = deadline - performance.now();
+      if (remainingMs <= 0) {
+        void stopPtt(demo ? "Демо-режим завершён" : "Время Push-to-Talk истекло");
+        return;
+      }
+      pttStatus.textContent = `${label} — ${ptt.cameraId} (${Math.ceil(remainingMs / 1000)} с)`;
+      ptt.timer = setTimeout(renderCountdown, Math.min(1000, remainingMs));
+    }
+    renderCountdown();
+    if (ptt.stopped) return;
+
     state.ttsLog.unshift({
-      camera_id: cam.camera_id,
+      camera_id: ptt.cameraId,
       time: new Date().toLocaleTimeString("ru-RU"),
-      text: "PTT: открыт двусторонний голосовой канал (backchannel=1)",
+      text: demo ? "Демо-режим — имитация сеанса PTT" : "PTT — канал заблокирован на шлюзе",
     });
     renderTtsLog();
-
-    state.pttTimer = setInterval(() => {
-      state.pttRemaining -= 1;
-      if (state.pttRemaining <= 0) {
-        stopPtt();
-        showToast("PTT автоматически освобождён по TTL (30 с)", "warn");
-      } else if (st) {
-        st.textContent = `Эфир -> ${cam.camera_id} (${state.pttRemaining} с)`;
-      }
-    }, 1000);
+    if (!demo && !(await negotiateWebRtc(ptt.cameraId, ptt)) && !ptt.stopped) {
+      showToast("Голосовой канал WebRTC недоступен", "warn");
+    }
   }
 
   container.querySelectorAll("#cam-layout-seg [data-cols]").forEach((btn) => {
@@ -335,7 +382,34 @@ export function renderSupCamerasTab(container) {
     });
   });
 
-  container.querySelector("#ptt-btn")?.addEventListener("click", togglePtt);
+  let pttPress = null;
+  pttButton.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0 || pttPress || !selectedCam()) return;
+    if (state.ptt) {
+      void stopPtt();
+      return;
+    }
+    pttPress = { id: event.pointerId, started: performance.now() };
+    pttButton.setPointerCapture(event.pointerId);
+    void startPtt();
+  });
+
+  function finishPttPress(event) {
+    if (pttPress?.id !== event.pointerId) return;
+    const held = performance.now() - pttPress.started >= PTT_HOLD_MS;
+    pttPress = null;
+    if (held || event.type !== "pointerup") void stopPtt();
+  }
+
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    pttButton.addEventListener(name, finishPttPress);
+  }
+  pttButton.addEventListener("click", (event) => {
+    // Pointer activation was handled on pointerdown. Keyboard activation has no click count.
+    if (event.detail !== 0) return;
+    if (state.ptt) void stopPtt();
+    else void startPtt();
+  });
 
   container.querySelectorAll("[data-tts-text]").forEach((btn) => {
     btn.addEventListener("click", async () => {
@@ -367,6 +441,7 @@ export function renderSupCamerasTab(container) {
 
   async function load() {
     const res = await fetchSafetyCameras();
+    if (state.disposed) return;
     state.cameras = res.items;
     if (!state.selectedId && state.cameras.length > 0) {
       state.selectedId = state.cameras[0].camera_id;
@@ -385,8 +460,9 @@ export function renderSupCamerasTab(container) {
   }, 550);
 
   return () => {
+    state.disposed = true;
     clearInterval(animTimer);
-    stopPtt();
+    void stopPtt();
     if (state.peerConn) {
       state.peerConn.close();
       state.peerConn = null;

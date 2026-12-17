@@ -3,6 +3,7 @@ param(
     [string]$Python = 'C:\C1\GaugeVS\.venv\Scripts\python.exe',
     [ValidateRange(1, 65535)][int]$GatewayPort = 8000,
     [ValidateRange(1, 65535)][int]$GaugeCvPort = 8443,
+    [ValidateRange(1, 65535)][int]$SafetyCvPort = 8002,
     [ValidateRange(1, 65535)][int]$DocRagPort = 8003
 )
 
@@ -17,8 +18,8 @@ $GatewayUrl = "https://127.0.0.1:$GatewayPort"
 if (-not (Test-Path -LiteralPath $Python -PathType Leaf)) {
     throw "Python not found at $Python"
 }
-$ports = @($GatewayPort, $GaugeCvPort, $DocRagPort)
-if (($ports | Select-Object -Unique).Count -ne 3) {
+$ports = @($GatewayPort, $GaugeCvPort, $SafetyCvPort, $DocRagPort)
+if (($ports | Select-Object -Unique).Count -ne 4) {
     throw 'Each service needs a distinct port.'
 }
 foreach ($port in $ports) {
@@ -38,7 +39,9 @@ $overrides = @{
     INCIDENTS_DB_PATH = $incidentDb
     GAUGE_CV_CA_FILE = $Cert
     GAUGE_CV_URL = "https://127.0.0.1:$GaugeCvPort"
+    SAFETY_CV_URL = "http://127.0.0.1:$SafetyCvPort"
     DOC_RAG_URL = "http://127.0.0.1:$DocRagPort"
+    VLM_BACKEND = 'mock'
     GAUGEVISION_DB = (Join-Path $Data 'gauge-demo.db')
     GAUGEVISION_SF_DB = (Join-Path $Data 'store_forward.db')
     GAUGEVISION_HARD_CASES_DIR = (Join-Path $Data 'hard_cases')
@@ -117,9 +120,11 @@ cert_gen.ensure_certs()
 
     $tls = @('--ssl-certfile', ('"{0}"' -f $Cert), '--ssl-keyfile', ('"{0}"' -f $Key))
     $gaugeArgs = @('-m', 'uvicorn', 'app.main:app', '--host', '127.0.0.1', '--port', "$GaugeCvPort") + $tls
+    $safetyArgs = @('-m', 'uvicorn', 'services.safety_cv.api:app', '--host', '127.0.0.1', '--port', "$SafetyCvPort")
     $ragArgs = @('-m', 'uvicorn', 'services.doc_rag.api:app', '--host', '127.0.0.1', '--port', "$DocRagPort")
     $gatewayArgs = @('-m', 'uvicorn', 'gateway.main:app', '--host', '127.0.0.1', '--port', "$GatewayPort") + $tls
     $gaugeProcess = Start-LocalService 'gauge_cv' (Join-Path $Root 'services\gauge_cv') $gaugeArgs $GaugeCvPort
+    $safetyProcess = Start-LocalService 'safety_cv' $Root $safetyArgs $SafetyCvPort
     $ragProcess = Start-LocalService 'doc_rag' $Root $ragArgs $DocRagPort
     $gatewayProcess = Start-LocalService 'gateway' $Root $gatewayArgs $GatewayPort
 } catch {
@@ -139,5 +144,6 @@ Write-Host 'On first use, accept the local HTTPS certificate in the browser.'
 foreach ($path in @('/login', '/operator', '/supervisor', '/reduced', '/docs')) {
     Write-Host "$GatewayUrl$path"
 }
+Write-Host "Safety CV Swagger: http://127.0.0.1:$SafetyCvPort/docs"
 Write-Host "FactRAG Swagger: http://127.0.0.1:$DocRagPort/docs"
-Write-Host "To stop: Stop-Process -Id $($gaugeProcess.Id),$($ragProcess.Id),$($gatewayProcess.Id)"
+Write-Host "To stop: Stop-Process -Id $($gaugeProcess.Id),$($safetyProcess.Id),$($ragProcess.Id),$($gatewayProcess.Id)"

@@ -134,6 +134,28 @@ class TestFrontendAssets(unittest.TestCase):
         self.assertIn("/reduced", config_js)
         self.assertIn("/api/v1/hard-cases/export.zip", config_js)
 
+    def test_ptt_uses_gateway_lock_and_handles_conflicts(self) -> None:
+        config_js = _read("js/config.js")
+        api_js = _read("js/api.js")
+        cameras_js = _read("js/views/sup_cameras.js")
+        gateway_proxy = (REPO_ROOT / "gateway" / "proxy.py").read_text(encoding="utf-8")
+
+        self.assertIn('/api/v1/webrtc/${encodeURIComponent(cameraId)}/ptt', config_js)
+        self.assertIn('@router.post("/webrtc/{camera_id}/ptt")', gateway_proxy)
+        self.assertIn('requestPttLock(cameraId, "lock")', api_js)
+        self.assertIn('requestPttLock(cameraId, "unlock")', api_js)
+        self.assertRegex(
+            api_js,
+            r'apiFetch\(ENDPOINTS\.webrtcPtt\(cameraId\),\s*\{\s*method: "POST",\s*body: JSON\.stringify\(\{ action \}\)',
+        )
+        self.assertRegex(api_js, r'if \(response\.status === 409\) return \{ status: 409 \}')
+
+        self.assertIn('acquirePttLock(cam.camera_id)', cameras_js)
+        self.assertIn('releasePttLock(ptt.cameraId)', cameras_js)
+        self.assertIn('result.status === 409 ? "Канал занят другим оператором"', cameras_js)
+        self.assertIn('const demo = result.offline === true', cameras_js)
+        self.assertIn('"Демо-режим"', cameras_js)
+
     def test_required_domain_elements_present(self) -> None:
         router_js = _read("js/router.js")
         for route in ("/login", "/operator", "/supervisor"):

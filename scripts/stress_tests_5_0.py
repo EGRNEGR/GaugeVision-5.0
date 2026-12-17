@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import io
 import json
 import math
@@ -23,16 +24,17 @@ from zipfile import ZipFile
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from pydantic import ValidationError
 
 SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS.parent) not in sys.path:
     sys.path.insert(0, str(SCRIPTS.parent))
+_GATEWAY_DEPS = SCRIPTS.parent / "gateway" / ".t08-check" / "packages"
+if importlib.util.find_spec("jwt") is None and _GATEWAY_DEPS.is_dir() and str(_GATEWAY_DEPS) not in sys.path:
+    sys.path.append(str(_GATEWAY_DEPS))
 
 from shared.db import IncidentStore, init_db
 from shared.schemas import EventEnvelope, IncidentStatusUpdate
 
-WAITING_FOR_SAFETY = "awaiting services/safety_cv"
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
@@ -124,28 +126,205 @@ def _stale_and_sqlite(work: Path) -> str:
     return "JSON null, Modbus STALE и quiet NaN. 12 повторов дали одну запись и одно квитирование."
 
 
-def _safety_contract(events: dict[str, dict]) -> None:
-    for event_type, payload in events.items():
-        event = _event(event_type, payload, source="safety_cv")
-        assert EventEnvelope.model_validate_json(event.model_dump_json()) == event
-        with pytest.raises(ValidationError):
-            _event(event_type, payload, source="gauge_cv")
-        with pytest.raises(ValidationError):
-            _event(event_type, {}, source="safety_cv")
-    pytest.skip(WAITING_FOR_SAFETY)
+def _ppe(work: Path) -> str:
+    import cv2
+    import numpy as np
+
+    from services.safety_cv.core.consolidator import EventConsolidatorV3
+    from services.safety_cv.core.models import MockDetector
+    from services.safety_cv.core.ppe_binding import bind_ppe
+    from services.safety_cv.detectors.zones_fire_blur import anonymize_faces
+    from shared.schemas import EventType
+
+    height, width = 240, 320
+    frame = np.full((height, width, 3), (40, 90, 130), dtype=np.uint8)
+    hx1, hy1, hx2, hy2 = int(0.43 * width), int(0.10 * height), int(0.57 * width), int(0.26 * height)
+    for row in range(hy1, hy2, 4):
+        for col in range(hx1, hx2, 4):
+            color = (240, 240, 240) if ((row + col) // 4) % 2 == 0 else (20, 20, 20)
+            frame[row : min(row + 4, hy2), col : min(col + 4, hx2)] = color
+
+    detector = MockDetector(helmet=False, vest=True, track_id="trk-7")
+    first_det = detector.detect(frame, camera_id="cam-stress", timestamp_s=0.0)
+    (binding,) = bind_ppe(first_det)
+    assert binding.helmet is None and binding.vest is not None
+
+    consolidator = EventConsolidatorV3()
+    for index in range(4):
+        det = detector.detect(frame, camera_id="cam-stress", timestamp_s=index * 0.5)
+        assert consolidator.update(det) == []
+
+    confirmed = consolidator.update(detector.detect(frame, camera_id="cam-stress", timestamp_s=2.0))
+    assert len(confirmed) == 1
+    violation = confirmed[0]
+    assert violation.event_type == EventType.NO_HELMET
+    assert violation.track_id == "trk-7"
+    assert violation.camera_id == "cam-stress"
+
+    head = first_det.people[0].head
+    assert head is not None
+    anonymized = anonymize_faces(frame, [(head.x1, head.y1, head.x2, head.y2)], method="gaussian")
+    crop_file = work / "no-helmet-trk-7.jpg"
+    assert cv2.imwrite(str(crop_file), anonymized)
+    assert crop_file.is_file() and crop_file.stat().st_size > 0
+
+    roi_before = cv2.cvtColor(frame[hy1:hy2, hx1:hx2], cv2.COLOR_BGR2GRAY)
+    roi_after = cv2.cvtColor(anonymized[hy1:hy2, hx1:hx2], cv2.COLOR_BGR2GRAY)
+    assert not np.array_equal(roi_before, roi_after)
+    assert cv2.Laplacian(roi_after, cv2.CV_64F).var() < cv2.Laplacian(roi_before, cv2.CV_64F).var() * 0.1
+
+    bg_mask = np.ones((height, width), dtype=bool)
+    bg_mask[int(head.y1) : int(math.ceil(head.y2)), int(head.x1) : int(math.ceil(head.x2))] = False
+    assert np.array_equal(anonymized[bg_mask], frame[bg_mask])
+
+    envelope = EventEnvelope(
+        event_id=str(uuid4()),
+        timestamp=datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        source="safety_cv",
+        camera_id="cam-stress",
+        event_type="NO_HELMET",
+        severity="warning",
+        status="new",
+        confidence=0.92,
+        crop_path="crops/cam-stress/no-helmet-trk-7.jpg",
+        payload={"track_id": "trk-7"},
+    )
+    assert EventEnvelope.model_validate_json(envelope.model_dump_json()) == envelope
+
+    for index in range(5, 124):
+        det = detector.detect(frame, camera_id="cam-stress", timestamp_s=index * 0.5)
+        assert consolidator.update(det) == []
+
+    return "NO_HELMET подтверждён за 2.0 с, кроп обезличен, 0 дублей за 60 с cooldown."
 
 
-def _ppe(_work: Path) -> None:
-    _safety_contract({"NO_HELMET": {"track_id": "track-7"}, "NO_VEST": {"track_id": None}})
+def _tracking(_work: Path) -> str:
+    from services.safety_cv.detectors.fall_detector import FallDetector, FallDetectorConfig, PoseObservation
+
+    detector = FallDetector(FallDetectorConfig(immobility_threshold_s=3.5))
+
+    # 1. Mechanic squat sequence: rapid drop + stationary crouch, but torso stays upright -> 0 false alarms.
+    t_sq = 1000.0
+    squat_alerts = 0
+    for _ in range(5):
+        res = detector.update(
+            PoseObservation(track_id="trk-mech", timestamp=t_sq, shoulder_center=(200.0, 120.0), hip_center=(205.0, 220.0))
+        )
+        squat_alerts += int(res.event_type == "FALL_DETECTED")
+        t_sq += 0.2
+    for sy, hy in ((145.0, 235.0), (195.0, 275.0), (245.0, 315.0)):
+        res = detector.update(
+            PoseObservation(track_id="trk-mech", timestamp=t_sq, shoulder_center=(212.0, sy), hip_center=(202.0, hy))
+        )
+        squat_alerts += int(res.event_type == "FALL_DETECTED")
+        t_sq += 0.2
+    for _ in range(20):
+        res = detector.update(
+            PoseObservation(track_id="trk-mech", timestamp=t_sq, shoulder_center=(214.0, 245.0), hip_center=(202.0, 315.0))
+        )
+        assert res.factor_horizontal is False and res.fall_detected is False
+        squat_alerts += int(res.event_type == "FALL_DETECTED")
+        t_sq += 0.2
+    assert squat_alerts == 0
+
+    # 2. Real fall + 3.5 s immobility -> FALL_DETECTED within <= 5 s.
+    t = 1_765_959_600.0
+    for _ in range(4):
+        res = detector.update(
+            PoseObservation(track_id="trk-fall", timestamp=t, shoulder_center=(200.0, 110.0), hip_center=(200.0, 210.0))
+        )
+        assert res.fall_detected is False
+        t += 0.25
+
+    fall_start = t
+    detector.update(
+        PoseObservation(track_id="trk-fall", timestamp=t + 0.25, shoulder_center=(170.0, 200.0), hip_center=(205.0, 245.0))
+    )
+    impact = detector.update(
+        PoseObservation(track_id="trk-fall", timestamp=t + 0.50, shoulder_center=(120.0, 275.0), hip_center=(215.0, 288.0))
+    )
+    assert impact.factor_velocity is True and impact.factor_horizontal is True and impact.fall_detected is False
+    t += 0.50
+
+    triggered_at: float | None = None
+    triggered_envelope: dict[str, object] | None = None
+    emitted = 0
+    step = 0
+    while t - fall_start <= 4.5:
+        t += 0.25
+        jitter = 2.0 if (step % 2 == 0) else -2.0
+        step += 1
+        res = detector.update(
+            PoseObservation(
+                track_id="trk-fall",
+                timestamp=t,
+                shoulder_center=(120.0 + jitter, 275.0 - jitter * 0.5),
+                hip_center=(215.0 - jitter, 288.0 + jitter * 0.5),
+                confidence=0.94,
+            )
+        )
+        if res.event_type == "FALL_DETECTED":
+            emitted += 1
+            triggered_at = t
+            triggered_envelope = res.to_event_envelope(camera_id="cam-stress", crop_path="crops/cam-stress/fall-trk.jpg")
+
+    assert emitted == 1 and triggered_at is not None and triggered_envelope is not None
+    elapsed = triggered_at - fall_start
+    assert elapsed <= 5.0
+    validated = EventEnvelope.model_validate(triggered_envelope)
+    assert validated.event_type.value == "FALL_DETECTED"
+    assert validated.severity.value == "critical"
+    assert validated.payload["track_id"] == "trk-fall"
+
+    return f"Приседание — 0 ложных тревог. Падение + 3.5 с неподвижности — FALL_DETECTED за {elapsed:.1f} с."
 
 
-def _tracking(_work: Path) -> None:
-    _safety_contract({"FALL_DETECTED": {"track_id": "track-7"}, "ZONE_INTRUSION": {"zone_id": "zone-B", "track_id": None},
-                      "DROWSINESS_ALERT": {"track_id": "track-7"}})
+def _visibility(_work: Path) -> str:
+    import numpy as np
 
+    from services.safety_cv.detectors.drowsiness import DrowsinessDetector, FaceObservation, evaluate_frame_quality
 
-def _visibility(_work: Path) -> None:
-    _safety_contract({"FIRE_SMOKE": {"class": "smoke"}, "LOW_LIGHT_DEGRADED": {"reason": "low illumination"}})
+    dark_frame = np.full((240, 320, 3), 15, dtype=np.uint8)
+    backlit_frame = np.full((240, 320, 3), 250, dtype=np.uint8)
+
+    for degraded in (dark_frame, backlit_frame):
+        q = evaluate_frame_quality(degraded)
+        assert q.ok is False and q.status == "LOW_LIGHT_DEGRADED"
+
+    detector = DrowsinessDetector()
+    closed_eye = [(0.0, 10.0), (6.0, 9.0), (14.0, 9.0), (20.0, 10.0), (14.0, 11.0), (6.0, 11.0)]
+    drowsy_alerts = 0
+    last_res = None
+
+    for frame_idx, frame in enumerate((dark_frame, backlit_frame)):
+        track_id = f"trk-vis-{frame_idx}"
+        for step in range(10):
+            res = detector.process(
+                frame,
+                FaceObservation(
+                    track_id=track_id,
+                    timestamp=100.0 + step * 0.3,
+                    face_bbox=(80.0, 60.0, 200.0, 180.0),
+                    left_eye=closed_eye,
+                    right_eye=closed_eye,
+                    camera_profile="B",
+                    confidence=0.9,
+                ),
+            )
+            assert res.status == "LOW_LIGHT_DEGRADED"
+            assert res.event_type == "LOW_LIGHT_DEGRADED"
+            assert res.drowsiness_alert is False
+            if res.event_type == "DROWSINESS_ALERT":
+                drowsy_alerts += 1
+            last_res = res
+
+    assert drowsy_alerts == 0 and last_res is not None
+    envelope = last_res.to_event_envelope(camera_id="cam-stress")
+    assert envelope is not None
+    validated = EventEnvelope.model_validate(envelope)
+    assert validated.event_type.value == "LOW_LIGHT_DEGRADED"
+
+    return "Тёмный и засвеченный кадры — LOW_LIGHT_DEGRADED, 0 ложных DROWSINESS_ALERT."
 
 
 def _gateway_settings(work: Path):

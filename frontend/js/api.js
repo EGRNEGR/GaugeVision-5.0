@@ -303,6 +303,39 @@ export async function sendWebRtcOffer(cameraId, offer) {
   return { answer: null, demo: true };
 }
 
+async function requestPttLock(cameraId, action) {
+  let response;
+  try {
+    response = await apiFetch(ENDPOINTS.webrtcPtt(cameraId), {
+      method: "POST",
+      body: JSON.stringify({ action }),
+    });
+  } catch (err) {
+    if (err instanceof TypeError) return { offline: true };
+    return { error: err.name === "AbortError" ? "Шлюз не ответил вовремя" : "Ошибка запроса PTT" };
+  }
+
+  if (response.status === 409) return { status: 409 };
+  if (response.status === 401) return { error: "Войдите в систему для доступа к Push-to-Talk" };
+  if (response.status === 403) return { error: "Недостаточно прав для Push-to-Talk" };
+  if (response.status !== 200) return { error: `Ошибка PTT (${response.status})` };
+
+  const result = await response.json().catch(() => null);
+  if (result?.camera_id !== cameraId || result.locked !== (action === "lock") ||
+      !Number.isFinite(result.remaining_s) || result.remaining_s < 0) {
+    return { error: "Некорректный ответ шлюза PTT" };
+  }
+  return result;
+}
+
+export function acquirePttLock(cameraId) {
+  return requestPttLock(cameraId, "lock");
+}
+
+export function releasePttLock(cameraId) {
+  return requestPttLock(cameraId, "unlock");
+}
+
 export async function fetchIncidents(filters = {}) {
   const params = new URLSearchParams();
   for (const key of ["source", "camera_id", "event_type", "severity", "status", "limit"]) {
