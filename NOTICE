@@ -1,0 +1,40 @@
+GaugeVision 5.0 — Third-Party Open-Source Notices
+=================================================
+
+This repository includes original code written for the GaugeVision 5.0 platform
+and integrates or draws architectural inspiration from the following open-source
+projects. All original license terms and notices of those projects remain in
+full effect.
+
+1. Pompchicipompom/industrial-ppe-monitoring
+   - License: Apache License 2.0 (Apache-2.0)
+   - Usage: Reference architecture and domain patterns for industrial PPE
+     (personal protective equipment) monitoring.
+
+2. Nawaf-Rayhan585/YOLO_Projects
+   - License: MIT License (MIT)
+   - Usage: Reference YOLO object-detection pipeline patterns.
+
+3. AlexxIT/go2rtc
+   - License: MIT License (MIT)
+   - Usage: Media relay container (`alexxit/go2rtc`) configured via
+     `infra/go2rtc/go2rtc.yaml` for RTSP/WebRTC streaming, Two-Way Audio
+     (`backchannel=1`), and Browser Ingest.
+
+4. jomjol/AI-on-the-edge-device
+   - License: Dual Use License
+   - Usage: Strictly non-commercial hackathon use. The two-fiducial perspective
+     alignment and reading post-processing algorithms in `services/gauge_cv/`
+     are implemented independently in Python and OpenCV without copying C++ or
+     ESP32 firmware source code.
+
+Runtime Dependencies
+--------------------
+The platform relies on standard open-source runtime components and libraries,
+including FastAPI (MIT), Pydantic (MIT), OpenCV (Apache-2.0), python-docx (MIT),
+Pillow (MIT-CMU), NumPy (BSD-3-Clause), and Eclipse Mosquitto (EPL-2.0 / EDL-1.0).
+
+License Hygiene Statement
+-------------------------
+No source code was copied from proprietary repositories or from any repository
+lacking a `LICENSE` file.

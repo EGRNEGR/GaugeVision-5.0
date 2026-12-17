@@ -251,3 +251,46 @@ def test_upstream_adapters(tmp_path):
         assert client.get("/api/v1/safety/cameras").json()[0]["online"] is True
         offer = client.post("/api/v1/webrtc/cam-01/offer", json={"type": "offer", "sdp": "v=0"})
         assert offer.json() == {"type": "answer", "sdp": "v=0"}
+
+
+def test_frontend_and_download_proxies(tmp_path):
+    def handler(request):
+        assert "cookie" not in request.headers
+        if request.url.host == "rag.test":
+            assert request.url.path == "/api/v1/rag/reports/shift-1.docx"
+            return httpx.Response(200, content=b"docx", headers={
+                "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                "Content-Disposition": 'attachment; filename="shift-1.docx"',
+            })
+        assert request.url.host == "gauge.test"
+        if request.url.path == "/reduced":
+            return httpx.Response(200, text="<h1>Reduced UI</h1>", headers={"Content-Type": "text/html"})
+        if request.url.path == "/api/v1/hard-cases":
+            assert request.url.params["limit"] == "7"
+            return httpx.Response(200, json={"count": 0, "items": []})
+        assert request.url.path == "/api/v1/hard-cases/export.zip"
+        return httpx.Response(200, content=b"zip", headers={
+            "Content-Type": "application/zip", "Content-Disposition": 'attachment; filename="hard_cases.zip"',
+        })
+
+    app = create_app(_settings(tmp_path), upstream_transport=httpx.MockTransport(handler))
+    with TestClient(app, base_url="https://testserver") as client:
+        for path in ("/", "/login", "/operator", "/supervisor"):
+            page = client.get(path)
+            assert page.status_code == 200 and "gv-shell" in page.text and "location.origin" in page.text
+        assert client.get("/css/tokens.css").headers["content-type"].startswith("text/css")
+        assert client.get("/js/app.js").status_code == 200
+        assert client.get("/health").json() == {"status": "ok"}
+        assert client.get("/api/v1/missing").status_code == 404
+        assert client.get("/ws/missing").status_code == 404
+        assert client.get("/metrics").status_code == 401
+        assert client.get("/reduced").text == "<h1>Reduced UI</h1>"
+        report_url = "/api/v1/rag/reports/shift-1.docx"
+        assert client.get(report_url).status_code == 401
+        _login(client, "supervisor")
+        assert client.get("/api/v1/hard-cases?limit=7").json()["count"] == 0
+        cases = client.get("/api/v1/hard-cases/export.zip")
+        assert cases.content == b"zip" and "hard_cases.zip" in cases.headers["content-disposition"]
+        report = client.get(report_url)
+        assert report.content == b"docx" and "shift-1.docx" in report.headers["content-disposition"]
+        assert client.get("/api/v1/rag/reports/..%5Csecret.docx").status_code == 404

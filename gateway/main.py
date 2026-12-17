@@ -9,10 +9,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from infra.go2rtc.ptt_manager import PTTManager
 from shared.db import IncidentStore, init_db
 
 from . import auth, incidents, observability, proxy, realtime
 from .config import Settings
+from .frontend import attach_frontend
 from .mqtt import receive_mqtt
 
 
@@ -30,6 +32,7 @@ def create_app(
         state = application.state
         state.store = IncidentStore(settings.db_path)
         state.sessions = auth.Sessions(settings)
+        state.ptt = PTTManager()
         state.hub = realtime.Hub()
         state.feed = incidents.IncidentFeed(state.store, state.hub)
         state.http_requests = Counter()
@@ -54,6 +57,8 @@ def create_app(
         application.include_router(router, prefix="/api/v1")
     application.include_router(observability.router)
     application.include_router(realtime.router)
+    application.include_router(proxy.pages)
+    attach_frontend(application)
 
     @application.exception_handler(RequestValidationError)
     async def validation_error(_: Request, error: RequestValidationError) -> JSONResponse:

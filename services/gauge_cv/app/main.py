@@ -29,6 +29,7 @@ REST (основное):
 from __future__ import annotations
 
 import asyncio
+import base64
 import collections
 import contextlib
 import datetime as _dt
@@ -63,7 +64,17 @@ from .modernization_optimizer import (
 )
 from .ng_contracts.measurement import measurement_key
 from .hard_collector import HardCaseCollector
+from .edge_ingest import (
+    DEFAULT_ESP32_CALIBRATION,
+    DEFAULT_ESP32_THRESHOLDS,
+    decode_jpeg_bytes,
+    parse_multipart_or_raw_image,
+    process_esp32_frame,
+    validate_gauge_id,
+    verify_device_token,
+)
 from .metrics import PROMETHEUS_CONTENT_TYPE, compute_p95, render_prometheus_metrics
+from .ocr_calibration import suggest_scale_calibration
 from .prediction_events import PredictionEventTracker
 from .predictive_analytics import PredictiveAnalyzer
 from .quality_log import QualityIntervalTracker
@@ -2427,6 +2438,117 @@ async def api_hard_cases_export_zip() -> Response:
             "Cache-Control": "no-store",
         },
     )
+
+
+@app.post("/api/v1/edge/esp32/frame")
+async def api_edge_esp32_frame(
+    request: Request,
+    gauge_id: str | None = Query(default=None),
+) -> dict[str, Any]:
+    """HTTP-приёмник снимков ESP32-CAM (multipart/form-data или raw image/jpeg, T-22)."""
+    body = await request.body()
+    content_type = request.headers.get("content-type", "")
+    try:
+        image_bytes, form_fields = parse_multipart_or_raw_image(body, content_type)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+    token = (
+        request.headers.get("x-device-token")
+        or request.query_params.get("device_token")
+        or form_fields.get("device_token")
+    )
+    if not verify_device_token(token):
+        raise HTTPException(401, "Неверный или отсутствующий X-Device-Token")
+
+    if not image_bytes:
+        raise HTTPException(400, "Изображение не найдено в теле запроса")
+
+    frame = decode_jpeg_bytes(image_bytes)
+    if frame is None:
+        raise HTTPException(400, "Не удалось декодировать JPEG/PNG-кадр")
+
+    raw_gid = gauge_id or request.headers.get("x-gauge-id") or form_fields.get("gauge_id")
+    try:
+        gid = validate_gauge_id(raw_gid)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+    cam_meta = service.cameras.get(gid) or {}
+    calibration = cam_meta.get("calibration") or dict(DEFAULT_ESP32_CALIBRATION)
+    thresholds = cam_meta.get("thresholds") or dict(DEFAULT_ESP32_THRESHOLDS)
+    unit = str(cam_meta.get("unit") or "bar")
+
+    pipeline = service.pipelines.get(gid)
+    if pipeline is None:
+        pipeline = vision.GaugePipeline(
+            gid,
+            hard_collector=service.hard_collector if config.HARD_CASES_ENABLED else None,
+        )
+        service.pipelines[gid] = pipeline
+
+    result = await asyncio.to_thread(
+        process_esp32_frame,
+        frame,
+        gauge_id=gid,
+        pipeline=pipeline,
+        calibration=calibration,
+        thresholds=thresholds,
+        unit=unit,
+        device_authenticated=True,
+    )
+    snapshot = result.pop("reading_snapshot")
+    service.last[gid] = snapshot
+    return result
+
+
+@app.post("/api/v1/calibration/ocr-suggest")
+async def api_calibration_ocr_suggest(
+    request: Request,
+    ocr_text: str | None = Query(default=None),
+) -> dict[str, Any]:
+    """Одноразовый OCR-помощник калибровки шкалы (T-22)."""
+    body = await request.body()
+    content_type = request.headers.get("content-type", "").lower()
+
+    frame: np.ndarray | None = None
+    text_candidate: str | None = ocr_text
+
+    if content_type.startswith("application/json"):
+        try:
+            payload = json.loads(body.decode("utf-8") if body else "{}")
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise HTTPException(400, "Невалидный JSON в запросе") from exc
+        if not isinstance(payload, dict):
+            raise HTTPException(400, "Ожидался JSON-объект")
+        if not text_candidate and isinstance(payload.get("ocr_text"), str):
+            text_candidate = payload["ocr_text"]
+        img_b64 = payload.get("image_base64")
+        if isinstance(img_b64, str) and img_b64.strip():
+            raw_b64 = img_b64.split(",", 1)[1] if "," in img_b64 else img_b64
+            try:
+                frame = decode_jpeg_bytes(base64.b64decode(raw_b64, validate=True))
+            except Exception as exc:
+                raise HTTPException(400, "Невалидный image_base64") from exc
+    else:
+        try:
+            image_bytes, form_fields = parse_multipart_or_raw_image(body, request.headers.get("content-type", ""))
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        if not text_candidate and form_fields.get("ocr_text"):
+            text_candidate = form_fields["ocr_text"]
+        if image_bytes:
+            frame = decode_jpeg_bytes(image_bytes)
+
+    if frame is None and not (text_candidate and text_candidate.strip()):
+        raise HTTPException(400, "Передайте изображение манометра или ocr_text")
+
+    suggestion = await asyncio.to_thread(
+        suggest_scale_calibration,
+        frame=frame,
+        ocr_text=text_candidate,
+    )
+    return suggestion.to_dict()
 
 
 # -- аутентификация и RBAC (DEF-07) ------------------------------------------

@@ -1,20 +1,25 @@
 from datetime import UTC, datetime
+import re
 from typing import Annotated, Any, Literal
 from urllib.parse import quote
 
 import httpx
 from fastapi import APIRouter, HTTPException, Path, Query, Request
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
+from starlette.background import BackgroundTask
 
 from shared.schemas import (
-    CameraId, RagCitation, RagGenerateReportRequest, RagGenerateReportResponse,
-    RagQueryRequest, RagQueryResponse, RagSummarizeMultiRequest, RagSummarizeMultiResponse,
+    CameraId, EventId, NonEmptyString, RagCitation, RagGenerateReportResponse,
+    RagQueryRequest, RagQueryResponse, RagSummarizeMultiResponse,
 )
 
 from .auth import Operator, Supervisor
 
 router = APIRouter(tags=["services"])
+pages = APIRouter()
 InstrumentPath = Annotated[str, Path(min_length=1, max_length=200, pattern=r"^[\w-][\w.-]*$")]
+REPORT_PATH = r"/api/v1/rag/reports/([\w-]+\.docx)"
 
 
 class Gauge(BaseModel):
@@ -66,12 +71,50 @@ class WebRtcAnswer(BaseModel):
     sdp: str = Field(min_length=1)
 
 
+class PushToTalkRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    action: Literal["lock", "unlock"]
+
+
+class ShiftReport(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    id: NonEmptyString | None = None
+    title: NonEmptyString | None = None
+    text: NonEmptyString
+    event_id: EventId | None = None
+
+
+class ReportInputs(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    document_ids: list[NonEmptyString] = Field(default_factory=list)
+    event_ids: list[EventId] = Field(default_factory=list)
+    reports: list[NonEmptyString | ShiftReport] = Field(default_factory=list, max_length=10)
+    language: Literal["auto", "ru", "en"] = "auto"
+
+    @model_validator(mode="after")
+    def require_sources(self):
+        if not (self.document_ids or self.event_ids or self.reports):
+            raise ValueError("At least one document, report or event ID is required")
+        return self
+
+
+class GenerateReport(ReportInputs):
+    instructions: NonEmptyString
+    template_type: Literal["shift_supervisor_report", "safety_incident_act", "period_summary_report"] = "shift_supervisor_report"
+
+
+class GeneratedReport(RagGenerateReportResponse):
+    download_url: str | None = None
+
+
 _objects = TypeAdapter(list[dict[str, Any]])
 _safety_cameras = TypeAdapter(list[SafetyCamera])
 _stream_map = TypeAdapter(dict[str, dict[str, Any]])
 
 
-async def _upstream(request: Request, service: str, path: str, **kwargs: Any) -> Any:
+async def _upstream_response(
+    request: Request, service: str, path: str, *, stream: bool = False, **kwargs: Any,
+) -> httpx.Response:
     state = request.app.state
     url = getattr(state.settings, f"{service}_url").rstrip("/") + path
     headers = {}
@@ -84,24 +127,62 @@ async def _upstream(request: Request, service: str, path: str, **kwargs: Any) ->
         outbound = client.build_request(request.method, url, headers=headers, **kwargs)
         # Keep upstream cookies isolated even when services use the same host and different ports.
         outbound.headers.pop("Cookie", None)
-        response = await client.send(outbound)
+        response = await client.send(outbound, stream=stream)
     except httpx.RequestError as exc:
         raise HTTPException(503, f"{service} unavailable") from exc
     if response.is_error or response.is_redirect:
-        if response.status_code not in {400, 401, 403, 404, 409, 422, 429}:
-            raise HTTPException(503, f"{service} unavailable")
-        detail = f"{service} rejected the request"
         try:
-            error = response.json()
-            if isinstance(error, dict) and isinstance(error.get("detail"), str):
-                detail = error["detail"]
-        except ValueError:
-            pass
-        raise HTTPException(response.status_code, detail)
+            if response.status_code not in {400, 401, 403, 404, 409, 422, 429}:
+                raise HTTPException(503, f"{service} unavailable")
+            detail = f"{service} rejected the request"
+            try:
+                await response.aread()
+                error = response.json()
+                if isinstance(error, dict) and isinstance(error.get("detail"), str):
+                    detail = error["detail"]
+            except (ValueError, httpx.RequestError):
+                pass
+            raise HTTPException(response.status_code, detail)
+        finally:
+            await response.aclose()
+    return response
+
+
+async def _upstream(request: Request, service: str, path: str, **kwargs: Any) -> Any:
+    response = await _upstream_response(request, service, path, **kwargs)
     try:
         return response.json()
     except ValueError as exc:
         raise HTTPException(503, f"Invalid response from {service}") from exc
+
+
+async def _stream(request: Request, service: str, path: str, media_type: str) -> StreamingResponse:
+    upstream = await _upstream_response(request, service, path, stream=True)
+    if upstream.headers.get("content-type", "").split(";", 1)[0].lower() != media_type:
+        await upstream.aclose()
+        raise HTTPException(503, f"Invalid response from {service}")
+    headers = {name: upstream.headers[name] for name in (
+        "content-type", "content-disposition", "content-security-policy", "x-content-type-options",
+    ) if name in upstream.headers}
+    headers["Cache-Control"] = "no-store"
+    return StreamingResponse(upstream.aiter_bytes(), status_code=upstream.status_code, headers=headers,
+                             background=BackgroundTask(upstream.aclose))
+
+
+@pages.get("/reduced", include_in_schema=False)
+async def reduced(request: Request) -> StreamingResponse:
+    return await _stream(request, "gauge_cv", "/reduced", "text/html")
+
+
+@router.get("/hard-cases")
+async def hard_cases(request: Request, _: Supervisor,
+                     limit: Annotated[int, Query(ge=1, le=1000)] = 200) -> Any:
+    return await _upstream(request, "gauge_cv", "/api/v1/hard-cases", params={"limit": limit})
+
+
+@router.get("/hard-cases/export.zip", response_class=StreamingResponse)
+async def export_hard_cases(request: Request, _: Supervisor) -> StreamingResponse:
+    return await _stream(request, "gauge_cv", "/api/v1/hard-cases/export.zip", "application/zip")
 
 
 def _gauge_entry(row: dict[str, Any]) -> Gauge:
@@ -179,12 +260,16 @@ async def _rag(request: Request, action: str, body: BaseModel, response_type: ty
     data = await _upstream(request, "doc_rag", f"/api/v1/rag/{action}", json=body.model_dump(mode="json"))
     try:
         # Project onto v1 fields. The upstream also returns raw drafts and debug metadata.
-        projected = {key: data[key] for key in response_type.model_fields}
+        projected = {key: data[key] for key in response_type.model_fields if key in data}
         projected["sources"] = [
             {key: source[key] for key in RagCitation.model_fields} for source in projected["sources"]
         ]
+        if response_type is GeneratedReport and "download_url" in projected:
+            url = projected["download_url"]
+            if not isinstance(url, str) or re.fullmatch(REPORT_PATH, url, flags=re.ASCII) is None:
+                raise ValueError("Invalid report download URL")
         return response_type.model_validate(projected)
-    except (KeyError, TypeError, ValidationError) as exc:
+    except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(503, "Invalid response from doc_rag") from exc
 
 
@@ -194,13 +279,22 @@ async def rag_query(body: RagQueryRequest, request: Request, _: Operator) -> Bas
 
 
 @router.post("/rag/summarize-multi", response_model=RagSummarizeMultiResponse)
-async def rag_summarize(body: RagSummarizeMultiRequest, request: Request, _: Operator) -> BaseModel:
+async def rag_summarize(body: ReportInputs, request: Request, _: Operator) -> BaseModel:
     return await _rag(request, "summarize-multi", body, RagSummarizeMultiResponse)
 
 
-@router.post("/rag/generate-report", response_model=RagGenerateReportResponse)
-async def rag_report(body: RagGenerateReportRequest, request: Request, _: Supervisor) -> BaseModel:
-    return await _rag(request, "generate-report", body, RagGenerateReportResponse)
+@router.post("/rag/generate-report", response_model=GeneratedReport, response_model_exclude_none=True)
+async def rag_report(body: GenerateReport, request: Request, _: Supervisor) -> BaseModel:
+    return await _rag(request, "generate-report", body, GeneratedReport)
+
+
+@router.get("/rag/reports/{filename}", response_class=StreamingResponse)
+async def download_report(filename: str, request: Request, _: Supervisor) -> StreamingResponse:
+    path = f"/api/v1/rag/reports/{filename}"
+    if re.fullmatch(REPORT_PATH, path, flags=re.ASCII) is None or len(filename) > 200:
+        raise HTTPException(404, "Report not found")
+    return await _stream(request, "doc_rag", path,
+                         "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
 
 
 @router.get("/webrtc/streams")
@@ -223,3 +317,16 @@ async def webrtc_offer(camera_id: CameraId, offer: WebRtcOffer, request: Request
         return WebRtcAnswer.model_validate(data)
     except ValidationError as exc:
         raise HTTPException(503, "Invalid response from go2rtc") from exc
+
+
+@router.post("/webrtc/{camera_id}/ptt")
+async def push_to_talk(camera_id: CameraId, body: PushToTalkRequest, request: Request, session: Operator) -> dict:
+    manager = request.app.state.ptt
+    if body.action == "unlock":
+        if not manager.release(camera_id, session.session_id):
+            raise HTTPException(409, "PTT lock is absent or owned by another session")
+        return {"camera_id": camera_id, "locked": False, "remaining_s": 0}
+    result = manager.acquire(camera_id, session.session_id)
+    if not result.granted:
+        raise HTTPException(409, "Camera PTT is busy")
+    return {"camera_id": camera_id, "locked": True, "remaining_s": result.remaining_s}
