@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 428" width="1240" height="428" role="img" aria-labelledby="title desc">
+<title id="title">GaugeVision 5.0</title>
+<desc id="desc">Учебный манометр К1-Р01. Показание 13,8 МПа выше аварийной уставки 13,5 МПа. Шкала от 0 до 16 МПа.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="0.3"><stop stop-color="#07131f"/><stop offset="1" stop-color="#123849"/></linearGradient>
+ <radialGradient id="dial"><stop stop-color="#17344a"/><stop offset="1" stop-color="#081622"/></radialGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#406073" stroke-opacity=".29"/></pattern>
+</defs>
+<rect width="1240" height="428" rx="18" fill="url(#bg)"/>
+<rect width="1240" height="428" rx="18" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif" fill="#f2fbff">
+<path d="M56 53h35m-35 9h21" stroke="#5ce3d0" stroke-width="4"/>
+<text x="109" y="64" font-size="19" letter-spacing="3" fill="#74e6dc" font-weight="700">ПРОМЫШЛЕННАЯ ВИДЕОАНАЛИТИКА</text>
+<text x="49" y="164" font-size="91" font-weight="700" letter-spacing="-4">GaugeVision<tspan fill="#62e4d0"> 5.0</tspan></text>
+<g font-size="31" fill="#c4d9e4"><text x="56" y="224">Стрелочные приборы, охрана труда</text><text x="56" y="263">и отчёты за смену</text></g>
+<path d="M56 301H665" stroke="#3d5969"/>
+<g font-size="18" fill="#98b5c7"><text x="56" y="339">Прибор</text><text x="255" y="339">Давление</text><text x="474" y="339">Уставка HH</text></g>
+<g font-size="31" font-weight="700"><text x="55" y="380">К1-Р01</text><text x="254" y="380" fill="#ff8778">13,8 МПа</text><text x="473" y="380">13,5 МПа</text></g>
+<g transform="translate(971 214)">
+<path d="M-199 -151v-36h36 M163 -187h36v36 M-199 151v36h36 M163 187h36v-36" stroke="#66e2d2" stroke-width="3" fill="none"/>
+<circle r="194" stroke="#6291a4" stroke-dasharray="2 8" fill="none"/>
+<circle r="182" stroke="#577788" fill="#0b1a27" stroke-width="3"/>
+<circle r="173" stroke="#2e566a" fill="url(#dial)"/>
+<path d="M-113.14,113.14 A160 160 0 0 1 -156.93,31.21" fill="none" stroke="#ff766a" stroke-width="7"/><path d="M-156.93,31.21 A160 160 0 0 1 -137.24,-82.26" fill="none" stroke="#ffc368" stroke-width="7"/><path d="M-137.24,-82.26 A160 160 0 0 1 137.24,-82.26" fill="none" stroke="#61dfc6" stroke-width="7"/><path d="M137.24,-82.26 A160 160 0 0 1 159.81,7.85" fill="none" stroke="#ffc368" stroke-width="7"/><path d="M159.81,7.85 A160 160 0 0 1 113.14,113.14" fill="none" stroke="#ff766a" stroke-width="7"/>
+<path d="M-106.07,106.07 L-89.8,89.8" stroke="#ff766a" stroke-width="3"/>
+<path d="M-112.13,99.64 L-106.15,94.32" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-117.8,92.86 L-111.52,87.91" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-123.06,85.77 L-116.5,81.19" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-127.9,78.37 L-121.07,74.19" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-132.29,70.71 L-118.18,63.17" stroke="#ff766a" stroke-width="3"/>
+<path d="M-136.22,62.8 L-128.96,59.45" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-139.68,54.67 L-132.23,51.75" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-142.66,46.35 L-135.05,43.88" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-145.14,37.87 L-137.4,35.85" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M-147.12,29.26 L-124.56,24.78" stroke="#ff766a" stroke-width="3"/>
+<path d="M-148.59,20.55 L-140.66,19.46" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-149.54,11.77 L-141.56,11.14" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-149.97,2.95 L-141.97,2.79" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-149.88,-5.89 L-141.89,-5.57" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-149.28,-14.7 L-133.35,-13.13" stroke="#ffc368" stroke-width="3"/>
+<path d="M-148.15,-23.47 L-140.25,-22.21" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-146.51,-32.15 L-138.7,-30.43" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-144.37,-40.72 L-136.67,-38.54" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-141.72,-49.14 L-134.16,-46.52" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-138.58,-57.4 L-117.33,-48.6" stroke="#ffc368" stroke-width="3"/>
+<path d="M-134.96,-65.46 L-127.76,-61.97" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-130.87,-73.29 L-123.89,-69.38" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M-126.33,-80.87 L-119.59,-76.56" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-121.35,-88.17 L-114.88,-83.47" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-115.95,-95.16 L-103.58,-85.01" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M-110.15,-101.82 L-104.27,-96.39" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-103.96,-108.13 L-98.42,-102.36" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-97.42,-114.06 L-92.22,-107.98" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-90.53,-119.6 L-85.7,-113.22" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-83.34,-124.72 L-70.56,-105.6" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M-75.85,-129.41 L-71.8,-122.51" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-68.1,-133.65 L-64.47,-126.52" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-60.11,-137.43 L-56.91,-130.1" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-51.92,-140.73 L-49.15,-133.22" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-43.54,-143.54 L-38.9,-128.23" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M-35.02,-145.86 L-33.15,-138.08" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-26.37,-147.66 L-24.96,-139.79" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-17.63,-148.96 L-16.69,-141.02" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M-8.83,-149.74 L-8.36,-141.75" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M0,-150 L0,-127" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M8.83,-149.74 L8.36,-141.75" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M17.63,-148.96 L16.69,-141.02" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M26.37,-147.66 L24.96,-139.79" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M35.02,-145.86 L33.15,-138.08" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M43.54,-143.54 L38.9,-128.23" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M51.92,-140.73 L49.15,-133.22" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M60.11,-137.43 L56.91,-130.1" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M68.1,-133.65 L64.47,-126.52" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M75.85,-129.41 L71.8,-122.51" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M83.34,-124.72 L70.56,-105.6" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M90.53,-119.6 L85.7,-113.22" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M97.42,-114.06 L92.22,-107.98" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M103.96,-108.13 L98.42,-102.36" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M110.15,-101.82 L104.27,-96.39" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M115.95,-95.16 L103.58,-85.01" stroke="#b2e1ef" stroke-width="3"/>
+<path d="M121.35,-88.17 L114.88,-83.47" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M126.33,-80.87 L119.59,-76.56" stroke="#b2e1ef" stroke-width="1.6"/>
+<path d="M130.87,-73.29 L123.89,-69.38" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M134.96,-65.46 L127.76,-61.97" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M138.58,-57.4 L117.33,-48.6" stroke="#ffc368" stroke-width="3"/>
+<path d="M141.72,-49.14 L134.16,-46.52" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M144.37,-40.72 L136.67,-38.54" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M146.51,-32.15 L138.7,-30.43" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M148.15,-23.47 L140.25,-22.21" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M149.28,-14.7 L133.35,-13.13" stroke="#ffc368" stroke-width="3"/>
+<path d="M149.88,-5.89 L141.89,-5.57" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M149.97,2.95 L141.97,2.79" stroke="#ffc368" stroke-width="1.6"/>
+<path d="M149.54,11.77 L141.56,11.14" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M148.59,20.55 L140.66,19.46" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M147.12,29.26 L124.56,24.78" stroke="#ff766a" stroke-width="3"/>
+<path d="M145.14,37.87 L137.4,35.85" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M142.66,46.35 L135.05,43.88" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M139.68,54.67 L132.23,51.75" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M136.22,62.8 L128.96,59.45" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M132.29,70.71 L118.18,63.17" stroke="#ff766a" stroke-width="3"/>
+<path d="M127.9,78.37 L121.07,74.19" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M123.06,85.77 L116.5,81.19" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M117.8,92.86 L111.52,87.91" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M112.13,99.64 L106.15,94.32" stroke="#ff766a" stroke-width="1.6"/>
+<path d="M106.07,106.07 L89.8,89.8" stroke="#ff766a" stroke-width="3"/>
+
+<g font-size="21" font-weight="700" text-anchor="middle"><text x="-77.07" y="84.07">0</text>
+<text x="-106.91" y="28.26">2</text>
+<text x="-100.7" y="-34.71">4</text>
+<text x="-60.56" y="-83.63">6</text>
+<text x="0" y="-102">8</text>
+<text x="60.56" y="-83.63">10</text>
+<text x="100.7" y="-34.71">12</text>
+<text x="106.91" y="41.260000000000005">14</text>
+<text x="77.07" y="84.07">16</text>
+
+<text y="-50" font-size="17" fill="#93b9c8">МПа</text>
+<text y="99" font-size="36" fill="#ffffff">13,80</text>
+<text y="129" font-size="17" fill="#ff8778" letter-spacing="2">ВЫШЕ HH</text></g>
+<g transform="rotate(7.875)"><path d="M-35 -5L0 -8L147 0L0 8L-35 5Z" fill="#ff7463"/><circle cx="147" r="6" fill="#ffbe9f"/></g>
+<circle r="17" fill="#0b1928" stroke="#9cbecd" stroke-width="4"/><circle r="6" fill="#ff7966"/>
+</g></g></svg>

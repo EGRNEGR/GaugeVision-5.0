@@ -1,0 +1,29 @@
+{
+  "mode": "offline",
+  "run_id": "b69bdd9d88b8",
+  "samples_per_metric": 20,
+  "method": {
+    "cv_input": "synthetic gauge with shifted frames",
+    "cv_resolution": [
+      800,
+      600
+    ],
+    "safety_cv": "MockDetector + VLM_BACKEND=mock",
+    "incidents": "gateway TestClient + temporary SQLite",
+    "rag": "gateway TestClient -> doc_rag mock"
+  },
+  "metrics": {
+    "fps": 16.80972301274229,
+    "p95_ms": 71.27630000468343,
+    "cv_complete_samples": 20,
+    "cv_valid_samples": 20,
+    "safety_cv_fps": 307.9500381723884,
+    "safety_cv_p95_ms": 4.656600001908373,
+    "incident_write_ms": 22.411149999243207,
+    "incident_write_p95_ms": 26.649999999790452,
+    "incident_read_ms": 10.804600002302323,
+    "incident_round_trip_ms": 32.74299999975483,
+    "rag_ms": 5.093850002594991,
+    "rag_p95_ms": 9.914700000081211
+  }
+}

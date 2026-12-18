@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 377" width="1200" height="377" role="img" aria-labelledby="title desc">
+<title id="title">Задержка P95 в офлайн-тестах, мс</title>
+<desc id="desc">Девятнадцать из двадцати замеров уложились в указанное время. Каждый сценарий измерялся отдельно.</desc>
+<rect width="1200" height="377" fill="#0a1927" rx="16"/>
+<g font-family="Arial, sans-serif" fill="#edf6ff">
+<text x="37" y="54" font-size="29" font-weight="bold">Задержка P95, мс</text>
+<text x="1160" y="53" text-anchor="end" font-size="21" fill="#a4c1d3">Офлайн / 20 замеров на сценарий</text>
+<path d="M402 99V345" stroke="#335064" stroke-dasharray="4 5"/><text x="402" y="93" text-anchor="middle" font-size="19" fill="#adcadf">0</text>
+<path d="M582 99V345" stroke="#335064" stroke-dasharray="4 5"/><text x="582" y="93" text-anchor="middle" font-size="19" fill="#adcadf">20</text>
+<path d="M762 99V345" stroke="#335064" stroke-dasharray="4 5"/><text x="762" y="93" text-anchor="middle" font-size="19" fill="#adcadf">40</text>
+<path d="M942 99V345" stroke="#335064" stroke-dasharray="4 5"/><text x="942" y="93" text-anchor="middle" font-size="19" fill="#adcadf">60</text>
+<path d="M1122 99V345" stroke="#335064" stroke-dasharray="4 5"/><text x="1122" y="93" text-anchor="middle" font-size="19" fill="#adcadf">80</text>
+<text x="37" y="141" font-size="24">Кадр манометра</text><rect x="402" y="119" width="641.49" height="28" rx="4" fill="#64e2cd"/><text x="1058.49" y="141" font-size="24" font-weight="700" fill="#64e2cd">71,28</text>
+<text x="37" y="203" font-size="24">Запись инцидента в SQLite</text><rect x="402" y="181" width="239.85" height="28" rx="4" fill="#8ecaff"/><text x="656.85" y="203" font-size="24" font-weight="700" fill="#8ecaff">26,65</text>
+<text x="37" y="265" font-size="24">Запрос FactRAG (mock)</text><rect x="402" y="243" width="89.23" height="28" rx="4" fill="#ffce84"/><text x="506.23" y="265" font-size="24" font-weight="700" fill="#ffce84">9,91</text>
+<text x="37" y="327" font-size="24">Кадр ТБ (MockDetector)</text><rect x="402" y="305" width="41.91" height="28" rx="4" fill="#ffce84"/><text x="458.90999999999997" y="327" font-size="24" font-weight="700" fill="#ffce84">4,66</text>
+</g></svg>
