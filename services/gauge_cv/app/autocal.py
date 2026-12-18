@@ -1,28 +1,5 @@
-"""
-Auto Calibration (NG-AC-01, экспериментальный модуль): предложение калибровки шкалы по кадру.
-
-Протокол испытаний и критерии допуска — reports/next_generation/AUTO_CALIBRATION_PROTOCOL.md,
-результаты — AUTO_CALIBRATION_REPORT.md. Критерии допуска не выполнены, поэтому модуль в продукт не
-подключён (ни API, ни интерфейс его не вызывают) и остаётся исследовательским; флаг
-GAUGEVISION_AUTOCAL по умолчанию выключен. Модуль ничего не применяет сам: он возвращает предложение
-{v_min, theta_min, v_max, theta_max, direction} с обоснованием или отказ с причиной. Поле confidence —
-эвристическая оценка, а не вероятность правильности. OCR (rapidocr-onnxruntime) — необязательная
-зависимость: без неё модуль отвечает отказом.
-
-Ступени (всё локально, CPU):
-  1. «широкий» нормализованный циферблат — та же ROI, но до 1,2 её радиуса, чтобы риски у края
-     не обрезались; система углов та же, что у vision.angle_to_value (0° — «на 3 часа», по часовой);
-  2. подписи шкалы — локальное OCR (RapidOCR, ONNX Runtime): числа в кольце 0,35–1,15 радиуса ROI,
-     угол центра подписи относительно оси;
-  3. риски — полярная развёртка с шагом 0,25°, тонкие радиальные штрихи выделяются морфологическим
-     black-hat (тёмные риски) или top-hat (светлые) поперёк радиуса; кольцо рисок (0,7–1,15 радиуса
-     ROI) — радиальное окно, где пики углового профиля образуют самую длинную регулярную цепочку;
-  4. решётка рисок: индексы рисок и модель θ = θ0 + s·i + A·sin θ + B·cos θ (эксцентриситет ROI);
-  5. робастная линейная аппроксимация «угол → значение» по подписям (RANSAC по парам и по разрезам
-     окружности); подписи переносятся на решётку — шаг подписей равен целому числу рисок;
-  6. концы шкалы — концы решётки, округлённые к сетке подписей; углы — по рискам решётки;
-  7. отказ: мало согласованных подписей, неоднозначная аппроксимация, нерегулярные риски, подписи не
-     легли на решётку.
+"""Одноразовое предложение шкалы. Вход — только пиксели и геометрия ROI.
+Углы в системе vision. Ни конфигурация прибора, ни уставки здесь не изменяются.
 """
 from __future__ import annotations
 
@@ -32,25 +9,23 @@ import re
 import threading
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import Any, Protocol
 
 import cv2
 import numpy as np
 
 from . import config, vision
+from .scale_units import detect_units, service_unit
+from .scale_vlm import ScaleVLMVerifier
 
 log = logging.getLogger("gaugevision.autocal")
 
 WIDE = 1.2                     # «широкий» циферблат: радиус ROI → size / 2 / WIDE
 LABEL_RHO = (0.35, 1.15)       # кольцо подписей, доли радиуса ROI
 LABEL_MIN_SCORE = 0.6          # уверенность OCR
-FIT_TOL_DEG = 7.0              # допуск подписи относительно прямой (положение подписи неточно)
-LATTICE_MAX_RMS_DEG = 0.8      # разброс рисок относительно решётки с эксцентриситетом
-LABEL_TICK_TOL = 1.5           # подпись дальше этого числа рисок от своей риски решётки — не согласована
-END_TICK_TOL = 2.0             # конец решётки дальше от значения сетки подписей — конец внутри
-MIN_INLIERS = 3
-MIN_LABEL_SPAN_DEG = 60.0
-MIN_SNAPPED_FRAC = 0.75        # доля согласованных подписей, легших на решётку рисок
+FIT_TOL_DEG = 10.0
+MIN_INLIERS = 4
+STANDARD = (0.6, 1, 1.6, 2.5, 4, 6, 10, 16, 25, 40, 60, 100, 160, 250, 400, 600)
 ANG_STEP = 0.25                # шаг полярной развёртки, градусы
 
 _NUM_RE = re.compile(r"^[-−]?\d+(?:[.,]\d+)?$")
@@ -66,6 +41,28 @@ class Label:
     xy: tuple[int, int]   # центр на «широком» циферблате
 
 
+class DialLocator(Protocol):
+    """Точка подключения будущего детектора позы циферблата."""
+    def __call__(self, frame: np.ndarray) -> vision.DialROI | None: ...
+
+
+REASONS = {
+    "no_frame": "Нет снимка прибора.",
+    "text_only": "Текст без координат не подтверждает геометрию шкалы.",
+    "ocr_unavailable": "RapidOCR недоступен.",
+    "unreadable": "Низкий контраст или нерезкое изображение.",
+    "few_labels": "Недостаточно согласованных чисел на одном кольце.",
+    "ambiguous": "На шкале несколько возможных диапазонов или единиц.",
+    "no_arc": "Не найдена непрерывная дуга регулярных делений.",
+    "bad_fit": "Значения не согласуются с углами и шагом делений.",
+    "endpoints": "Крайние деления не подтверждают пределы шкалы.",
+    "vlm_conflict": "Проверка VLM противоречит подписям шкалы.",
+    "vlm_unavailable": "Нет достоверного ответа проверяющей модели.",
+    "timeout": "Превышено время анализа снимка.",
+    "bad_roi": "Проверьте область прибора.",
+}
+
+
 @dataclass
 class Proposal:
     ok: bool
@@ -77,6 +74,28 @@ class Proposal:
     ticks: list[float] = field(default_factory=list)
     ms: float = 0.0
     debug: dict[str, Any] = field(default_factory=dict)
+
+    step: float | None = None
+    unit: str | None = None
+    gauge_type: str | None = None
+    current_reading: float | None = None
+    warnings: list[str] = field(default_factory=list)
+
+    def response(self) -> dict[str, Any]:
+        cal = self.calibration if self.ok else {}
+        return {
+            "status": "PROPOSED" if self.ok else "NEEDS_MANUAL_REVIEW",
+            "v_min": cal.get("v_min"), "v_max": cal.get("v_max"),
+            "angle_min": cal.get("theta_min"), "angle_max": cal.get("theta_max"),
+            "clockwise": cal["direction"] == "cw" if cal else None,
+            "step": self.step if cal else None, "unit": self.unit, "gauge_type": self.gauge_type,
+            "current_reading": self.current_reading if cal else None,
+            "confidence": round(self.confidence, 3) if cal else 0.0, "inliers_count": len(self.inliers),
+            "processing_ms": round(self.ms, 1), "warnings": self.warnings,
+            "reasons": [] if self.ok else [REASONS[self.reason]],
+            "backend": "rapidocr", "min_val": cal.get("v_min"), "max_val": cal.get("v_max"),
+            "units": self.unit,
+        }
 
     def to_json(self) -> dict[str, Any]:
         return {
@@ -94,17 +113,23 @@ class Proposal:
 # OCR
 # ---------------------------------------------------------------------------
 _ocr = None
-_ocr_lock = threading.Lock()
+_ocr_lock = threading.RLock()
 _ocr_error: str | None = None
 
 
 def _engine():
+    with _ocr_lock:
+        return _load_engine()
+
+
+def _load_engine():
     global _ocr, _ocr_error
     if _ocr is not None or _ocr_error is not None:
         return _ocr
     try:
         from rapidocr_onnxruntime import RapidOCR
-        _ocr = RapidOCR(det_limit_side_len=480, intra_op_num_threads=config.AUTOCAL_OCR_THREADS,
+        _ocr = RapidOCR(det_limit_side_len=448, rec_img_shape=[3, 48, 80], rec_batch_num=4,
+                        intra_op_num_threads=config.AUTOCAL_OCR_THREADS,
                         inter_op_num_threads=1)
     except Exception as exc:  # noqa: BLE001 — модуль необязательный, без OCR работает отказом
         _ocr_error = f"{type(exc).__name__}: {exc}"
@@ -129,29 +154,40 @@ def parse_number(text: str) -> float | None:
         return None
 
 
-def read_labels(wide_bgr: np.ndarray) -> list[Label]:
-    eng = _engine()
-    if eng is None:
-        return []
-    with _ocr_lock:
-        res, _ = eng(wide_bgr, use_cls=False)
-    c = wide_bgr.shape[1] / 2.0
-    r_roi = c / WIDE
-    out: list[Label] = []
-    for box, text, score in res or []:
-        if float(score) < LABEL_MIN_SCORE:
-            continue
-        v = parse_number(str(text))
-        if v is None:
-            continue
-        x = float(np.mean([p[0] for p in box]))
-        y = float(np.mean([p[1] for p in box]))
-        rho = math.hypot(x - c, y - c) / r_roi
-        if not LABEL_RHO[0] <= rho <= LABEL_RHO[1]:
-            continue
-        out.append(Label(str(text), v, math.degrees(math.atan2(y - c, x - c)) % 360.0, rho, float(score),
-                         (int(round(x)), int(round(y)))))
-    return out
+def read_labels(wide: np.ndarray) -> tuple[list[Label], set[str]]:
+    """Два масштаба, объединение повторных наблюдений в координатах исходной ROI."""
+    labels: list[Label] = []
+    units = set()
+    gray = cv2.cvtColor(wide, cv2.COLOR_BGR2GRAY)
+    enhanced = cv2.createCLAHE(2.0, (8, 8)).apply(gray)
+    for i, image in enumerate((wide, cv2.resize(enhanced, (480, 480)))):
+        if i and len(labels) >= 5:
+            break
+        c = image.shape[1] / 2
+        with _ocr_lock:
+            res, _ = _engine()(image, use_cls=False)
+        for box, text, score in res or []:
+            if score < LABEL_MIN_SCORE:
+                continue
+            unit = detect_units(text.strip())
+            if unit:
+                units.add(service_unit(unit))
+            value = parse_number(text)
+            if value is None:
+                continue
+            x, y = np.mean(box, axis=0)
+            rho = math.hypot(x - c, y - c) * WIDE / c
+            if not LABEL_RHO[0] <= rho <= LABEL_RHO[1]:
+                continue
+            angle = math.degrees(math.atan2(y - c, x - c)) % 360
+            xy = tuple(round(float(z * wide.shape[1] / (2 * c))) for z in (x, y))
+            label = Label(text, value, angle, rho, float(score), xy)
+            same = next((lb for lb in labels if math.dist(xy, lb.xy) < 0.04 * wide.shape[1]), None)
+            if same is None:
+                labels.append(label)
+            elif score > same.score:
+                labels[labels.index(same)] = label
+    return sorted(labels, key=lambda lb: -lb.score)[:32], units
 
 
 # ---------------------------------------------------------------------------
@@ -168,7 +204,7 @@ def wide_dial(frame_bgr: np.ndarray, roi: vision.DialROI) -> np.ndarray:
     return cv2.warpAffine(frame_bgr, m, (size, size), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
 
-def tick_evidence(wide_bgr: np.ndarray) -> dict[str, Any]:
+def tick_evidence(wide_bgr: np.ndarray) -> list[dict]:
     """Радиальные штрихи рисок: длина штриха по углу (доли радиуса ROI) и основные риски."""
     size = wide_bgr.shape[1]
     c = size / 2.0
@@ -193,37 +229,17 @@ def tick_evidence(wide_bgr: np.ndarray) -> dict[str, Any]:
     # «гребня» не образуют)
     win_cols = max(4, int(0.06 * r_roi))
     stride = max(2, int(0.02 * r_roi))
-    best = None
-    for pol, r in resp.items():
+    candidates = []
+    for polarity, r in resp.items():
         for j0 in range(j_min, r.shape[1] - win_cols + 1, stride):
-            pk = _profile_peaks(r[:, j0:j0 + win_cols].mean(axis=1))
-            ch = tick_chain(pk)
-            if ch is not None and (best is None or ch["n"] > best[0]):
-                best = (ch["n"], pol, j0, ch, pk)
-    if best is None:
-        return {"polarity": None, "coverage": 0, "n_peaks": 0, "spacing": None, "band": None,
-                "arc": None, "peaks": [], "lengths": []}
-    _, polarity, j0, ch, band_peaks = best
-    r = resp[polarity]
-    # все риски кольца (цепочку может прерывать стрелка) с длиной штриха по радиусу
-    peaks: list[tuple[float, float]] = []
-    for a in band_peaks:
-        i = int(round(a / ANG_STEP)) % n_ang
-        rows = r[[(i - 1) % n_ang, i, (i + 1) % n_ang]].max(axis=0)
-        seg = rows[j0:j0 + win_cols]
-        level = 0.4 * float(seg.max())
-        jj = int(j0 + np.argmax(seg))
-        lo_j = jj
-        while lo_j > 0 and rows[lo_j - 1] > level:
-            lo_j -= 1
-        hi_j = jj
-        while hi_j < len(rows) - 1 and rows[hi_j + 1] > level:
-            hi_j += 1
-        peaks.append((a, (hi_j - lo_j + 1) / r_roi))
-    return {"polarity": polarity, "coverage": ch["n"], "n_peaks": len(peaks), "spacing": ch["spacing"],
-            "band": [round((lo + j0) / r_roi, 3), round((lo + j0 + win_cols) / r_roi, 3)],
-            "arc": (ch["start"], ch["end"]), "peaks": [p[0] for p in peaks],
-            "lengths": [round(p[1], 3) for p in peaks]}
+            profile = r[:, j0:j0 + win_cols].mean(axis=1)
+            peaks = _profile_peaks(profile)
+            chain = tick_chain(peaks)
+            if chain:
+                candidates.append({"polarity": polarity, "peaks": chain["peaks"],
+                                   "strength": float(np.percentile(profile, 95)), "chain": chain,
+                                   "raw": peaks})
+    return candidates
 
 
 def _profile_peaks(prof: np.ndarray) -> np.ndarray:
@@ -250,228 +266,235 @@ def tick_chain(peaks: np.ndarray) -> dict[str, Any] | None:
     k = int(np.argmax(hist))
     sel = cand[(cand >= edges[k] - 0.5) & (cand <= edges[k + 1] + 0.5)]
     s = float(np.median(sel))
-    ok = (np.abs(diffs - s) <= 0.2 * s) | (np.abs(diffs - 2 * s) <= 0.2 * s)
-    if ok.all():
-        return None                       # сплошная шкала по кругу — разрыв не найден
-    start = (int(np.argmin(ok)) + 1) % n  # обход начинается сразу после разрыва
-    best_len, best_i0, run, run_i0 = 0, start, 0, start
-    for j in range(n):
-        i = (start + j) % n
-        if ok[i]:
-            if run == 0:
-                run_i0 = i
-            run += 1
-            if run > best_len:
-                best_len, best_i0 = run, run_i0
-        else:
-            run = 0
-    if best_len < 5:
+    # Сначала ищем реальные промежутки между рисками. Один пропуск допустим.
+    multiple = np.rint(diffs / s)
+    ok = (multiple >= 1) & (multiple <= 2) & (np.abs(diffs / s - multiple) < 0.32)
+    # Выбросы от стрелки и букв внутри дуги не должны менять разрез окружности.
+    supported = np.flatnonzero(ok & (np.roll(ok, 1) | np.roll(ok, -1)))
+    if len(supported) < 7:
         return None
-    idx = [(best_i0 + t) % n for t in range(best_len + 1)]
-    chain = pk[idx]
-    if (chain[0] - chain[-1]) % 360.0 < 20.0:
+    ids = np.union1d(supported, (supported + 1) % n)
+    gaps = (np.roll(pk[ids], -1) - pk[ids]) % 360
+    chain = np.roll(pk[ids], -int(gaps.argmax()) - 1)
+    span = (chain[-1] - chain[0]) % 360
+    if not 60 <= span <= 335 or len(chain) * s < 0.65 * span:
         return None
-    return {"start": float(chain[0]), "end": float(chain[-1]), "spacing": round(s, 2), "n": len(chain),
-            "peaks": chain.tolist()}
+    return {"start": float(chain[0]), "end": float(chain[-1]), "spacing": float(s),
+            "n": len(chain), "peaks": chain.tolist()}
 
 
-# ---------------------------------------------------------------------------
-# Аппроксимация «угол → значение»
-# ---------------------------------------------------------------------------
-def _cut_angles(labels: list[Label]) -> list[float]:
-    """Кандидаты разреза окружности — середины промежутков между соседними подписями.
-    Разрыв шкалы — один из них, но не обязательно самый большой: посторонняя числовая надпись
-    в разрыве делит его пополам."""
-    angs = sorted(lb.angle for lb in labels)
-    return [(angs[i] + ((angs[(i + 1) % len(angs)] - angs[i]) % 360.0) / 2.0) % 360.0 for i in range(len(angs))]
+def polar_fit(labels: list[Label], start: float, span: float):
+    """Детерминированный RANSAC по парам в одном кольце. Разрез в мёртвой зоне."""
+    u = np.array([(lb.angle - start + (360 - span) / 2) % 360 - (360 - span) / 2 for lb in labels])
+    v = np.array([lb.value for lb in labels], float)
+    rho = np.array([lb.rho for lb in labels])
+    # Если минимум две дробные подписи подтверждают порядок величины, проверяем
+    # гипотезу пропущенной точки в целых токенах. Решает согласие с остальным рядом.
+    fractional = [x for x in v if x != round(x)]
+    variants = [v]
+    if len(fractional) >= 2:
+        magnitude = max(map(abs, fractional))
+        for factor in (10, 100):
+            corrected = np.where((abs(v) > 4 * magnitude) & (v == np.round(v)), v / factor, v)
+            if np.any(corrected != v):
+                variants.append(corrected)
+    hypotheses = [_fit_ring(u, values, rho, span) for values in variants]
+    return max((f for f in hypotheses if f), key=lambda f: (len(f[0]), -f[3]), default=None)
 
 
-def _ransac(u: np.ndarray, v: np.ndarray, tol: float) -> tuple[float, float, list[int], bool] | None:
-    """v = a + b·u по парам подписей, допуск по углу. Возвращает (a, b, inliers, ambiguous)."""
-    n = len(u)
-    cands: list[tuple[int, float, float, float, list[int]]] = []
-    for i in range(n):
-        for j in range(i + 1, n):
-            if v[i] == v[j] or abs(u[i] - u[j]) < 5.0:
-                continue
-            b = (v[j] - v[i]) / (u[j] - u[i])
-            a = v[i] - b * u[i]
-            res = np.abs(u - (v - a) / b)
-            inl = [k for k in range(n) if res[k] <= tol]
-            if len({float(v[k]) for k in inl}) < len(inl):
-                continue
-            cands.append((len(inl), -float(res[inl].sum()), a, b, inl))
-    if not cands:
+def _fit_ring(u, v, rho, span):
+    fits = {}
+    for i, j in zip(*np.triu_indices(len(v), 1)):
+        if abs(u[i] - u[j]) < 30 or v[i] == v[j] or abs(rho[i] - rho[j]) > 0.19:
+            continue
+        slope = (u[j] - u[i]) / (v[j] - v[i])
+        err = abs(u - u[i] - slope * (v - v[i]))
+        mask = (err <= FIT_TOL_DEG) & (abs(rho - (rho[i] + rho[j]) / 2) < 0.115)
+        idx = tuple(int(k) for k in np.flatnonzero(mask))
+        if len(idx) < MIN_INLIERS or idx in fits:
+            continue
+        k = list(idx)
+        if len(set(v[k])) != len(k) or np.ptp(u[k]) < max(55, 0.49 * span):
+            continue
+        a, b = np.polyfit(v[k], u[k], 1)
+        rms = float(np.sqrt(np.mean((u[k] - a * v[k] - b) ** 2)))
+        if rms <= min(5.5, span * 0.025):
+            fits[idx] = (len(k), float(np.median(rho[k])), -rms)
+    if not fits:
         return None
-    cands.sort(key=lambda c: (c[0], c[1]), reverse=True)
-    cnt, _, a, b, inl = cands[0]
-    ambiguous = any(c2 >= cnt and len(set(inl2) & set(inl)) <= 1 for c2, _, _, _, inl2 in cands[1:]
-                    if c2 >= MIN_INLIERS)
-    return a, b, inl, ambiguous
+    # Внешняя шкала приоритетна только среди равноценных согласованных колец.
+    best = max(fits, key=lambda k: (fits[k][0], round(fits[k][1], 1), fits[k][2]))
+    ambiguous = any(len(k) == len(best) and len(set(k) & set(best)) <= 1
+                    and abs(fits[k][1] - fits[best][1]) < 0.12 for k in fits)
+    return list(best), u[list(best)], v[list(best)], -fits[best][2], ambiguous
 
 
-def _label_step(values: list[float]) -> float | None:
-    vs = sorted(set(values))
-    diffs = [b - a for a, b in zip(vs, vs[1:]) if b - a > 0]
-    return min(diffs) if diffs else None
-
-
-def propose_wide(wide_bgr: np.ndarray) -> Proposal:
-    t0 = time.perf_counter()
-    if not available():
-        return Proposal(False, reason="ocr_unavailable", debug={"error": _ocr_error})
-    labels = read_labels(wide_bgr)
-    ticks = tick_evidence(wide_bgr)
-    pr = Proposal(False, labels=labels, ticks=ticks["peaks"],
-                  debug={"polarity": ticks["polarity"], "tick_chain": ticks["coverage"], "tick_band": ticks["band"],
-                         "n_peaks": ticks["n_peaks"], "tick_spacing": ticks["spacing"]})
-
-    def done(reason: str | None = None) -> Proposal:
+def fit_scale(labels: list[Label], ticks: dict, units: set[str]) -> Proposal:
+    pr = Proposal(False, labels=labels, ticks=ticks["peaks"])
+    def reject(reason):
         pr.reason = reason
-        pr.ms = (time.perf_counter() - t0) * 1000.0
         return pr
 
     if len(labels) < MIN_INLIERS:
-        return done("few_labels" if labels else "no_labels")
-    v = np.array([lb.value for lb in labels])
-    best = None
-    for cut_c in _cut_angles(labels):
-        u_c = np.array([(lb.angle - cut_c) % 360.0 for lb in labels])
-        f = _ransac(u_c, v, FIT_TOL_DEG)
-        if f is None:
-            continue
-        a_c, b_c, inl_c, _amb = f
-        res = float(np.abs(u_c[inl_c] - (v[inl_c] - a_c) / b_c).sum())
-        key = (len(inl_c), -res)
-        if best is None or key > best[0]:
-            best = (key, cut_c, u_c, f)
-    if best is None:
-        return done("inconsistent_labels")
-    _, cut, u, fit = best
-    a, b, inl, ambiguous = fit
-    pr.inliers = inl
-    pr.debug.update({"n_labels": len(labels), "n_inliers": len(inl)})
-    if ambiguous:
-        return done("ambiguous_fit")
-    if len(inl) < MIN_INLIERS:
-        return done("few_consistent_labels")
-    if float(u[inl].max() - u[inl].min()) < MIN_LABEL_SPAN_DEG:
-        return done("narrow_label_span")
-    # решётка рисок: риски равномерны по истинному углу, наблюдаемые углы искажены эксцентриситетом ROI
-    lat = tick_lattice(ticks)
-    if lat is None:
-        return done("no_tick_lattice")
-    pr.debug.update({"lattice_ticks": lat["n"], "lattice_rms_deg": lat["rms"], "ecc_deg": lat["ecc"],
-                     "tick_spacing": lat["s"]})
-    if lat["rms"] > LATTICE_MAX_RMS_DEG:
-        return done("irregular_ticks")
-    # дробный индекс риски для каждой согласованной подписи; подписи стоят на рисках, шаг подписей —
-    # целое число рисок m
-    f = np.array([lat["index_of"](labels[k].angle) for k in inl])
-    vin = np.array([v[k] for k in inl])
-    step = _label_step([float(x) for x in vin])
-    if not step:
-        return done("few_consistent_labels")
-    t_raw = np.polyfit(vin, f, 1)[0]                   # рисок на единицу значения
-    m = int(round(abs(t_raw) * step))
-    if not 1 <= m <= 60:
-        return done("bad_label_spacing")
-    t = math.copysign(m / step, t_raw)
-    c0 = float(np.round(np.median(f - t * vin) + t * vin.min())) - t * vin.min()
-    resid = f - (c0 + t * vin)
-    pr.debug.update({"ticks_per_label": m, "label_resid_ticks": round(float(np.abs(resid).max()), 2)})
-    if np.mean(np.abs(resid) <= LABEL_TICK_TOL) < MIN_SNAPPED_FRAC:
-        return done("labels_off_ticks")
-    # концы шкалы — концы решётки, округлённые к сетке подписей (не дальше 2 рисок), иначе ближайшее
-    # значение сетки внутри решётки
-    def grid_end(i_end: float, inward: float) -> float:
-        val = (i_end - c0) / t
-        g = round((val - vin.min()) / step) * step + vin.min()
-        if abs((c0 + t * g) - i_end) <= END_TICK_TOL:
-            return g
-        g_in = g + math.copysign(step, inward * t) if (c0 + t * g - i_end) * inward < 0 else g
-        return g_in
-    v_a = grid_end(lat["i_min"], +1.0)
-    v_b = grid_end(lat["i_max"], -1.0)
-    v_lo, v_hi = min(v_a, v_b), max(v_a, v_b)
-    if v_hi - v_lo < step:
-        return done("narrow_scale")
-    th_lo = lat["angle_of"](c0 + t * v_lo)
-    th_hi = lat["angle_of"](c0 + t * v_hi)
-    direction = "cw" if t > 0 else "ccw"
-    sweep = (th_hi - th_lo) % 360.0 if direction == "cw" else (th_lo - th_hi) % 360.0
-    if not 30.0 <= sweep <= 350.0:
-        return done("bad_sweep")
-    pr.calibration = {"v_min": float(round(v_lo, 9)), "theta_min": float(round(th_lo, 2)), "v_max": float(round(v_hi, 9)),
-                      "theta_max": float(round(th_hi, 2)), "direction": direction}
-    pr.confidence = (min(1.0, len(inl) / 5.0) * max(0.0, 1.0 - lat["rms"] / (2 * LATTICE_MAX_RMS_DEG))
-                     * float(np.mean(np.abs(resid) <= LABEL_TICK_TOL)))
+        return reject("few_labels")
+    chain = ticks.get("chain") or tick_chain(np.asarray(pr.ticks))
+    if not chain:
+        return reject("no_arc")
+    start = chain["start"]
+    arc = (np.array(chain["peaks"]) - start) % 360
+    span = float(arc[-1])
+    fit = polar_fit(labels, start, span)
+    if not fit:
+        return reject("few_labels")
+    idx, u, v, rms, ambiguous = fit
+    pr.inliers = idx
+    pr.debug.update(span=span, rms=rms, marks=len(arc))
+    if ambiguous or len(units) > 1:
+        return reject("ambiguous")
+    # Проверка регулярности до восстановления пропущенных делений.
+    gaps = np.diff(arc)
+    pitch = float(np.median(gaps))
+    multiples = np.maximum(1, np.rint(gaps / pitch))
+    if np.max(multiples) > 6 or np.mean(abs(gaps / pitch - multiples)) > 0.18:
+        return reject("no_arc")
+    ordinal = np.r_[0, np.cumsum(multiples)]
+    n = ordinal[-1]
+    pos = np.interp(u, arc, ordinal)
+    a, _ = np.polyfit(v, pos, 1)
+    step = float(np.min(np.diff(np.sort(v))))
+    m = round(abs(a) * step)
+    if not 1 <= m <= 100:
+        return reject("bad_fit")
+    t = math.copysign(m / step, a)
+    offset = np.median(pos - t * v)
+    residual = float(max(abs(pos - t * v - offset)))
+    pr.debug.update(residual=residual, divisions=float(n), pitch=pitch)
+    if residual * pitch > 10 or residual > max(1.7, 0.03 * n):
+        return reject("bad_fit")
+    # Ни один подтверждённый номинал не может оказаться за концами дуги.
+    grid = np.rint(((np.array([0, n]) - offset) / t - v.min()) / step) * step + v.min()
+    lo, hi = sorted(round(float(x), 9) for x in grid)
+    pr.debug.update(grid=[lo, hi], end_error=float(max(abs(t * grid + offset - [0, n]))))
+    if (lo > v.min() + 1e-8 or hi < v.max() - 1e-8 or hi <= lo
+            or pr.debug["end_error"] > min(m * 0.32, max(1.5, 0.025 * n))
+            or np.ptp(v) < 0.54 * (hi - lo) - 1e-8
+            or min(u) < -8 or max(u) > span + 8):
+        return reject("endpoints")
+    # Отрицательный предел требует видимой подписи со знаком. Положительное
+    # начало в одном интервале от нуля неотличимо от обрезанной шкалы.
+    if (lo < 0 and min(v) >= 0) or (0 < lo <= step + 1e-8 and lo < hi / 2):
+        return reject("endpoints")
+    bounds = [start, chain["end"]]
+    missing = int(round(abs(t) * (hi - lo) - n))
+    if abs(missing) > 1:
+        return reject("endpoints")
+    if missing:
+        side = int(abs(t * grid[1] + offset - n) > abs(t * grid[0] + offset))
+        delta = (1 if side else -1) * missing
+        local = float(np.median(gaps[-5:] if side else gaps[:5]))
+        predicted = bounds[side] + local * delta
+        raw = np.asarray(ticks.get("raw", pr.ticks))
+        distance = abs((raw - predicted + 180) % 360 - 180)
+        if min(distance) < 0.32 * pitch:
+            bounds[side] = float(raw[distance.argmin()])
+        elif pitch > 0.035 * span:
+            return reject("endpoints")
+        pr.debug["edge_correction"] = delta
+    clockwise = t > 0
+    first, last = bounds if clockwise else bounds[::-1]
+    pr.calibration = {"v_min": lo, "v_max": hi, "theta_min": round(first, 3),
+                      "theta_max": round(last, 3), "direction": "cw" if clockwise else "ccw"}
+    pr.step = round(step / m, 10)
+    standard = hi in STANDARD and lo in (0, -0.1, -1)
+    pr.confidence = min(0.99, 0.55 + 0.055 * len(idx) + 0.05 * standard - 0.025 * rms)
+    pr.unit = next(iter(units), None)
+    pr.gauge_type = type_for(pr.unit)
     pr.ok = True
-    return done(None)
+    return pr
 
 
-def tick_lattice(ticks: dict[str, Any]) -> dict[str, Any] | None:
-    """Индексация рисок и модель θ = θ0 + s·i + A·sin θ + B·cos θ (эксцентриситет ROI), МНК.
-
-    Опора — самая длинная регулярная цепочка; риски вне её (за стрелкой, у концов шкалы) добавляются,
-    если ложатся на решётку с точностью 0,25 шага."""
-    pk = np.array(ticks["peaks"], float)
-    s0 = ticks["spacing"]
-    if s0 is None or len(pk) < 10:
-        return None
-    ch = tick_chain(pk)
-    if ch is None or ch["n"] < 10:
-        return None
-    chain = np.array(ch["peaks"])
-    un = np.concatenate([[0.0], np.cumsum((np.diff(chain) + 360.0) % 360.0)]) + chain[0]   # развёрнутые углы
-    idx = np.concatenate([[0], np.cumsum(np.round(np.diff(un) / s0))]).astype(float)
-
-    def fit(th_un: np.ndarray, ii: np.ndarray):
-        r = np.radians(th_un % 360.0)
-        x = np.stack([np.ones_like(ii), ii, np.sin(r), np.cos(r)], axis=1)
-        prm, *_ = np.linalg.lstsq(x, th_un, rcond=None)
-        return prm, th_un - x @ prm
-
-    prm, res = fit(un, idx)
-    base = chain[0]
-
-    def index_of(angle: float) -> float:
-        a_un = (angle - base) % 360.0 + base
-        r = math.radians(angle % 360.0)
-        return (a_un - prm[0] - prm[2] * math.sin(r) - prm[3] * math.cos(r)) / prm[1]
-
-    def angle_of(i: float) -> float:
-        a = prm[0] + prm[1] * i
-        for _ in range(8):
-            r = math.radians(a % 360.0)
-            a = prm[0] + prm[1] * i + prm[2] * math.sin(r) + prm[3] * math.cos(r)
-        return a % 360.0
-
-    # дополнение рисками вне цепочки: обход в обе стороны от концов, пока риски ложатся на решётку
-    known = {int(i): float(a) for i, a in zip(idx, un)}
-    for _ in range(2):
-        for a in pk:
-            fi = index_of(a)
-            ii = int(round(fi))
-            if abs(fi - ii) <= 0.25 and ii not in known:
-                lo_i, hi_i = min(known), max(known)
-                if lo_i - 3 <= ii <= hi_i + 3:            # без скачков через разрыв шкалы
-                    known[ii] = (a - base) % 360.0 + base
-        ii_arr = np.array(sorted(known), float)
-        prm, res = fit(np.array([known[int(i)] for i in ii_arr]), ii_arr)
-    if (ii_arr.max() - ii_arr.min()) * abs(prm[1]) > 355.0:
-        return None
-
-    def tick_angle(i: float) -> float:
-        """Угол риски с индексом i: найденная риска, если она есть, иначе по модели решётки."""
-        ii = int(round(i))
-        return known[ii] % 360.0 if abs(i - ii) < 0.05 and ii in known else angle_of(i)
-
-    return {"n": len(known), "s": round(float(prm[1]), 3), "rms": round(float(np.sqrt(np.mean(res ** 2))), 3),
-            "ecc": round(math.hypot(prm[2], prm[3]), 2), "i_min": float(ii_arr.min()), "i_max": float(ii_arr.max()),
-            "index_of": index_of, "angle_of": tick_angle}
+def type_for(unit):
+    return next((name for name, cfg in config.GAUGE_TYPES.items() if unit in cfg["units"]), None)
 
 
-def propose(frame_bgr: np.ndarray, roi: vision.DialROI) -> Proposal:
-    """Предложение калибровки для прибора с ROI `roi` на кадре `frame_bgr`."""
-    return propose_wide(wide_dial(frame_bgr, roi))
+def propose_wide(wide_bgr: np.ndarray) -> Proposal:
+    if not available():
+        return Proposal(False, reason="ocr_unavailable")
+    gray = cv2.cvtColor(wide_bgr, cv2.COLOR_BGR2GRAY)
+    if gray.std() < 5 or cv2.Laplacian(gray, cv2.CV_32F).var() < 5:
+        return Proposal(False, reason="unreadable")
+    labels, units = read_labels(wide_bgr)
+    if len(labels) < MIN_INLIERS:
+        return Proposal(False, reason="few_labels", labels=labels)
+    bands = tick_evidence(wide_bgr)
+    if not bands:
+        return Proposal(False, reason="no_arc", labels=labels)
+    # Выбор кольца по плотности, контрасту штрихов и согласованности подписей.
+    def support(band):
+        return len(band["peaks"]) * math.sqrt(band["strength"])
+
+    bands.sort(key=support, reverse=True)
+    candidates = []
+    for band in bands:
+        if support(band) < 0.65 * support(bands[0]):
+            break
+        candidate = fit_scale(labels, band, units)
+        if candidate.ok:
+            candidates.append((support(band) / (1 + candidate.debug["end_error"]), candidate))
+    if not candidates:
+        return fit_scale(labels, bands[0], units)
+    weight, chosen = max(candidates, key=lambda pair: pair[0])
+    for score, other in candidates:
+        if score < weight * 0.75:
+            continue
+        if any(other.calibration[k] != chosen.calibration[k] for k in ("v_min", "v_max", "direction")):
+            return Proposal(False, reason="ambiguous", labels=labels)
+    return chosen
+
+
+def propose(frame_bgr: np.ndarray, roi: vision.DialROI | dict | None = None, *,
+            locator: DialLocator = vision.detect_dial, verifier: ScaleVLMVerifier | None = None) -> Proposal:
+    start = time.perf_counter()
+    if isinstance(roi, dict):
+        roi = vision.manual_roi(frame_bgr, roi)
+        if roi is None:
+            return Proposal(False, reason="bad_roi")
+    if roi is None:
+        roi = locator(frame_bgr) or vision.frame_roi(frame_bgr)
+    wide = wide_dial(frame_bgr, roi)
+    pr = propose_wide(wide)
+    if pr.ok:
+        verifier = verifier or ScaleVLMVerifier()
+        if not pr.unit or len(pr.inliers) <= 5 or pr.confidence < 0.8:
+            check_verifier(pr, verifier, wide)
+    if pr.ok:
+        needle = vision.estimate_needle(vision.normalize_dial(frame_bgr, roi),
+                                        vision.needle_search_arc(pr.calibration))
+        if needle.angle_deg is not None and needle.confidence >= 0.35:
+            pr.current_reading = vision.angle_to_value(needle.angle_deg, pr.calibration)
+        if pr.current_reading is None:
+            pr.warnings.append("Стрелка не распознана уверенно.")
+        if not pr.unit:
+            pr.warnings.append("Единица измерения не подтверждена. Проверьте её вручную.")
+    pr.ms = (time.perf_counter() - start) * 1000
+    if pr.ms > 3000:
+        pr.ok, pr.reason = False, "timeout"
+    if not pr.ok:
+        pr.calibration, pr.confidence = None, 0.0
+    return pr
+
+
+def check_verifier(pr: Proposal, verifier: ScaleVLMVerifier, frame: np.ndarray) -> None:
+    result = verifier.verify(frame)
+    if result is None and verifier.backend == "mock":
+        return
+    if not result or result.confidence < 0.7:
+        pr.ok, pr.reason = False, "vlm_unavailable"
+        return
+    unit = service_unit(result.unit)
+    if (not math.isclose(result.v_min, pr.calibration["v_min"])
+            or not math.isclose(result.v_max, pr.calibration["v_max"])
+            or (pr.unit and pr.unit != unit) or type_for(unit) != result.gauge_type):
+        pr.ok, pr.reason = False, "vlm_conflict"
+        return
+    pr.unit, pr.gauge_type = unit, result.gauge_type

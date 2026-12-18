@@ -49,6 +49,8 @@ class GaugePatch(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     name: str | None = Field(default=None, min_length=1, max_length=200)
     enabled: bool | None = None
+    unit: str | None = Field(default=None, min_length=1, max_length=24)
+    gauge_type: str | None = Field(default=None, min_length=1, max_length=32)
     calibration: dict[str, Any] | None = None
     thresholds: dict[str, Any] | None = None
 
@@ -216,6 +218,13 @@ async def hard_cases(request: Request, _: Supervisor,
 @router.get("/hard-cases/export.zip", response_class=StreamingResponse)
 async def export_hard_cases(request: Request, _: Operator) -> StreamingResponse:
     return await _stream(request, "gauge_cv", "/api/v1/hard-cases/export.zip", "application/zip")
+
+
+@router.post("/gauge/calibration/auto")
+@router.post("/gauge/calibration/ocr-suggest")
+async def gauge_scale_preview(request: Request, _: Operator, body: dict[str, Any]) -> Any:
+    return await _upstream(request, "gauge_cv", "/api/v1/calibration/ocr-suggest",
+                           json=body, timeout=httpx.Timeout(8.0, connect=2.0))
 
 
 @router.post("/gauge/alignment/test")

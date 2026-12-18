@@ -1,0 +1,8232 @@
+{
+ "reproduction": {
+  "role": "final",
+  "mode": "manual",
+  "images": 201,
+  "models": 30,
+  "coverage_pct": 33.83,
+  "accurate_of_accepted_pct": 63.24,
+  "gross_of_all_pct": 0.0,
+  "gross_of_accepted_pct": 0.0,
+  "limits_ok_of_accepted_pct": 92.65,
+  "accepted": 68,
+  "accurate": 43,
+  "gross": 0,
+  "limits_ok": 63,
+  "mean_ms": 672.7,
+  "median_ms": 573.2,
+  "p95_ms": 1367.5,
+  "err_median_pct": 1.56,
+  "refusals": {
+   "few_labels": 41,
+   "ambiguous": 2,
+   "endpoints": 34,
+   "bad_fit": 41,
+   "no_arc": 11,
+   "unreadable": 4
+  },
+  "gates": {
+   "G1": true,
+   "G2": false,
+   "G3": false,
+   "G4": false,
+   "G5": true
+  },
+  "admitted": false
+ },
+ "baseline": "autocal_final_manual.json",
+ "cohort": "MeterFL final, manual ROI, seed=0, 50 angles",
+ "sha256": {
+  "app/autocal.py": "b76dbeaac0b156edf7b44cfb19de3ce0420357d43a561acb6059ba7324518b99",
+  "app/scale_units.py": "7a411b4e168053c24f2611dee9ef37c90908044bf443f6c493aa9618df724e24",
+  "app/scale_vlm.py": "f63cfe27fdf006c90e12d1273a3dfa908cf8700dbb8af95ceda64832eb04806c",
+  "reports/next_generation/tests/autocal_eval.py": "4a149c9908d0378f0200ffb8e080227057180c3996117804535a6cfa5b9c9084",
+  "reports/industrial_validation/data/dataset_manifest.json": "0da7bec2ae4a1a72fd2288f78d636a917e89e27f178983f616d513e9b638f80c"
+ },
+ "selected": "iteration_1",
+ "runs": {
+  "initial": {
+   "role": "final",
+   "mode": "manual",
+   "images": 201,
+   "models": 30,
+   "coverage_pct": 26.87,
+   "accurate_of_accepted_pct": 38.89,
+   "gross_of_all_pct": 1.99,
+   "gross_of_accepted_pct": 7.41,
+   "limits_ok_of_accepted_pct": 87.04,
+   "accepted": 54,
+   "accurate": 21,
+   "gross": 4,
+   "limits_ok": 47,
+   "mean_ms": 462.4,
+   "median_ms": 424.3,
+   "p95_ms": 902.9,
+   "err_median_pct": 2.4,
+   "refusals": {
+    "few_labels": 106,
+    "bad_fit": 13,
+    "endpoints": 7,
+    "ambiguous": 9,
+    "no_arc": 8,
+    "unreadable": 4
+   },
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": true
+   },
+   "admitted": false
+  },
+  "iteration_1": {
+   "role": "final",
+   "mode": "manual",
+   "images": 201,
+   "models": 30,
+   "coverage_pct": 33.83,
+   "accurate_of_accepted_pct": 63.24,
+   "gross_of_all_pct": 0.0,
+   "gross_of_accepted_pct": 0.0,
+   "limits_ok_of_accepted_pct": 92.65,
+   "accepted": 68,
+   "accurate": 43,
+   "gross": 0,
+   "limits_ok": 63,
+   "mean_ms": 603.9,
+   "median_ms": 528.2,
+   "p95_ms": 1190.6,
+   "err_median_pct": 1.56,
+   "refusals": {
+    "few_labels": 41,
+    "ambiguous": 2,
+    "endpoints": 34,
+    "bad_fit": 41,
+    "no_arc": 11,
+    "unreadable": 4
+   },
+   "gates": {
+    "G1": true,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": true
+   },
+   "admitted": false
+  },
+  "iteration_2": {
+   "role": "final",
+   "mode": "manual",
+   "images": 201,
+   "models": 30,
+   "coverage_pct": 46.27,
+   "accurate_of_accepted_pct": 22.58,
+   "gross_of_all_pct": 1.0,
+   "gross_of_accepted_pct": 2.15,
+   "limits_ok_of_accepted_pct": 97.85,
+   "accepted": 93,
+   "accurate": 21,
+   "gross": 2,
+   "limits_ok": 91,
+   "mean_ms": 585.8,
+   "median_ms": 522.0,
+   "p95_ms": 1086.9,
+   "err_median_pct": 2.49,
+   "refusals": {
+    "few_labels": 40,
+    "endpoints": 38,
+    "bad_fit": 15,
+    "no_arc": 11,
+    "unreadable": 4
+   },
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": true,
+    "G5": true
+   },
+   "admitted": false
+  }
+ },
+ "rows": [
+  {
+   "file": "ammeter_51.png",
+   "group": "MB:ammeter_51",
+   "ms": 430.6,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 20.0,
+    "direction": "cw",
+    "theta_min": 152.63,
+    "theta_max": 27.43
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 430.6,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "ammeter_5.png",
+   "group": "MB:ammeter_5",
+   "ms": 427.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 3000.0,
+    "direction": "cw",
+    "theta_min": 150.75,
+    "theta_max": 27.68
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 427.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_36.png",
+   "group": "MB:pressure_gauge_36",
+   "ms": 285.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 25.0,
+    "direction": "cw",
+    "theta_min": 136.21,
+    "theta_max": 43.77
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 25.0,
+    "theta_min": 138.0,
+    "theta_max": 43.75,
+    "direction": "cw"
+   },
+   "err": 0.0067,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 25.0,
+    "angle_min": 138.0,
+    "angle_max": 43.75,
+    "clockwise": true,
+    "step": 0.5,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 1.1628185062164114,
+    "confidence": 0.867,
+    "inliers_count": 6,
+    "processing_ms": 285.0,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 25.0,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_132.jpg",
+   "group": "M4",
+   "ms": 387.2,
+   "reason": "ambiguous",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 140.22,
+    "theta_max": 52.96
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 387.2,
+    "warnings": [],
+    "reasons": [
+     "На шкале несколько возможных диапазонов или единиц."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_399.jpg",
+   "group": "M6",
+   "ms": 878.9,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 229.24,
+    "theta_max": 135.59
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 878.9,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_67.png",
+   "group": "MB:pressure_gauge_67",
+   "ms": 658.5,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.2,
+    "direction": "cw",
+    "theta_min": 143.8,
+    "theta_max": 44.31
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 658.5,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_71.png",
+   "group": "MB:pressure_gauge_71",
+   "ms": 695.8,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 60.0,
+    "direction": "cw",
+    "theta_min": 168.05,
+    "theta_max": 61.22
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 695.8,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_102.png",
+   "group": "MB:pressure_gauge_102",
+   "ms": 478.1,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 100.0,
+    "direction": "cw",
+    "theta_min": 146.22,
+    "theta_max": 57.6
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 10,
+    "processing_ms": 478.1,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_22.png",
+   "group": "MB:pressure_gauge_22",
+   "ms": 564.9,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 160.0,
+    "direction": "cw",
+    "theta_min": 323.54,
+    "theta_max": 228.12
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 8,
+    "processing_ms": 564.9,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_41.png",
+   "group": "MB:pressure_gauge_41",
+   "ms": 469.3,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.0,
+    "direction": "cw",
+    "theta_min": 136.8,
+    "theta_max": 44.58
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 469.3,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_47.png",
+   "group": "MB:pressure_gauge_47",
+   "ms": 950.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.02,
+    "v_max": 0.4,
+    "direction": "cw",
+    "theta_min": 167.25,
+    "theta_max": 24.82
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.4,
+    "theta_min": 158.75,
+    "theta_max": 16.5,
+    "direction": "cw"
+   },
+   "err": 0.0402,
+   "limits_ok": false,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.4,
+    "angle_min": 158.75,
+    "angle_max": 16.5,
+    "clockwise": true,
+    "step": 0.01,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.043500372996830246,
+    "confidence": 0.745,
+    "inliers_count": 4,
+    "processing_ms": 950.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.4,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_017.jpg",
+   "group": "M6",
+   "ms": 1968.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 132.37,
+    "theta_max": 40.84
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "theta_min": 132.25,
+    "theta_max": 40.75,
+    "direction": "cw"
+   },
+   "err": 0.0005,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "angle_min": 132.25,
+    "angle_max": 40.75,
+    "clockwise": true,
+    "step": 0.2,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 2.6083578511998464,
+    "confidence": 0.769,
+    "inliers_count": 4,
+    "processing_ms": 1968.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 10.0,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_143.jpg",
+   "group": "M6",
+   "ms": 630.1,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 30.24,
+    "theta_max": 297.31
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 630.1,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_191.jpg",
+   "group": "M6",
+   "ms": 1538.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 140.49,
+    "theta_max": 50.2
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 12.0,
+    "theta_min": 141.5,
+    "theta_max": 113.25,
+    "direction": "cw"
+   },
+   "err": 0.0281,
+   "limits_ok": false,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 12.0,
+    "angle_min": 141.5,
+    "angle_max": 113.25,
+    "clockwise": true,
+    "step": 0.2,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 2.5647299263325047,
+    "confidence": 0.727,
+    "inliers_count": 5,
+    "processing_ms": 1538.7,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 12.0,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_206.jpg",
+   "group": "M4",
+   "ms": 730.6,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 134.91,
+    "theta_max": 45.22
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 137.25,
+    "theta_max": 45.5,
+    "direction": "cw"
+   },
+   "err": 0.0087,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 137.25,
+    "angle_max": 45.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5824410874953253,
+    "confidence": 0.774,
+    "inliers_count": 4,
+    "processing_ms": 730.6,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_304.jpg",
+   "group": "M4",
+   "ms": 1361.4,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 145.02,
+    "theta_max": 54.61
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 146.75,
+    "theta_max": 54.75,
+    "direction": "cw"
+   },
+   "err": 0.0065,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 146.75,
+    "angle_max": 54.75,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5803298823550466,
+    "confidence": 0.789,
+    "inliers_count": 5,
+    "processing_ms": 1361.4,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_317.jpg",
+   "group": "M4",
+   "ms": 693.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 147.61,
+    "theta_max": 52.87
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 149.5,
+    "theta_max": 53.0,
+    "direction": "cw"
+   },
+   "err": 0.0072,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 149.5,
+    "angle_max": 53.0,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.597068111070165,
+    "confidence": 0.818,
+    "inliers_count": 5,
+    "processing_ms": 693.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_406.jpg",
+   "group": "M4",
+   "ms": 459.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 144.41,
+    "theta_max": 52.79
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 145.75,
+    "theta_max": 52.25,
+    "direction": "cw"
+   },
+   "err": 0.005,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 145.75,
+    "angle_max": 52.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5815692306278966,
+    "confidence": 0.79,
+    "inliers_count": 5,
+    "processing_ms": 459.7,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_425.jpg",
+   "group": "M1",
+   "ms": 999.3,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.54,
+    "theta_max": 50.76
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 6,
+    "processing_ms": 999.3,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_426.jpg",
+   "group": "M1",
+   "ms": 862.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.38,
+    "theta_max": 46.58
+   },
+   "calibration": {
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "theta_min": 151.0,
+    "theta_max": 33.5,
+    "direction": "cw"
+   },
+   "err": 0.0539,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "angle_min": 151.0,
+    "angle_max": 33.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "Па",
+    "gauge_type": "draft",
+    "current_reading": 0.038351499278434634,
+    "confidence": 0.652,
+    "inliers_count": 4,
+    "processing_ms": 862.8,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": -0.0,
+    "max_val": 0.1,
+    "units": "Па"
+   }
+  },
+  {
+   "file": "voc_new_427.jpg",
+   "group": "M1",
+   "ms": 572.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.96,
+    "theta_max": 49.23
+   },
+   "calibration": {
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "theta_min": 150.75,
+    "theta_max": 47.0,
+    "direction": "cw"
+   },
+   "err": 0.0265,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "angle_min": 150.75,
+    "angle_max": 47.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.03428480252235419,
+    "confidence": 0.68,
+    "inliers_count": 4,
+    "processing_ms": 572.8,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": -0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_431.jpg",
+   "group": "M1",
+   "ms": 609.9,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 141.33,
+    "theta_max": 44.94
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 148.75,
+    "theta_max": 45.25,
+    "direction": "cw"
+   },
+   "err": 0.0289,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 148.75,
+    "angle_max": 45.25,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.036184911193142585,
+    "confidence": 0.719,
+    "inliers_count": 5,
+    "processing_ms": 609.9,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_432.jpg",
+   "group": "M1",
+   "ms": 560.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.21,
+    "theta_max": 50.56
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 156.0,
+    "theta_max": 50.25,
+    "direction": "cw"
+   },
+   "err": 0.0267,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 156.0,
+    "angle_max": 50.25,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "Па",
+    "gauge_type": "draft",
+    "current_reading": 0.03600521374892325,
+    "confidence": 0.73,
+    "inliers_count": 5,
+    "processing_ms": 560.8,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "Па"
+   }
+  },
+  {
+   "file": "voc_new_433.jpg",
+   "group": "M1",
+   "ms": 549.2,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 151.29,
+    "theta_max": 51.93
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 549.2,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_434.jpg",
+   "group": "M1",
+   "ms": 1139.7,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.78,
+    "theta_max": 52.0
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 1139.7,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_442.jpg",
+   "group": "M1",
+   "ms": 449.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.58,
+    "theta_max": 47.56
+   },
+   "calibration": {
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "theta_min": 152.5,
+    "theta_max": 59.25,
+    "direction": "cw"
+   },
+   "err": 0.0438,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "angle_min": 152.5,
+    "angle_max": 59.25,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.02972277749659781,
+    "confidence": 0.713,
+    "inliers_count": 4,
+    "processing_ms": 449.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": -0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_443.jpg",
+   "group": "M1",
+   "ms": 592.6,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.56,
+    "theta_max": 45.02
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 592.6,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_444.jpg",
+   "group": "M1",
+   "ms": 593.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 142.33,
+    "theta_max": 47.21
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 593.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_445.jpg",
+   "group": "M1",
+   "ms": 916.1,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.59,
+    "theta_max": 45.91
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 916.1,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_446.jpg",
+   "group": "M1",
+   "ms": 425.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.57,
+    "theta_max": 48.18
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 425.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_448.jpg",
+   "group": "M1",
+   "ms": 580.6,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.66,
+    "theta_max": 49.36
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 580.6,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_449.jpg",
+   "group": "M1",
+   "ms": 473.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 142.48,
+    "theta_max": 47.84
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 473.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_450.jpg",
+   "group": "M1",
+   "ms": 330.4,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.73,
+    "theta_max": 46.02
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 330.4,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_451.jpg",
+   "group": "M1",
+   "ms": 850.1,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.83,
+    "theta_max": 46.67
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 850.1,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_454.jpg",
+   "group": "M1",
+   "ms": 639.4,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.68,
+    "theta_max": 46.2
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 639.4,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_455.jpg",
+   "group": "M1",
+   "ms": 1364.6,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 154.37,
+    "theta_max": 45.72
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 1364.6,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_456.jpg",
+   "group": "M1",
+   "ms": 468.4,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.81,
+    "theta_max": 57.34
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 148.375,
+    "theta_max": 57.25,
+    "direction": "cw"
+   },
+   "err": 0.0165,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 148.375,
+    "angle_max": 57.25,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.057015914869164276,
+    "confidence": 0.665,
+    "inliers_count": 4,
+    "processing_ms": 468.4,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_460.jpg",
+   "group": "M1",
+   "ms": 1229.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.46,
+    "theta_max": 52.42
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 1229.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_461.jpg",
+   "group": "M1",
+   "ms": 749.3,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.55,
+    "theta_max": 54.45
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 749.3,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_462.jpg",
+   "group": "M1",
+   "ms": 653.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.11,
+    "theta_max": 52.06
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 144.75,
+    "theta_max": 52.0,
+    "direction": "cw"
+   },
+   "err": 0.02,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 144.75,
+    "angle_max": 52.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.0813871355899654,
+    "confidence": 0.747,
+    "inliers_count": 5,
+    "processing_ms": 653.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_463.jpg",
+   "group": "M1",
+   "ms": 377.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 137.09,
+    "theta_max": 40.28
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 377.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_465.jpg",
+   "group": "M1",
+   "ms": 667.3,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.58,
+    "theta_max": 46.15
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 667.3,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_478.jpg",
+   "group": "M1",
+   "ms": 299.8,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.1,
+    "theta_max": 46.45
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 299.8,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_485.jpg",
+   "group": "M1",
+   "ms": 426.6,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 158.5,
+    "theta_max": 54.68
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 426.6,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_486.jpg",
+   "group": "M1",
+   "ms": 808.1,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 171.5,
+    "theta_max": 75.89
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 808.1,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_487.jpg",
+   "group": "M1",
+   "ms": 1527.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 168.95,
+    "theta_max": 71.64
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 1527.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_488.jpg",
+   "group": "M1",
+   "ms": 397.8,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 167.54,
+    "theta_max": 69.17
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 397.8,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_536.jpg",
+   "group": "M1",
+   "ms": 253.3,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 161.5,
+    "theta_max": 60.3
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 253.3,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_568.jpg",
+   "group": "M1",
+   "ms": 1259.8,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.92,
+    "theta_max": 50.28
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 1259.8,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_569.jpg",
+   "group": "M1",
+   "ms": 1358.7,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.55,
+    "theta_max": 54.93
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 1358.7,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_570.jpg",
+   "group": "M1",
+   "ms": 841.9,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.65,
+    "theta_max": 53.44
+   },
+   "calibration": {
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "theta_min": 151.75,
+    "theta_max": 53.25,
+    "direction": "cw"
+   },
+   "err": 0.0118,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "angle_min": 151.75,
+    "angle_max": 53.25,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "Па",
+    "gauge_type": "draft",
+    "current_reading": 0.015214870857721899,
+    "confidence": 0.686,
+    "inliers_count": 4,
+    "processing_ms": 841.9,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": -0.0,
+    "max_val": 0.1,
+    "units": "Па"
+   }
+  },
+  {
+   "file": "voc_new_593.jpg",
+   "group": "M1",
+   "ms": 983.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.29,
+    "theta_max": 47.73
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 149.75,
+    "theta_max": 48.0,
+    "direction": "cw"
+   },
+   "err": 0.025,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 149.75,
+    "angle_max": 48.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.013413768232325117,
+    "confidence": 0.792,
+    "inliers_count": 6,
+    "processing_ms": 983.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_596.jpg",
+   "group": "M1",
+   "ms": 552.2,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.15,
+    "theta_max": 50.84
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 552.2,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_607.jpg",
+   "group": "M1",
+   "ms": 495.0,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.31,
+    "theta_max": 41.51
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 495.0,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_610.jpg",
+   "group": "M1",
+   "ms": 991.7,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 137.44,
+    "theta_max": 36.17
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 991.7,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_611.jpg",
+   "group": "M1",
+   "ms": 949.7,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.73,
+    "theta_max": 42.45
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 949.7,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104257.jpg",
+   "group": "M1",
+   "ms": 584.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.58,
+    "theta_max": 50.19
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 142.25,
+    "theta_max": 50.0,
+    "direction": "cw"
+   },
+   "err": 0.0311,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 142.25,
+    "angle_max": 50.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.03168830922786206,
+    "confidence": 0.746,
+    "inliers_count": 5,
+    "processing_ms": 584.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104407.jpg",
+   "group": "M1",
+   "ms": 507.4,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 156.11,
+    "theta_max": 57.66
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 507.4,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104412.jpg",
+   "group": "M1",
+   "ms": 523.4,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 154.7,
+    "theta_max": 53.49
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 523.4,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104427.jpg",
+   "group": "M1",
+   "ms": 445.3,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.9,
+    "theta_max": 50.53
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 445.3,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104428.jpg",
+   "group": "M1",
+   "ms": 1220.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.65,
+    "theta_max": 52.45
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 153.0,
+    "theta_max": 52.0,
+    "direction": "cw"
+   },
+   "err": 0.0245,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 153.0,
+    "angle_max": 52.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.032243701263669766,
+    "confidence": 0.705,
+    "inliers_count": 4,
+    "processing_ms": 1220.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104441.jpg",
+   "group": "M1",
+   "ms": 1203.8,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.59,
+    "theta_max": 53.16
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 1203.8,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104533.jpg",
+   "group": "M1",
+   "ms": 273.9,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.91,
+    "theta_max": 51.22
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 273.9,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104536.jpg",
+   "group": "M1",
+   "ms": 427.3,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.61,
+    "theta_max": 48.42
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 427.3,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104537.jpg",
+   "group": "M1",
+   "ms": 444.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.3,
+    "theta_max": 51.67
+   },
+   "calibration": {
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "theta_min": 154.25,
+    "theta_max": 51.5,
+    "direction": "cw"
+   },
+   "err": 0.0231,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": -0.0,
+    "v_max": 0.1,
+    "angle_min": 154.25,
+    "angle_max": 51.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.012825521156832246,
+    "confidence": 0.694,
+    "inliers_count": 4,
+    "processing_ms": 444.0,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": -0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104538.jpg",
+   "group": "M1",
+   "ms": 340.5,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.57,
+    "theta_max": 46.89
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 340.5,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104752.jpg",
+   "group": "M1",
+   "ms": 511.1,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.82,
+    "theta_max": 49.19
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 511.1,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104841.jpg",
+   "group": "M1",
+   "ms": 512.4,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 162.06,
+    "theta_max": 61.83
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 512.4,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104842.jpg",
+   "group": "M1",
+   "ms": 977.4,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 156.6,
+    "theta_max": 57.61
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 977.4,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104846.jpg",
+   "group": "M1",
+   "ms": 522.5,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 139.72,
+    "theta_max": 33.53
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 522.5,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104855.jpg",
+   "group": "M1",
+   "ms": 391.3,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.71,
+    "theta_max": 48.64
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 391.3,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712104938.jpg",
+   "group": "M1",
+   "ms": 623.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 159.84,
+    "theta_max": 61.2
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 623.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105014.jpg",
+   "group": "M1",
+   "ms": 464.5,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.11,
+    "theta_max": 52.01
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 464.5,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105100.jpg",
+   "group": "M1",
+   "ms": 363.0,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 159.35,
+    "theta_max": 60.14
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 363.0,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105149.jpg",
+   "group": "M1",
+   "ms": 412.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.98,
+    "theta_max": 53.52
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 159.25,
+    "theta_max": 53.5,
+    "direction": "cw"
+   },
+   "err": 0.0247,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 159.25,
+    "angle_max": 53.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.07700344271479856,
+    "confidence": 0.704,
+    "inliers_count": 4,
+    "processing_ms": 412.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105150.jpg",
+   "group": "M1",
+   "ms": 734.8,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 151.88,
+    "theta_max": 54.85
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 734.8,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105154.jpg",
+   "group": "M1",
+   "ms": 570.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.73,
+    "theta_max": 50.87
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 153.5,
+    "theta_max": 50.5,
+    "direction": "cw"
+   },
+   "err": 0.0225,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 153.5,
+    "angle_max": 50.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.0777407956085202,
+    "confidence": 0.706,
+    "inliers_count": 4,
+    "processing_ms": 570.2,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105155.jpg",
+   "group": "M1",
+   "ms": 286.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.58,
+    "theta_max": 50.82
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 152.75,
+    "theta_max": 50.75,
+    "direction": "cw"
+   },
+   "err": 0.0239,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 152.75,
+    "angle_max": 50.75,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.07943484294105983,
+    "confidence": 0.7,
+    "inliers_count": 4,
+    "processing_ms": 286.2,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105159.jpg",
+   "group": "M1",
+   "ms": 589.0,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.27,
+    "theta_max": 49.78
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 589.0,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105229.jpg",
+   "group": "M1",
+   "ms": 416.7,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 151.86,
+    "theta_max": 49.89
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 416.7,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105231.jpg",
+   "group": "M1",
+   "ms": 327.8,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.14,
+    "theta_max": 48.53
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 327.8,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105234.jpg",
+   "group": "M1",
+   "ms": 426.2,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.31,
+    "theta_max": 45.24
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 426.2,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105235.jpg",
+   "group": "M1",
+   "ms": 233.6,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.7,
+    "theta_max": 47.68
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 233.6,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105236.jpg",
+   "group": "M1",
+   "ms": 314.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.87,
+    "theta_max": 47.97
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 139.25,
+    "theta_max": 47.5,
+    "direction": "cw"
+   },
+   "err": 0.0247,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 139.25,
+    "angle_max": 47.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.08525605188061397,
+    "confidence": 0.745,
+    "inliers_count": 5,
+    "processing_ms": 314.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105237.jpg",
+   "group": "M1",
+   "ms": 778.5,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.29,
+    "theta_max": 51.05
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 778.5,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105245.jpg",
+   "group": "M1",
+   "ms": 421.4,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.99,
+    "theta_max": 48.15
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 421.4,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105246.jpg",
+   "group": "M1",
+   "ms": 388.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.22,
+    "theta_max": 47.79
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 149.25,
+    "theta_max": 32.75,
+    "direction": "cw"
+   },
+   "err": 0.0618,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 149.25,
+    "angle_max": 32.75,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.0904224955537996,
+    "confidence": 0.697,
+    "inliers_count": 4,
+    "processing_ms": 388.7,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105254.jpg",
+   "group": "M1",
+   "ms": 475.7,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 137.79,
+    "theta_max": 39.4
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 475.7,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105324.jpg",
+   "group": "M1",
+   "ms": 493.0,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 154.93,
+    "theta_max": 54.19
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 493.0,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105325.jpg",
+   "group": "M1",
+   "ms": 371.5,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.3,
+    "theta_max": 51.45
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 371.5,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105326.jpg",
+   "group": "M1",
+   "ms": 457.6,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.71,
+    "theta_max": 50.09
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 457.6,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105327.jpg",
+   "group": "M1",
+   "ms": 281.3,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.66,
+    "theta_max": 49.19
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 281.3,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105434.jpg",
+   "group": "M1",
+   "ms": 1082.4,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 161.12,
+    "theta_max": 60.41
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 1082.4,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105435.jpg",
+   "group": "M1",
+   "ms": 267.3,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 156.17,
+    "theta_max": 55.41
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 267.3,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105436.jpg",
+   "group": "M1",
+   "ms": 343.4,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.78,
+    "theta_max": 50.45
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 343.4,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105437.jpg",
+   "group": "M1",
+   "ms": 565.2,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.03,
+    "theta_max": 48.14
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 565.2,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105438.jpg",
+   "group": "M1",
+   "ms": 785.5,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.69,
+    "theta_max": 45.93
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 785.5,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105439.jpg",
+   "group": "M1",
+   "ms": 351.0,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.64,
+    "theta_max": 44.15
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 351.0,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105440.jpg",
+   "group": "M1",
+   "ms": 910.4,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.48,
+    "theta_max": 45.12
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 910.4,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143222.jpg",
+   "group": "M1",
+   "ms": 992.9,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 137.6,
+    "theta_max": 61.53
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 992.9,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143223.jpg",
+   "group": "M1",
+   "ms": 351.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 158.03,
+    "theta_max": 62.88
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.12,
+    "theta_min": 164.0,
+    "theta_max": 113.125,
+    "direction": "cw"
+   },
+   "err": 0.0232,
+   "limits_ok": false,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.12,
+    "angle_min": 164.0,
+    "angle_max": 113.125,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.024460579228604496,
+    "confidence": 0.733,
+    "inliers_count": 5,
+    "processing_ms": 351.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.12,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143232.jpg",
+   "group": "M1",
+   "ms": 508.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 153.23,
+    "theta_max": 51.09
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 159.75,
+    "theta_max": 51.5,
+    "direction": "cw"
+   },
+   "err": 0.0259,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 159.75,
+    "angle_max": 51.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.015376177636877868,
+    "confidence": 0.769,
+    "inliers_count": 5,
+    "processing_ms": 508.7,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143235.jpg",
+   "group": "M1",
+   "ms": 486.6,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.28,
+    "theta_max": 51.33
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 486.6,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143259.jpg",
+   "group": "M1",
+   "ms": 547.9,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.34,
+    "theta_max": 46.05
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 547.9,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143300.jpg",
+   "group": "M1",
+   "ms": 547.8,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 146.86,
+    "theta_max": 41.95
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 547.8,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143301.jpg",
+   "group": "M1",
+   "ms": 530.0,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 136.73,
+    "theta_max": 68.56
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 530.0,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143311.jpg",
+   "group": "M1",
+   "ms": 331.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.25,
+    "theta_max": 45.51
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 155.75,
+    "theta_max": 46.0,
+    "direction": "cw"
+   },
+   "err": 0.026,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 155.75,
+    "angle_max": 46.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.03155653250258263,
+    "confidence": 0.747,
+    "inliers_count": 5,
+    "processing_ms": 331.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143338.jpg",
+   "group": "M1",
+   "ms": 674.2,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 168.93,
+    "theta_max": 70.39
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 674.2,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143340.jpg",
+   "group": "M1",
+   "ms": 514.2,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 162.78,
+    "theta_max": 63.65
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 514.2,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143425.jpg",
+   "group": "M1",
+   "ms": 361.0,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 160.3,
+    "theta_max": 61.77
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 361.0,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143426.jpg",
+   "group": "M1",
+   "ms": 263.0,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 158.39,
+    "theta_max": 58.9
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 263.0,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143429.jpg",
+   "group": "M1",
+   "ms": 281.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 160.54,
+    "theta_max": 63.59
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 160.75,
+    "theta_max": 63.0,
+    "direction": "cw"
+   },
+   "err": 0.0022,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 160.75,
+    "angle_max": 63.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "Па",
+    "gauge_type": "draft",
+    "current_reading": 0.014877275760803794,
+    "confidence": 0.735,
+    "inliers_count": 5,
+    "processing_ms": 281.7,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "Па"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143430.jpg",
+   "group": "M1",
+   "ms": 366.0,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 151.21,
+    "theta_max": 53.51
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 366.0,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143442.jpg",
+   "group": "M1",
+   "ms": 263.9,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 151.21,
+    "theta_max": 53.4
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 263.9,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143529.jpg",
+   "group": "M1",
+   "ms": 269.0,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 162.94,
+    "theta_max": 65.15
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 269.0,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143530.jpg",
+   "group": "M1",
+   "ms": 498.4,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.86,
+    "theta_max": 52.37
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 145.375,
+    "theta_max": 51.5,
+    "direction": "cw"
+   },
+   "err": 0.0168,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 145.375,
+    "angle_max": 51.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.017325682647087143,
+    "confidence": 0.707,
+    "inliers_count": 5,
+    "processing_ms": 498.4,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143531.jpg",
+   "group": "M1",
+   "ms": 226.8,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.61,
+    "theta_max": 50.74
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 226.8,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143641.jpg",
+   "group": "M1",
+   "ms": 636.2,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.15,
+    "theta_max": 49.36
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 636.2,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143701.jpg",
+   "group": "M1",
+   "ms": 470.6,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.11,
+    "theta_max": 45.65
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 470.6,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143703.jpg",
+   "group": "M1",
+   "ms": 434.1,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.07,
+    "theta_max": 48.65
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 434.1,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143705.jpg",
+   "group": "M1",
+   "ms": 471.1,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.19,
+    "theta_max": 47.3
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 471.1,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143823.jpg",
+   "group": "M1",
+   "ms": 636.5,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 156.68,
+    "theta_max": 59.04
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 636.5,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143824.jpg",
+   "group": "M1",
+   "ms": 369.6,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.42,
+    "theta_max": 54.9
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 369.6,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143913.jpg",
+   "group": "M1",
+   "ms": 379.6,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 152.51,
+    "theta_max": 52.99
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 159.0,
+    "theta_max": 52.75,
+    "direction": "cw"
+   },
+   "err": 0.0256,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 159.0,
+    "angle_max": 52.75,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.05975805762937331,
+    "confidence": 0.753,
+    "inliers_count": 5,
+    "processing_ms": 379.6,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143914.jpg",
+   "group": "M1",
+   "ms": 407.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 150.36,
+    "theta_max": 52.66
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 156.75,
+    "theta_max": 52.75,
+    "direction": "cw"
+   },
+   "err": 0.025,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 156.75,
+    "angle_max": 52.75,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.06037519458074965,
+    "confidence": 0.774,
+    "inliers_count": 5,
+    "processing_ms": 407.2,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713143915.jpg",
+   "group": "M1",
+   "ms": 401.3,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.09,
+    "theta_max": 49.09
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.12,
+    "theta_min": 155.5,
+    "theta_max": 101.0,
+    "direction": "cw"
+   },
+   "err": 0.0252,
+   "limits_ok": false,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.12,
+    "angle_min": 155.5,
+    "angle_max": 101.0,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.761,
+    "inliers_count": 5,
+    "processing_ms": 401.3,
+    "warnings": [
+     "Стрелка не распознана уверенно.",
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.12,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144130.jpg",
+   "group": "M1",
+   "ms": 527.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 130.57,
+    "theta_max": 58.76
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 6,
+    "processing_ms": 527.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144203.jpg",
+   "group": "M1",
+   "ms": 528.2,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 158.67,
+    "theta_max": 60.01
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 528.2,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144204.jpg",
+   "group": "M1",
+   "ms": 829.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 151.94,
+    "theta_max": 56.57
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 158.25,
+    "theta_max": 56.5,
+    "direction": "cw"
+   },
+   "err": 0.0244,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 158.25,
+    "angle_max": 56.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": null,
+    "confidence": 0.677,
+    "inliers_count": 4,
+    "processing_ms": 829.0,
+    "warnings": [
+     "Стрелка не распознана уверенно."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144207.jpg",
+   "group": "M1",
+   "ms": 227.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 148.93,
+    "theta_max": 54.44
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 227.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144242.jpg",
+   "group": "M1",
+   "ms": 832.9,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 156.59,
+    "theta_max": 53.75
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 832.9,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144245.jpg",
+   "group": "M1",
+   "ms": 736.1,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 122.0,
+    "theta_max": 52.73
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 736.1,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144326.jpg",
+   "group": "M1",
+   "ms": 227.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 145.29,
+    "theta_max": 47.76
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 227.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144406.jpg",
+   "group": "M1",
+   "ms": 512.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 139.36,
+    "theta_max": 62.25
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 512.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144424.jpg",
+   "group": "M1",
+   "ms": 491.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 158.01,
+    "theta_max": 56.59
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "theta_min": 161.0,
+    "theta_max": 37.75,
+    "direction": "cw"
+   },
+   "err": 0.0796,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "angle_min": 161.0,
+    "angle_max": 37.75,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.09984789857121525,
+    "confidence": 0.684,
+    "inliers_count": 4,
+    "processing_ms": 491.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.1,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240713144546.jpg",
+   "group": "M1",
+   "ms": 532.9,
+   "reason": "ambiguous",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 149.18,
+    "theta_max": 47.67
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 532.9,
+    "warnings": [],
+    "reasons": [
+     "На шкале несколько возможных диапазонов или единиц."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_14.png",
+   "group": "MB:pressure_gauge_14",
+   "ms": 489.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 86.38,
+    "theta_max": 356.46
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "theta_min": 87.0,
+    "theta_max": 356.25,
+    "direction": "cw"
+   },
+   "err": 0.0023,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "angle_min": 87.0,
+    "angle_max": 356.25,
+    "clockwise": true,
+    "step": 0.1,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 8.438150133539992,
+    "confidence": 0.99,
+    "inliers_count": 10,
+    "processing_ms": 489.0,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 10.0,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_21.png",
+   "group": "MB:pressure_gauge_21",
+   "ms": 232.0,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 60.0,
+    "direction": "cw",
+    "theta_min": 131.37,
+    "theta_max": 45.31
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 60.0,
+    "theta_min": 131.625,
+    "theta_max": 45.5,
+    "direction": "cw"
+   },
+   "err": 0.0009,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 60.0,
+    "angle_min": 131.625,
+    "angle_max": 45.5,
+    "clockwise": true,
+    "step": 1.0,
+    "unit": "psi",
+    "gauge_type": "pressure",
+    "current_reading": 50.398887933725966,
+    "confidence": 0.895,
+    "inliers_count": 7,
+    "processing_ms": 232.0,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 60.0,
+    "units": "psi"
+   }
+  },
+  {
+   "file": "pressure_gauge_27.png",
+   "group": "MB:pressure_gauge_27",
+   "ms": 289.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 120.0,
+    "direction": "cw",
+    "theta_min": 136.22,
+    "theta_max": 38.71
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 120.0,
+    "theta_min": 139.0,
+    "theta_max": 38.25,
+    "direction": "cw"
+   },
+   "err": 0.0107,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 120.0,
+    "angle_min": 139.0,
+    "angle_max": 38.25,
+    "clockwise": true,
+    "step": 2.0,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 50.91878050185268,
+    "confidence": 0.822,
+    "inliers_count": 5,
+    "processing_ms": 289.2,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 120.0,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_44.png",
+   "group": "MB:pressure_gauge_44",
+   "ms": 877.7,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.5,
+    "direction": "cw",
+    "theta_min": 133.34,
+    "theta_max": 44.72
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 877.7,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_55.png",
+   "group": "MB:pressure_gauge_55",
+   "ms": 472.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.0,
+    "direction": "cw",
+    "theta_min": 135.86,
+    "theta_max": 43.7
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.0,
+    "theta_min": 139.25,
+    "theta_max": 50.75,
+    "direction": "cw"
+   },
+   "err": 0.026,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.0,
+    "angle_min": 139.25,
+    "angle_max": 50.75,
+    "clockwise": true,
+    "step": 0.02,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.3498694909674872,
+    "confidence": 0.828,
+    "inliers_count": 5,
+    "processing_ms": 472.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.0,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "pressure_gauge_57.png",
+   "group": "MB:pressure_gauge_57",
+   "ms": 519.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.6,
+    "direction": "cw",
+    "theta_min": 140.16,
+    "theta_max": 49.21
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.6,
+    "theta_min": 140.75,
+    "theta_max": 49.5,
+    "direction": "cw"
+   },
+   "err": 0.0022,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.6,
+    "angle_min": 140.75,
+    "angle_max": 49.5,
+    "clockwise": true,
+    "step": 0.01,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.24520672400921723,
+    "confidence": 0.924,
+    "inliers_count": 7,
+    "processing_ms": 519.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_028.jpg",
+   "group": "M6",
+   "ms": 503.4,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 131.58,
+    "theta_max": 35.8
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 503.4,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_046.jpg",
+   "group": "M4",
+   "ms": 758.9,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 145.12,
+    "theta_max": 53.46
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 147.0,
+    "theta_max": 53.5,
+    "direction": "cw"
+   },
+   "err": 0.007,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 147.0,
+    "angle_max": 53.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": 0.5927917258257484,
+    "confidence": 0.793,
+    "inliers_count": 5,
+    "processing_ms": 758.9,
+    "warnings": [
+     "Единица измерения не подтверждена. Проверьте её вручную."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_050.jpg",
+   "group": "M4",
+   "ms": 578.0,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 131.88,
+    "theta_max": 42.19
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 578.0,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_066.jpg",
+   "group": "M4",
+   "ms": 506.3,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 146.96,
+    "theta_max": 55.5
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 149.25,
+    "theta_max": 55.25,
+    "direction": "cw"
+   },
+   "err": 0.0086,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 149.25,
+    "angle_max": 55.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5754782331072946,
+    "confidence": 0.79,
+    "inliers_count": 5,
+    "processing_ms": 506.3,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_071.jpg",
+   "group": "M4",
+   "ms": 905.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 142.51,
+    "theta_max": 51.74
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 147.25,
+    "theta_max": 51.75,
+    "direction": "cw"
+   },
+   "err": 0.0179,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 147.25,
+    "angle_max": 51.75,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6030991778029676,
+    "confidence": 0.826,
+    "inliers_count": 5,
+    "processing_ms": 905.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_076.jpg",
+   "group": "M4",
+   "ms": 924.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 133.6,
+    "theta_max": 43.65
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 135.25,
+    "theta_max": 44.25,
+    "direction": "cw"
+   },
+   "err": 0.0061,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 135.25,
+    "angle_max": 44.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5982184389537768,
+    "confidence": 0.776,
+    "inliers_count": 4,
+    "processing_ms": 924.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_078.jpg",
+   "group": "M6",
+   "ms": 549.2,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 129.22,
+    "theta_max": 34.3
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 549.2,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_079.jpg",
+   "group": "M4",
+   "ms": 707.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 130.04,
+    "theta_max": 40.56
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 131.75,
+    "theta_max": 40.75,
+    "direction": "cw"
+   },
+   "err": 0.0064,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 131.75,
+    "angle_max": 40.75,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5951427179633674,
+    "confidence": 0.775,
+    "inliers_count": 5,
+    "processing_ms": 707.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_093.jpg",
+   "group": "M6",
+   "ms": 1117.1,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 145.16,
+    "theta_max": 49.0
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 1117.1,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_098.jpg",
+   "group": "M4",
+   "ms": 1137.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 137.65,
+    "theta_max": 49.24
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 139.75,
+    "theta_max": 49.25,
+    "direction": "cw"
+   },
+   "err": 0.0078,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 139.75,
+    "angle_max": 49.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5561883774642191,
+    "confidence": 0.78,
+    "inliers_count": 4,
+    "processing_ms": 1137.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_115.jpg",
+   "group": "M4",
+   "ms": 737.6,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 132.75,
+    "theta_max": 47.9
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 136.75,
+    "theta_max": 47.75,
+    "direction": "cw"
+   },
+   "err": 0.0147,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 136.75,
+    "angle_max": 47.75,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.560522405929862,
+    "confidence": 0.788,
+    "inliers_count": 4,
+    "processing_ms": 737.6,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_118.jpg",
+   "group": "M6",
+   "ms": 574.4,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 142.98,
+    "theta_max": 46.39
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 574.4,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_124.jpg",
+   "group": "M4",
+   "ms": 7.0,
+   "reason": "unreadable",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 135.32,
+    "theta_max": 47.49
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 7.0,
+    "warnings": [],
+    "reasons": [
+     "Низкий контраст или нерезкое изображение."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_126.jpg",
+   "group": "M4",
+   "ms": 915.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 139.63,
+    "theta_max": 49.41
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 141.75,
+    "theta_max": 49.25,
+    "direction": "cw"
+   },
+   "err": 0.0079,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 141.75,
+    "angle_max": 49.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.593534272194426,
+    "confidence": 0.793,
+    "inliers_count": 5,
+    "processing_ms": 915.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_129.jpg",
+   "group": "M4",
+   "ms": 779.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 141.46,
+    "theta_max": 51.29
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 145.75,
+    "theta_max": 51.5,
+    "direction": "cw"
+   },
+   "err": 0.0161,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 145.75,
+    "angle_max": 51.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6133504784316287,
+    "confidence": 0.809,
+    "inliers_count": 5,
+    "processing_ms": 779.8,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_157.jpg",
+   "group": "M4",
+   "ms": 884.7,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 42.98,
+    "theta_max": 313.33
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 884.7,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_171.jpg",
+   "group": "M6",
+   "ms": 612.3,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 135.72,
+    "theta_max": 38.5
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 612.3,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_174.jpg",
+   "group": "M4",
+   "ms": 683.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 134.71,
+    "theta_max": 46.12
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 683.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_180.jpg",
+   "group": "M4",
+   "ms": 5.6,
+   "reason": "unreadable",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 146.34,
+    "theta_max": 53.66
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 5.6,
+    "warnings": [],
+    "reasons": [
+     "Низкий контраст или нерезкое изображение."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_186.jpg",
+   "group": "M4",
+   "ms": 516.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 131.72,
+    "theta_max": 45.09
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 136.5,
+    "theta_max": 45.25,
+    "direction": "cw"
+   },
+   "err": 0.0178,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 136.5,
+    "angle_max": 45.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6063205675437815,
+    "confidence": 0.789,
+    "inliers_count": 5,
+    "processing_ms": 516.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_209.jpg",
+   "group": "M6",
+   "ms": 583.1,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 135.62,
+    "theta_max": 41.6
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 6,
+    "processing_ms": 583.1,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_214.jpg",
+   "group": "M4",
+   "ms": 396.4,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 233.95,
+    "theta_max": 142.09
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 396.4,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_216.jpg",
+   "group": "M4",
+   "ms": 524.4,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 147.78,
+    "theta_max": 58.98
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 150.25,
+    "theta_max": 59.25,
+    "direction": "cw"
+   },
+   "err": 0.0092,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 150.25,
+    "angle_max": 59.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6083702433677594,
+    "confidence": 0.806,
+    "inliers_count": 5,
+    "processing_ms": 524.4,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_235.jpg",
+   "group": "M4",
+   "ms": 1172.4,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 143.21,
+    "theta_max": 56.7
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 147.5,
+    "theta_max": 56.5,
+    "direction": "cw"
+   },
+   "err": 0.016,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 147.5,
+    "angle_max": 56.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5604235258963665,
+    "confidence": 0.773,
+    "inliers_count": 5,
+    "processing_ms": 1172.4,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_242.jpg",
+   "group": "M4",
+   "ms": 878.1,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 62.15,
+    "theta_max": 329.42
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 878.1,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_264.jpg",
+   "group": "M6",
+   "ms": 731.1,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 143.58,
+    "theta_max": 49.55
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "theta_min": 144.0,
+    "theta_max": 49.5,
+    "direction": "cw"
+   },
+   "err": 0.0016,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "angle_min": 144.0,
+    "angle_max": 49.5,
+    "clockwise": true,
+    "step": 0.2,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 2.7056190164080354,
+    "confidence": 0.768,
+    "inliers_count": 5,
+    "processing_ms": 731.1,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 10.0,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_267.jpg",
+   "group": "M6",
+   "ms": 814.7,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 133.64,
+    "theta_max": 37.52
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 814.7,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_294.jpg",
+   "group": "M4",
+   "ms": 520.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 125.19,
+    "theta_max": 33.14
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 127.0,
+    "theta_max": 33.0,
+    "direction": "cw"
+   },
+   "err": 0.0068,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 127.0,
+    "angle_max": 33.0,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5805665782797551,
+    "confidence": 0.809,
+    "inliers_count": 5,
+    "processing_ms": 520.8,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_305.jpg",
+   "group": "M4",
+   "ms": 1041.3,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 138.93,
+    "theta_max": 48.26
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 133.75,
+    "theta_max": 48.75,
+    "direction": "cw"
+   },
+   "err": 0.0189,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 133.75,
+    "angle_max": 48.75,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.607119798369754,
+    "confidence": 0.766,
+    "inliers_count": 4,
+    "processing_ms": 1041.3,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_308.jpg",
+   "group": "M4",
+   "ms": 1190.6,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 145.24,
+    "theta_max": 56.52
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 149.75,
+    "theta_max": 56.75,
+    "direction": "cw"
+   },
+   "err": 0.0169,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 149.75,
+    "angle_max": 56.75,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6107111638893151,
+    "confidence": 0.78,
+    "inliers_count": 4,
+    "processing_ms": 1190.6,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_315.jpg",
+   "group": "M4",
+   "ms": 870.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 142.5,
+    "theta_max": 55.37
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 146.25,
+    "theta_max": 55.25,
+    "direction": "cw"
+   },
+   "err": 0.0139,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 146.25,
+    "angle_max": 55.25,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.60884276084738,
+    "confidence": 0.777,
+    "inliers_count": 4,
+    "processing_ms": 870.8,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_321.jpg",
+   "group": "M6",
+   "ms": 647.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 143.46,
+    "theta_max": 46.34
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "theta_min": 143.75,
+    "theta_max": 46.5,
+    "direction": "cw"
+   },
+   "err": 0.0011,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "angle_min": 143.75,
+    "angle_max": 46.5,
+    "clockwise": true,
+    "step": 0.2,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 2.7863369220601957,
+    "confidence": 0.754,
+    "inliers_count": 4,
+    "processing_ms": 647.2,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 10.0,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_324.jpg",
+   "group": "M4",
+   "ms": 1081.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 135.93,
+    "theta_max": 48.03
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 140.0,
+    "theta_max": 48.0,
+    "direction": "cw"
+   },
+   "err": 0.0152,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 140.0,
+    "angle_max": 48.0,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5957771365877154,
+    "confidence": 0.795,
+    "inliers_count": 5,
+    "processing_ms": 1081.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_342.jpg",
+   "group": "M4",
+   "ms": 613.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 135.72,
+    "theta_max": 39.73
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 137.75,
+    "theta_max": 40.0,
+    "direction": "cw"
+   },
+   "err": 0.0077,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 137.75,
+    "angle_max": 40.0,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6075974222940727,
+    "confidence": 0.83,
+    "inliers_count": 5,
+    "processing_ms": 613.2,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_350.jpg",
+   "group": "M4",
+   "ms": 609.5,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 129.97,
+    "theta_max": 37.95
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 131.5,
+    "theta_max": 38.0,
+    "direction": "cw"
+   },
+   "err": 0.0057,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 131.5,
+    "angle_max": 38.0,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.5878499707271542,
+    "confidence": 0.786,
+    "inliers_count": 5,
+    "processing_ms": 609.5,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_352.jpg",
+   "group": "M4",
+   "ms": 565.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 136.43,
+    "theta_max": 40.16
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 138.75,
+    "theta_max": 40.5,
+    "direction": "cw"
+   },
+   "err": 0.0089,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 138.75,
+    "angle_max": 40.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": null,
+    "confidence": 0.777,
+    "inliers_count": 4,
+    "processing_ms": 565.7,
+    "warnings": [
+     "Стрелка не распознана уверенно."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_364.jpg",
+   "group": "M6",
+   "ms": 904.7,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 131.22,
+    "theta_max": 38.41
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 904.7,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_372.jpg",
+   "group": "M6",
+   "ms": 460.3,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "direction": "cw",
+    "theta_min": 136.54,
+    "theta_max": 42.21
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "theta_min": 136.0,
+    "theta_max": 42.25,
+    "direction": "cw"
+   },
+   "err": 0.002,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 10.0,
+    "angle_min": 136.0,
+    "angle_max": 42.25,
+    "clockwise": true,
+    "step": 0.2,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 2.8135457013796374,
+    "confidence": 0.741,
+    "inliers_count": 4,
+    "processing_ms": 460.3,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 10.0,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_374.jpg",
+   "group": "M4",
+   "ms": 7.2,
+   "reason": "unreadable",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 138.15,
+    "theta_max": 45.88
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 7.2,
+    "warnings": [],
+    "reasons": [
+     "Низкий контраст или нерезкое изображение."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_382.jpg",
+   "group": "M4",
+   "ms": 889.8,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 139.37,
+    "theta_max": 46.02
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 141.25,
+    "theta_max": 46.5,
+    "direction": "cw"
+   },
+   "err": 0.0071,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 141.25,
+    "angle_max": 46.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6000227067991092,
+    "confidence": 0.783,
+    "inliers_count": 4,
+    "processing_ms": 889.8,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_390.jpg",
+   "group": "M4",
+   "ms": 673.4,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 136.17,
+    "theta_max": 49.97
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 140.25,
+    "theta_max": 49.5,
+    "direction": "cw"
+   },
+   "err": 0.0152,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 140.25,
+    "angle_max": 49.5,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.6067628317780848,
+    "confidence": 0.805,
+    "inliers_count": 5,
+    "processing_ms": 673.4,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_477.jpg",
+   "group": "M1",
+   "ms": 400.7,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 144.35,
+    "theta_max": 45.75
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 0.12,
+    "theta_min": 144.5,
+    "theta_max": 97.5,
+    "direction": "cw"
+   },
+   "err": 0.0016,
+   "limits_ok": false,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 0.12,
+    "angle_min": 144.5,
+    "angle_max": 97.5,
+    "clockwise": true,
+    "step": 0.005,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": 0.0226477870327002,
+    "confidence": 0.756,
+    "inliers_count": 5,
+    "processing_ms": 400.7,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 0.12,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "voc_new_489.jpg",
+   "group": "M1",
+   "ms": 412.9,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 154.35,
+    "theta_max": 56.13
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 4,
+    "processing_ms": 412.9,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105256.jpg",
+   "group": "M1",
+   "ms": 244.2,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 143.21,
+    "theta_max": 39.89
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 244.2,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_roi_image_0_20240712105442.jpg",
+   "group": "M1",
+   "ms": 371.6,
+   "reason": "endpoints",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 0.1,
+    "direction": "cw",
+    "theta_min": 147.04,
+    "theta_max": 47.04
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 371.6,
+    "warnings": [],
+    "reasons": [
+     "Крайние деления не подтверждают пределы шкалы."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "pressure_gauge_18.png",
+   "group": "MB:pressure_gauge_18",
+   "ms": 332.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 200.0,
+    "direction": "cw",
+    "theta_min": 181.15,
+    "theta_max": 78.81
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 200.0,
+    "theta_min": 182.0,
+    "theta_max": 78.5,
+    "direction": "cw"
+   },
+   "err": 0.0033,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 200.0,
+    "angle_min": 182.0,
+    "angle_max": 78.5,
+    "clockwise": true,
+    "step": 4.0,
+    "unit": "psi",
+    "gauge_type": "pressure",
+    "current_reading": 65.22493412520117,
+    "confidence": 0.938,
+    "inliers_count": 8,
+    "processing_ms": 332.2,
+    "warnings": [],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 200.0,
+    "units": "psi"
+   }
+  },
+  {
+   "file": "pressure_gauge_88.png",
+   "group": "MB:pressure_gauge_88",
+   "ms": 702.7,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": -5.0,
+    "v_max": 5.0,
+    "direction": "cw",
+    "theta_min": 238.95,
+    "theta_max": 307.71
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 702.7,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_134.jpg",
+   "group": "M4",
+   "ms": 925.6,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 44.61,
+    "theta_max": 313.94
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 925.6,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voc_new_338.jpg",
+   "group": "M4",
+   "ms": 619.2,
+   "reason": null,
+   "ok": true,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "direction": "cw",
+    "theta_min": 132.82,
+    "theta_max": 42.41
+   },
+   "calibration": {
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "theta_min": 134.75,
+    "theta_max": 43.0,
+    "direction": "cw"
+   },
+   "err": 0.0072,
+   "limits_ok": true,
+   "response": {
+    "status": "PROPOSED",
+    "v_min": 0.0,
+    "v_max": 1.6,
+    "angle_min": 134.75,
+    "angle_max": 43.0,
+    "clockwise": true,
+    "step": 0.05,
+    "unit": "МПа",
+    "gauge_type": "pressure",
+    "current_reading": null,
+    "confidence": 0.782,
+    "inliers_count": 5,
+    "processing_ms": 619.2,
+    "warnings": [
+     "Стрелка не распознана уверенно."
+    ],
+    "reasons": [],
+    "backend": "rapidocr",
+    "min_val": 0.0,
+    "max_val": 1.6,
+    "units": "МПа"
+   }
+  },
+  {
+   "file": "sphygmomanometer_5.png",
+   "group": "MB:sphygmomanometer_5",
+   "ms": 596.0,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 20.0,
+    "v_max": 300.0,
+    "direction": "cw",
+    "theta_min": 120.19,
+    "theta_max": 76.32
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 15,
+    "processing_ms": 596.0,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "sphygmomanometer_11.png",
+   "group": "MB:sphygmomanometer_11",
+   "ms": 5.6,
+   "reason": "unreadable",
+   "ok": false,
+   "reference": {
+    "v_min": 20.0,
+    "v_max": 300.0,
+    "direction": "cw",
+    "theta_min": 137.75,
+    "theta_max": 88.4
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 5.6,
+    "warnings": [],
+    "reasons": [
+     "Низкий контраст или нерезкое изображение."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "sphygmomanometer_15.png",
+   "group": "MB:sphygmomanometer_15",
+   "ms": 824.5,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 300.0,
+    "direction": "cw",
+    "theta_min": 109.45,
+    "theta_max": 90.64
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 824.5,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "sphygmomanometer_4.png",
+   "group": "MB:sphygmomanometer_4",
+   "ms": 604.5,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 20.0,
+    "v_max": 300.0,
+    "direction": "cw",
+    "theta_min": 145.58,
+    "theta_max": 99.75
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 13,
+    "processing_ms": 604.5,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "tachometer_54.png",
+   "group": "MB:tachometer_54",
+   "ms": 433.7,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 7.0,
+    "direction": "cw",
+    "theta_min": 88.1,
+    "theta_max": 299.39
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 433.7,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "tachometer_16.png",
+   "group": "MB:tachometer_16",
+   "ms": 212.5,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 8000.0,
+    "direction": "cw",
+    "theta_min": 144.36,
+    "theta_max": 38.62
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 8,
+    "processing_ms": 212.5,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "tachometer_4.png",
+   "group": "MB:tachometer_4",
+   "ms": 456.0,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 8000.0,
+    "direction": "cw",
+    "theta_min": 146.62,
+    "theta_max": 31.59
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 5,
+    "processing_ms": 456.0,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "tachometer_64.png",
+   "group": "MB:tachometer_64",
+   "ms": 366.1,
+   "reason": "bad_fit",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 8000.0,
+    "direction": "cw",
+    "theta_min": 146.65,
+    "theta_max": 29.44
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 8,
+    "processing_ms": 366.1,
+    "warnings": [],
+    "reasons": [
+     "Значения не согласуются с углами и шагом делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "tachometer_67.png",
+   "group": "MB:tachometer_67",
+   "ms": 386.4,
+   "reason": "few_labels",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 8000.0,
+    "direction": "cw",
+    "theta_min": 133.11,
+    "theta_max": 45.15
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 386.4,
+    "warnings": [],
+    "reasons": [
+     "Недостаточно согласованных чисел на одном кольце."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  },
+  {
+   "file": "voltmeter_13.png",
+   "group": "MB:voltmeter_13",
+   "ms": 334.1,
+   "reason": "no_arc",
+   "ok": false,
+   "reference": {
+    "v_min": 0.0,
+    "v_max": 150.0,
+    "direction": "cw",
+    "theta_min": 153.17,
+    "theta_max": 30.62
+   },
+   "calibration": null,
+   "response": {
+    "status": "NEEDS_MANUAL_REVIEW",
+    "v_min": null,
+    "v_max": null,
+    "angle_min": null,
+    "angle_max": null,
+    "clockwise": null,
+    "step": null,
+    "unit": null,
+    "gauge_type": null,
+    "current_reading": null,
+    "confidence": 0.0,
+    "inliers_count": 0,
+    "processing_ms": 334.1,
+    "warnings": [],
+    "reasons": [
+     "Не найдена непрерывная дуга регулярных делений."
+    ],
+    "backend": "rapidocr",
+    "min_val": null,
+    "max_val": null,
+    "units": null
+   }
+  }
+ ]
+}

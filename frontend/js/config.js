@@ -37,6 +37,7 @@ export const ENDPOINTS = {
   incidentComments: (eventId) => `/api/v1/incidents/${encodeURIComponent(eventId)}/comments`,
   SAFETY_CAMERAS: "/api/v1/safety/cameras",
   SAFETY_EVENTS: "/api/v1/safety/events",
+  SCALE_PREVIEW: "/api/v1/gauge/calibration/ocr-suggest",
   ALIGNMENT_TEST: "/api/v1/gauge/alignment/test",
   RAG_SUMMARIZE: "/api/v1/rag/summarize",
   RAG_QUERY: "/api/v1/rag/query",

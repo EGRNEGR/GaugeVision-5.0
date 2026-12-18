@@ -2855,57 +2855,48 @@ async def api_alignment_test(
     )
 
 
+@app.post("/api/v1/calibration/auto")
 @app.post("/api/v1/calibration/ocr-suggest")
 async def api_calibration_ocr_suggest(
     request: Request,
-    ocr_text: str | None = Query(default=None),
-    _user: dict[str, Any] = Depends(auth.require_role("engineer")),
+    ocr_text: str | None = Query(default=None, max_length=1024),
+    _user: dict[str, Any] = Depends(auth.require_role("operator")),
 ) -> dict[str, Any]:
-    """Одноразовый OCR-помощник калибровки шкалы (T-22)."""
-    body = await request.body()
-    content_type = request.headers.get("content-type", "").lower()
-
-    frame: np.ndarray | None = None
-    text_candidate: str | None = ocr_text
-
-    if content_type.startswith("application/json"):
-        try:
-            payload = json.loads(body.decode("utf-8") if body else "{}")
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise HTTPException(400, "Невалидный JSON в запросе") from exc
-        if not isinstance(payload, dict):
-            raise HTTPException(400, "Ожидался JSON-объект")
-        if not text_candidate and isinstance(payload.get("ocr_text"), str):
-            text_candidate = payload["ocr_text"]
-        img_b64 = payload.get("image_base64")
-        if isinstance(img_b64, str) and img_b64.strip():
-            raw_b64 = img_b64.split(",", 1)[1] if "," in img_b64 else img_b64
-            try:
-                raw_bytes = base64.b64decode(raw_b64, validate=True)
-                frame = await asyncio.to_thread(decode_jpeg_bytes, raw_bytes)
-            except Exception as exc:
-                raise HTTPException(400, "Невалидный image_base64") from exc
-    else:
-        try:
-            image_bytes, form_fields = await asyncio.to_thread(
-                parse_multipart_or_raw_image, body, request.headers.get("content-type", "")
-            )
-        except ValueError as exc:
-            raise HTTPException(400, str(exc)) from exc
-        if not text_candidate and form_fields.get("ocr_text"):
-            text_candidate = form_fields["ocr_text"]
-        if image_bytes:
-            frame = await asyncio.to_thread(decode_jpeg_bytes, image_bytes)
-
-    if frame is None and not (text_candidate and text_candidate.strip()):
-        raise HTTPException(400, "Передайте изображение манометра или ocr_text")
-
-    suggestion = await asyncio.to_thread(
-        suggest_scale_calibration,
-        frame=frame,
-        ocr_text=text_candidate,
-    )
-    return suggestion.to_dict()
+    """Только предварительный просмотр. Права записи остаются у PATCH прибора."""
+    body = await request.body()  # общий RequestBodyLimitMiddleware ограничивает размер
+    content_type = request.headers.get("content-type", "")
+    roi = None
+    image_bytes = None
+    try:
+        if content_type.lower().startswith("application/json"):
+            payload = json.loads(body or b"{}")
+            if not isinstance(payload, dict):
+                raise ValueError
+            ocr_text = ocr_text or payload.get("ocr_text")
+            if "roi" in payload:
+                region = RoiModel.model_validate(payload["roi"])
+                if region.mode == "manual":
+                    roi = region.model_dump()
+            if "image_base64" in payload:
+                encoded = payload["image_base64"]
+                if not isinstance(encoded, str):
+                    raise ValueError
+                image_bytes = base64.b64decode(encoded.split(",", 1)[-1], validate=True)
+        else:
+            image_bytes, fields = await asyncio.to_thread(parse_multipart_or_raw_image, body, content_type)
+            ocr_text = ocr_text or fields.get("ocr_text")
+        if ocr_text is not None and (not isinstance(ocr_text, str) or len(ocr_text) > 1024):
+            raise ValueError
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(400, "Проверьте снимок, текст и координаты ROI") from exc
+    frame = None
+    if image_bytes is not None:
+        frame = await asyncio.to_thread(decode_frame_bytes, image_bytes)
+        if frame is None:
+            raise HTTPException(400, "Недопустимый формат или размер кадра")
+    if frame is None and not (ocr_text and ocr_text.strip()):
+        raise HTTPException(400, "Передайте изображение или ocr_text")
+    return await asyncio.to_thread(suggest_scale_calibration, frame, ocr_text, roi)
 
 
 # -- аутентификация и RBAC (DEF-07) ------------------------------------------

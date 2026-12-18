@@ -236,6 +236,10 @@ export function patchGauge(instrumentId, payload) {
   return requestJson(ENDPOINTS.gaugeDetail(instrumentId), payload, "PATCH");
 }
 
+export function previewScale(image, roi) {
+  return requestJson(ENDPOINTS.SCALE_PREVIEW, { image_base64: image, roi }, "POST", 10000);
+}
+
 export function testAlignment(payload) {
   return requestJson(ENDPOINTS.ALIGNMENT_TEST, payload);
 }

@@ -17,7 +17,7 @@
      позиции плана и его бюджет;
   8. new_api_security               — 401/403/422 на новых маршрутах Multi-Gauge, прогноза и оптимизатора;
   9. network_policy                 — OBS-SHARED-01..05 (MQTT без TLS, Modbus без allowlist, LLM SSRF, симулятор);
- 10. autocal_cannot_apply           — модуль автокалибровки не подключён даже при включённом флаге,
+ 10. autocal_cannot_apply           — подсказка по запросу не применяет настройки,
      калибровка меняется только явным PATCH, каждая смена шкалы — новая ревизия (замена INT-AC-01).
 
 Синтетический щит (app/panel_sim.py) подписан как синтетика: это не фотографии действующего объекта.
@@ -786,8 +786,8 @@ def t_net_policy() -> dict[str, Any]:
 def t_autocal(client: TestClient) -> dict[str, Any]:
     routes = sorted({getattr(r, "path", "") for r in app.routes})
     assert not [p for p in routes if "autocal" in p or "calibration/confirm" in p], routes
-    assert "app.autocal" not in sys.modules, "модуль автокалибровки загружен сервисом"
-    # даже с включённым флагом новый процесс сервиса модуль не загружает и маршрутов не добавляет
+    assert "/api/v1/calibration/ocr-suggest" in routes
+    # В новом процессе без явного запроса OCR не загружается даже при включённом флаге.
     probe = subprocess.run([sys.executable, "-B", "-c",
                             "import sys; from app import main; "
                             "print('app.autocal' in sys.modules, any('autocal' in getattr(r,'path','') for r in main.app.routes))"],
@@ -798,6 +798,8 @@ def t_autocal(client: TestClient) -> dict[str, Any]:
     iid = next(i for i in STATE["own"] if i != STATE["sid"])
     rev = client.get("/api/instruments").json()
     rev = next(x for x in rev if x["id"] == iid)["calibration_rev"]
+    preview = client.post("/api/v1/calibration/ocr-suggest", json={"ocr_text": "0 2 4 6 bar"})
+    assert preview.status_code == 200 and preview.json()["status"] == "NEEDS_MANUAL_REVIEW"
     time.sleep(3.0)
     rev_idle = next(x for x in client.get("/api/instruments").json() if x["id"] == iid)["calibration_rev"]
     assert rev_idle == rev, "калибровка изменилась без действия инженера"

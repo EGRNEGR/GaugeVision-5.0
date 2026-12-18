@@ -1,28 +1,13 @@
-"""
-GaugeVision 5.0 (T-22) — Одноразовый OCR-помощник калибровки шкалы (`POST /api/v1/calibration/ocr-suggest`).
-
-Определяет диапазон шкалы (min_val, max_val) и единицы измерения (bar, MPa, kPa, psi, °C, кгс/см²)
-через опциональный локальный OCR-бэкенд (pytesseract / easyocr без скачивания весов)
-или напрямую по тексту OCR-детектора с очисткой от ГОСТ/классов точности.
-"""
+"""Совместимость с текстовым T-22. Фотографии обрабатывает только app.autocal."""
 from __future__ import annotations
 
-import importlib.util
 import re
 from dataclasses import dataclass, field
 from typing import Any
 
-import cv2
 import numpy as np
 
-_UNIT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("кгс/см²", re.compile(r"(?:кгс\s*/\s*см\s*[2²]|kgf\s*/\s*cm\s*[2²]|kg\s*/\s*cm\s*[2²])", re.IGNORECASE)),
-    ("MPa", re.compile(r"(?:\bmpa\b|\bмпа\b)", re.IGNORECASE)),
-    ("kPa", re.compile(r"(?:\bkpa\b|\bкпа\b)", re.IGNORECASE)),
-    ("bar", re.compile(r"(?:\bbar\b|\bбар\b)", re.IGNORECASE)),
-    ("psi", re.compile(r"\bpsi\b", re.IGNORECASE)),
-    ("°C", re.compile(r"(?:°\s*c|℃|\bdeg\s*c\b|\bград\.?\s*[cс]\b|°\s*с)", re.IGNORECASE)),
-)
+from .scale_units import detect_units
 
 _NOISE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(?:кл(?:асс)?|cl(?:ass)?)\.?\s*\d+(?:[.,]\d+)?", re.IGNORECASE),
@@ -55,15 +40,6 @@ class ScaleSuggestion:
             "backend": self.backend,
             "warnings": list(self.warnings),
         }
-
-
-def detect_units(text: str) -> str | None:
-    if not text:
-        return None
-    for canonical, pat in _UNIT_PATTERNS:
-        if pat.search(text):
-            return canonical
-    return None
 
 
 def _longest_arithmetic_progression(nums: list[float]) -> list[float]:
@@ -155,71 +131,14 @@ def parse_scale_from_text(
     )
 
 
-def extract_text_local_ocr(frame: np.ndarray) -> tuple[str, str, float, list[str]]:
-    """Пытается извлечь текст шкалы локальным OCR-движком без скачивания весов."""
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) if frame.ndim == 3 else frame
-    clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
-    enhanced = clahe.apply(gray)
+def suggest_scale_calibration(frame: np.ndarray | None, ocr_text: str | None,
+                              roi: dict | None = None) -> dict[str, Any]:
+    """Текст без координат недостаточен для предложения, пригодного к сохранению."""
+    from .autocal import Proposal, propose
 
-    if importlib.util.find_spec("pytesseract") is not None:
-        try:
-            import pytesseract  # type: ignore
-
-            txt = pytesseract.image_to_string(enhanced, config="--psm 11")
-            return txt, "pytesseract", 0.85, []
-        except Exception as exc:
-            return "", "pytesseract_error", 0.0, [f"Ошибка pytesseract: {exc}"]
-
-    if importlib.util.find_spec("easyocr") is not None:
-        try:
-            import easyocr  # type: ignore
-
-            reader = easyocr.Reader(["en", "ru"], gpu=False, download_enabled=False)
-            results = reader.readtext(enhanced, detail=0)
-            return " ".join(str(r) for r in results), "easyocr", 0.85, []
-        except Exception as exc:
-            return "", "easyocr_error", 0.0, [f"Ошибка easyocr: {exc}"]
-
-    return (
-        "",
-        "fallback_parser",
-        0.0,
-        ["Локальный OCR-бэкенд (pytesseract/easyocr) не установлен; укажите ocr_text или заполните вручную"],
-    )
-
-
-def suggest_scale_calibration(
-    *,
-    frame: np.ndarray | None = None,
-    ocr_text: str | None = None,
-) -> ScaleSuggestion:
-    """Возвращает предложенные min_val, max_val, units и confidence для мастера калибровки."""
-    if ocr_text is not None and ocr_text.strip():
-        return parse_scale_from_text(ocr_text, backend="text_parser", backend_confidence=0.96)
-
-    if frame is None or frame.size == 0:
-        return ScaleSuggestion(
-            min_val=None,
-            max_val=None,
-            units=None,
-            confidence=0.0,
-            warnings=["Не передан ни снимок шкалы, ни текст OCR"],
-        )
-
-    extracted, backend, b_conf, warns = extract_text_local_ocr(frame)
-    if not extracted.strip():
-        return ScaleSuggestion(
-            min_val=None,
-            max_val=None,
-            units=None,
-            confidence=0.0,
-            raw_text="",
-            backend=backend,
-            warnings=warns,
-        )
-    return parse_scale_from_text(
-        extracted,
-        backend=backend,
-        backend_confidence=b_conf,
-        warnings=warns,
-    )
+    if ocr_text and ocr_text.strip():
+        hint = parse_scale_from_text(ocr_text, backend_confidence=0.96)
+        return {**Proposal(False, reason="text_only").response(), **hint.to_dict()}
+    if frame is None:
+        return Proposal(False, reason="no_frame").response()
+    return propose(frame, roi).response()
