@@ -5,6 +5,7 @@ datasets/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.autopilot/
 .env
 .env.*
 !.env.example
