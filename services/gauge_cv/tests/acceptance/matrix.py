@@ -86,8 +86,8 @@ CASES: tuple[Case, ...] = (
     _m("CAM-HW-02", "cameras", "RTSP-камера: захват, переподключение", "hardware", "docs/OFFLINE_DEPLOYMENT.md",
        ("camera_rtsp",)),
     # --- калибровка ---
-    _p("CAL-01", "calibration", "Автокалибровка отключена и не применяется сама", "standard",
-       "tests/test_autocal.py::test_disabled_and_not_wired"),
+    _p("CAL-01", "calibration", "Предложение шкалы не применяется автоматически", "standard",
+       "tests/test_wave9_scale.py::test_api_preview_does_not_mutate_instrument_or_setpoints"),
     _p("CAL-02", "calibration", "Автокалибровка: разбор чисел, отказ на пустом кадре, контракт на синтетике",
        "standard", "tests/test_autocal.py::test_parse_number"),
     _p("CAL-03", "calibration", "Смена шкалы — новая ревизия и неизменяемая история", "standard",

@@ -38,6 +38,8 @@
 
 ## Правки без автопилота
 
+- 2026-12-18 — Волна 9. Единая подсказка шкалы по фотографии через RapidOCR, шлюз и мастер оператора. Не применять автоматически. Решение о допуске и метрики — в reports/next_generation/AUTO_CALIBRATION_REPORT.md.
+
 - 2026-11-29 - CV validation uses GV_CV_ROOT for external datasets. The frozen baseline 94e646e belongs to the canonical local repository. New annotations use a separate file.
 
 <!-- дата — что — почему; пишет обычная сессия, следующая сборка разбирает -->

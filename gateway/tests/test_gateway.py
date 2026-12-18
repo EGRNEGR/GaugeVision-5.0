@@ -431,3 +431,39 @@ def test_crop_validation_sqlite_error_and_body_size_limit(tmp_path):
 
         app.state.store.list = broken_list
         assert client.get(INCIDENTS).status_code == 503
+
+
+def test_scale_preview_auth_and_explicit_patch(tmp_path):
+    limits = {"ll_alert": 1, "l_warn": 2, "h_warn": 7, "hh_alert": 8}
+    gauge = dict(id="g1", name="Dial", unit="МПа", gauge_type="pressure",
+                 thresholds=limits.copy(), calibration={"v_min": 0, "v_max": 10})
+
+    def handler(request):
+        assert request.headers["authorization"] == "Bearer internal-gauge-token"
+        if request.method == "POST":
+            assert request.url.path == "/api/v1/calibration/ocr-suggest"
+            assert request.extensions["timeout"]["read"] == 8
+            if json.loads(request.content)["image_base64"] == "timeout":
+                raise httpx.ReadTimeout("timeout")
+            return httpx.Response(200, json={"status": "PROPOSED", "v_min": 0, "v_max": 16})
+        assert request.method == "PATCH" and request.url.path == "/api/instruments/g1"
+        patch = json.loads(request.content)
+        assert "thresholds" not in patch
+        gauge.update(patch)
+        return httpx.Response(200, json=gauge)
+
+    app = create_app(_settings(tmp_path), upstream_transport=httpx.MockTransport(handler))
+    preview = "/api/v1/gauge/calibration/ocr-suggest"
+    payload = {"image_base64": "anBlZw=="}
+    with TestClient(app, base_url="https://testserver") as client:
+        assert client.post(preview, json=payload).status_code == 401
+        _login(client, "operator")
+        assert client.post(preview, json={"image_base64": "timeout"}).status_code == 504
+        assert client.post(preview, json=payload).json()["v_max"] == 16
+        assert gauge["calibration"]["v_max"] == 10 and gauge["thresholds"] == limits
+        patch = dict(calibration={"v_min": 0, "v_max": 16}, gauge_type="pressure", unit="МПа")
+        assert client.patch("/api/v1/gauges/g1", json=patch).status_code == 403
+        _login(client, "supervisor")
+        saved = client.patch("/api/v1/gauges/g1", json=patch)
+        assert saved.status_code == 200 and saved.json()["thresholds"] == limits
+        assert gauge["calibration"]["v_max"] == 16

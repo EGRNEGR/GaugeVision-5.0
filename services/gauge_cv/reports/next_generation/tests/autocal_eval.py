@@ -105,13 +105,15 @@ def main() -> int:
         print("OCR недоступно", file=sys.stderr)
         return 2
     items = load_items(args.manifest, args.meterfl, args.role)
+    if args.role == "final" and (len(items), len({r["group"] for r in items})) != (201, 30):
+        raise ValueError("Incomplete final cohort")
     rng = random.Random(0)
     rows = []
     warm = None
     for rec in items:
         img = cv2.imread(rec["path"])
         if img is None:
-            continue
+            raise FileNotFoundError(rec["path"])
         if warm is None:     # первый вызов OCR прогревает сессии ONNX — в замер времени не входит
             warm = autocal.propose_wide(np.full((config.DIAL_SIZE, config.DIAL_SIZE, 3), 255, np.uint8))
         roi = manual_roi(rec, rng) if args.mode == "manual" else vision.detect_dial(img)
@@ -125,7 +127,7 @@ def main() -> int:
                "theta_min": theta_through(roi, rec["first_tick"]), "theta_max": theta_through(roi, rec["last_tick"])}
         pr = autocal.propose(img, roi)
         row.update({"ok": pr.ok, "reason": pr.reason, "ms": round(pr.ms, 1), "confidence": round(pr.confidence, 3),
-                    "calibration": pr.calibration, "reference": {k: (round(v, 2) if isinstance(v, float) else v) for k, v in ref.items()},
+                    "calibration": pr.calibration, "response": pr.response(), "reference": {k: (round(v, 2) if isinstance(v, float) else v) for k, v in ref.items()},
                     "labels": [(lb.text, round(lb.angle, 1)) for lb in pr.labels], "inliers": pr.inliers, "debug": pr.debug})
         if pr.ok:
             row["err"] = round(calib_error(pr.calibration, ref), 4)
@@ -157,17 +159,19 @@ def main() -> int:
         "gross_of_all_pct": _pct(len(gross) / max(1, n)),
         "gross_of_accepted_pct": _pct(len(gross) / max(1, len(acc))),
         "limits_ok_of_accepted_pct": _pct(len(lim) / max(1, len(acc))),
+        "accepted": len(acc), "accurate": len(good), "gross": len(gross), "limits_ok": len(lim),
+        "mean_ms": round(statistics.mean(ms), 1) if ms else None,
         "median_ms": round(statistics.median(ms), 1) if ms else None,
         "p95_ms": round(sorted(ms)[int(0.95 * (len(ms) - 1))], 1) if ms else None,
         "err_median_pct": _pct(statistics.median([r["err"] for r in acc])) if acc else None,
         "refusals": dict(collections.Counter(r["reason"] for r in rows if not r["ok"])),
     }
     gates = {
-        "G1": summary["gross_of_all_pct"] <= 1.0 and summary["gross_of_accepted_pct"] <= 2.0,
+        "G1": bool(acc) and summary["gross_of_all_pct"] <= 1.0 and summary["gross_of_accepted_pct"] <= 2.0,
         "G2": summary["accurate_of_accepted_pct"] >= 90.0,
         "G3": summary["coverage_pct"] >= 50.0,
         "G4": summary["limits_ok_of_accepted_pct"] >= 95.0,
-        "G5": summary["median_ms"] is not None and summary["median_ms"] <= 3000.0,
+        "G5": bool(ms) and max(summary["mean_ms"], summary["p95_ms"]) <= 3000.0,
     }
     summary["gates"] = gates
     summary["admitted"] = all(gates.values())

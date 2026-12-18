@@ -4,6 +4,8 @@ import {
   fetchGauges,
   loadLocalOperatorFeed,
   patchGauge,
+  getSession,
+  previewScale,
   testAlignment,
   pushLocalOperatorMessage,
   saveLocalOperatorFeed,
@@ -43,6 +45,26 @@ function calibrationFor(gauge, state, canvas) {
       r: Math.min(w, h) / (2 * Math.min(canvas.width, canvas.height)),
     },
   };
+}
+
+function scaleCard(p) {
+  if (p.status !== "PROPOSED") {
+    return `<p role="alert">Нужна ручная проверка. ${escapeHtml(p.reasons.join(" "))}</p>`;
+  }
+  const names = { pressure: "Давление", temperature: "Температура", electrical: "Электрический",
+    draft: "Тяга", level: "Уровень", flow: "Расход" };
+  const rows = [
+    ["Тип", names[p.gauge_type]], ["Минимум", p.v_min], ["Максимум", p.v_max],
+    ["Единица", p.unit], ["Цена деления", p.step], ["Начало, °", p.angle_min],
+    ["Конец, °", p.angle_max], ["Направление", p.clockwise ? "По часовой" : "Против часовой"],
+    ["Показание", p.current_reading == null ? null : Number(p.current_reading.toPrecision(5))],
+  ];
+  return `<h4>Предложение по фото</h4>
+    <table><tbody>${rows.map(([key, value]) =>
+      `<tr><th scope="row">${key}</th><td>${escapeHtml(String(value ?? "Не определено"))}</td></tr>`
+    ).join("")}</tbody></table>
+    <p>${escapeHtml(p.warnings.join(" "))}</p>
+    <p>Сверьте пределы и углы с фото. Уставки LL, L, H, HH задаются отдельно и останутся без изменений.</p>`;
 }
 
 function drawSyntheticGaugeFrame(ctx, w, h, gauge) {
@@ -481,6 +503,7 @@ export function renderOperatorView(root) {
       `;
       ctrlEl.querySelector("#wiz-capture")?.addEventListener("click", () => {
         state.uploadedImage = null;
+        canvas.height = 380;
         drawWizardCanvas();
         showToast("Показан синтетический кадр", "ok");
       });
@@ -489,9 +512,24 @@ export function renderOperatorView(root) {
         if (!file) return;
         const img = new Image();
         img.onload = () => {
+          URL.revokeObjectURL(img.src);
+          if (!ctrlEl.querySelector("#wiz-file") || selectedGauge() !== g) return;
+          // Координаты ROI и углы должны соответствовать исходному соотношению сторон.
+          const aspect = img.naturalHeight / img.naturalWidth;
+          if (!Number.isFinite(aspect) || aspect < 0.1 || aspect > 10) {
+            showToast("Обрежьте снимок вокруг прибора", "alarm");
+            return;
+          }
+          canvas.height = Math.round(canvas.width * aspect);
+          const size = Math.round(Math.min(canvas.width, canvas.height) * 0.9);
+          state.roi = { x: (canvas.width - size) / 2, y: (canvas.height - size) / 2, w: size, h: size };
           state.uploadedImage = img;
           drawWizardCanvas();
           showToast(`Загружен эталон: ${file.name}`, "ok");
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(img.src);
+          showToast("Не удалось открыть фотографию", "alarm");
         };
         img.src = URL.createObjectURL(file);
       });
@@ -551,11 +589,53 @@ export function renderOperatorView(root) {
             ${escapeHtml(state.testResult || "Запустите проверку выравнивания на сервере КИПиА.")}
           </div>
           <div class="toolbar-group">
+            <button type="button" class="btn sm" id="wiz-auto">Автокалибровка</button>
             <button type="button" class="btn sm" id="wiz-run-test">Проверить</button>
             <button type="button" class="btn primary sm" id="wiz-save">Сохранить в калибровку</button>
           </div>
         </div>
+        <div id="wiz-preview" aria-live="polite"></div>
       `;
+      const preview = ctrlEl.querySelector("#wiz-preview");
+      const save = ctrlEl.querySelector("#wiz-save");
+      const canWrite = ["supervisor", "admin"].includes(getSession()?.role);
+      const auto = ctrlEl.querySelector("#wiz-auto");
+      save.disabled = !canWrite;
+      if (!canWrite) save.title = "Для сохранения нужна роль начальника смены или администратора";
+      let proposal = null;
+      auto.addEventListener("click", async () => {
+        if (!g || !state.uploadedImage) {
+          preview.textContent = "Загрузите фотографию прибора на первом шаге.";
+          return;
+        }
+        proposal = null;
+        save.disabled = auto.disabled = true;
+        preview.textContent = "Распознаём деления и подписи…";
+        try {
+          const { roi } = calibrationFor(g, state, canvas);
+          const photo = document.createElement("canvas");
+          const ratio = Math.min(1, 1800 / Math.max(state.uploadedImage.width, state.uploadedImage.height));
+          photo.width = Math.round(state.uploadedImage.width * ratio);
+          photo.height = Math.round(state.uploadedImage.height * ratio);
+          photo.getContext("2d").drawImage(state.uploadedImage, 0, 0, photo.width, photo.height);
+          const result = await previewScale(photo.toDataURL("image/jpeg", 0.96), roi);
+          if (!auto.isConnected || selectedGauge() !== g) return;
+          preview.innerHTML = scaleCard(result);
+          if (result.status === "PROPOSED") {
+            proposal = result;
+            if (proposal.unit && proposal.unit !== g.unit) {
+              preview.append(`Единица изменится с ${g.unit || "—"} на ${proposal.unit}. Проверьте уставки вручную. `);
+            }
+            if (!canWrite) preview.append("Сохранить калибровку может начальник смены или администратор.");
+          }
+        } catch (err) {
+          preview.textContent = err.message;
+        } finally {
+          auto.disabled = false;
+          save.textContent = proposal ? "Подтвердить и сохранить шкалу" : "Сохранить ручную калибровку";
+          save.disabled = !canWrite;
+        }
+      });
       ctrlEl.querySelector("#wiz-run-test").addEventListener("click", async ({ currentTarget: btn }) => {
         if (!g) return;
         btn.disabled = true;
@@ -578,14 +658,30 @@ export function renderOperatorView(root) {
         btn.disabled = true;
         try {
           const calibration = calibrationFor(g, state, canvas);
-          const saved = await patchGauge(g.instrument_id, { calibration });
+          const patch = { calibration };
+          if (proposal) {
+            Object.assign(calibration, { v_min: proposal.v_min, v_max: proposal.v_max,
+              theta_min: proposal.angle_min, theta_max: proposal.angle_max,
+              direction: proposal.clockwise ? "cw" : "ccw" });
+            if (proposal.unit && proposal.gauge_type) {
+              patch.unit = proposal.unit;
+              patch.gauge_type = proposal.gauge_type;
+            }
+          }
+          auto.disabled = true;
+          const saved = await patchGauge(g.instrument_id, patch);
           if (!saved.calibration?.fiducials) throw new Error("Сервер не подтвердил сохранение реперов");
-          g.calibration = saved.calibration;
+          Object.assign(g, { calibration: saved.calibration, unit: saved.unit, gauge_type: saved.gauge_type });
+          if (selectedGauge() === g) {
+            renderDetail();
+            renderMatrix();
+            renderWizard();
+          }
           showToast(`Калибровка ${g.instrument_id} сохранена`, "ok");
         } catch (err) {
           showToast(err.status === 403 ? "Сохранение доступно начальнику смены" : err.message, "alarm");
         } finally {
-          btn.disabled = false;
+          auto.disabled = btn.disabled = false;
         }
       });
     }
@@ -649,6 +745,7 @@ export function renderOperatorView(root) {
     const g = selectedGauge();
     state.testResult = "";
     state.uploadedImage = null;
+    canvas.height = 380;
     state.fiducials = g?.calibration?.fiducials?.length === 2
       ? g.calibration.fiducials.map(pt => ({ ...pt }))
       : [{ x: 132, y: 84 }, { x: 508, y: 88 }];

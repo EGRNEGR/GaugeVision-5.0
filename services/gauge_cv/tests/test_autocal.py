@@ -2,7 +2,7 @@
 Auto Calibration (NG-AC-01): безопасность экспериментального модуля.
 
 Точность модуля оценивается отдельно (reports/next_generation/tests/autocal_eval.py); здесь — инварианты:
-модуль выключен по умолчанию, не подключён к API, на пустом и синтетическом кадре не падает и либо
+модуль не запускается в фоновом конвейере, на пустом и синтетическом кадре не падает и либо
 отказывает с причиной, либо возвращает предложение в формате калибровки vision.
 """
 from __future__ import annotations
@@ -25,9 +25,9 @@ import numpy as np  # noqa: E402
 from app import autocal, config, panel_sim, vision  # noqa: E402
 
 
-def test_disabled_and_not_wired() -> None:
+def test_no_background_calibration() -> None:
     assert config.AUTOCAL_ENABLED is False
-    for rel in ("app/main.py", "app/multigauge_service.py", "static/js/console/control.js"):
+    for rel in ("app/vision.py", "app/multigauge_service.py", "static/js/console/control.js"):
         assert "autocal" not in (ROOT / rel).read_text(encoding="utf-8"), rel
 
 
@@ -64,7 +64,7 @@ def test_synthetic_dial_contract() -> None:
 
 
 if __name__ == "__main__":
-    test_disabled_and_not_wired()
+    test_no_background_calibration()
     test_parse_number()
     if autocal.available():
         test_blank_frame_refuses()
