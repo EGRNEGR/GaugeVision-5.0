@@ -26,7 +26,7 @@
     {
       "name": "gauge_yolov8.pt",
       "task": "gauge_detect",
-      "path": "C:\\Hakatons\\GaugeVision-5.0\\services\\gauge_cv\\models\\gauge_yolov8.pt",
+      "path": "services/gauge_cv/models/gauge_yolov8.pt",
       "size_bytes": 6503658,
       "size_mb": 6.2,
       "note": "Discovered locally in repo (referenced in-place without duplication)"

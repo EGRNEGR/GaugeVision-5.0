@@ -1,6 +1,7 @@
 from asyncio import Lock
 from datetime import UTC, datetime
 from pathlib import Path
+import sqlite3
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
@@ -78,8 +79,15 @@ class IncidentFilters(SafetyFilters):
     source: EventSource | None = None
 
 
+_ALLOWED_CROP_SUFFIXES = frozenset({".jpg", ".jpeg", ".png"})
+_FORBIDDEN_CROP_SUFFIXES = frozenset({".db", ".sqlite", ".sqlite3"})
+
+
 async def _get_event(request: Request, event_id: str) -> EventEnvelope:
-    event = await request.app.state.store.get(event_id)
+    try:
+        event = await request.app.state.store.get(event_id)
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Incident database unavailable") from exc
     if event is None:
         raise HTTPException(404, "Incident not found")
     return event
@@ -87,18 +95,27 @@ async def _get_event(request: Request, event_id: str) -> EventEnvelope:
 
 @router.get("")
 async def list_incidents(request: Request, filters: Annotated[IncidentFilters, Query()], _: Operator) -> list[EventEnvelope]:
-    return await request.app.state.store.list(IncidentListQuery(**filters.model_dump()))
+    try:
+        return await request.app.state.store.list(IncidentListQuery(**filters.model_dump()))
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Incident database unavailable") from exc
 
 
 @safety_router.get("/events")
 async def list_safety_events(request: Request, filters: Annotated[SafetyFilters, Query()], _: Operator) -> list[EventEnvelope]:
     query = IncidentListQuery(source=EventSource.SAFETY_CV, **filters.model_dump())
-    return await request.app.state.store.list(query)
+    try:
+        return await request.app.state.store.list(query)
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Incident database unavailable") from exc
 
 
 @router.post("", status_code=201)
 async def create_incident(event: EventEnvelope, request: Request, response: Response, _: Supervisor) -> EventEnvelope:
-    stored, created = await request.app.state.feed.create(event)
+    try:
+        stored, created = await request.app.state.feed.create(event)
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Incident database unavailable") from exc
     if not created:
         response.status_code = 200
     return stored
@@ -109,21 +126,39 @@ async def get_incident(event_id: EventId, request: Request, _: Operator) -> Even
     return await _get_event(request, event_id)
 
 
-@router.get("/{event_id}/crop", response_class=FileResponse, responses={200: {"content": {"image/jpeg": {}}}})
+@router.get("/{event_id}/crop", response_class=FileResponse, responses={200: {"content": {"image/jpeg": {}, "image/png": {}}}})
 async def get_crop(event_id: EventId, request: Request, _: Operator) -> FileResponse:
     event = await _get_event(request, event_id)
     if not event.crop_path:
         raise HTTPException(404, "Crop not found")
     root: Path = request.app.state.settings.crop_root.resolve()
     path = (root / event.crop_path.replace("\\", "/")).resolve()
-    if not path.is_relative_to(root) or not path.is_file():
+    if path == root or not path.is_relative_to(root):
         raise HTTPException(404, "Crop not found")
-    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "private, no-store"})
+    suffix = path.suffix.lower()
+    if suffix in _FORBIDDEN_CROP_SUFFIXES or suffix not in _ALLOWED_CROP_SUFFIXES:
+        raise HTTPException(403, "Invalid crop file type")
+    if not path.is_file():
+        raise HTTPException(404, "Crop not found")
+    with path.open("rb") as fh:
+        header = fh.read(8)
+    if header.startswith(b"\xff\xd8\xff"):
+        media_type = "image/jpeg"
+    elif header.startswith(b"\x89PNG\r\n\x1a\n"):
+        media_type = "image/png"
+    else:
+        raise HTTPException(403, "Invalid crop image format")
+    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "private, no-store"})
 
 
 @router.patch("/{event_id}/status")
-async def update_status(event_id: EventId, change: IncidentStatusUpdate, request: Request, session: Supervisor) -> EventEnvelope:
-    return await request.app.state.feed.update(event_id, change, session.username)
+async def update_status(event_id: EventId, change: IncidentStatusUpdate, request: Request, session: Operator) -> EventEnvelope:
+    if change.status != IncidentStatus.ACK and session.role == Role.OPERATOR:
+        raise HTTPException(403, "Insufficient role")
+    try:
+        return await request.app.state.feed.update(event_id, change, session.username)
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Incident database unavailable") from exc
 
 
 @router.post("/{event_id}/comments", status_code=201)
@@ -143,6 +178,8 @@ async def add_comment(event_id: EventId, comment: CommentRequest, request: Reque
         await state.store.add_note(event_id, author=session.username, body=stored_body)
     except IncidentNotFound as exc:
         raise HTTPException(404, "Incident not found") from exc
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "Incident database unavailable") from exc
     state.hub.publish(
         OPERATOR, {"type": f"operator.{comment.kind}", "data": message.model_dump(mode="json")},
         operators_only=True, recipient=comment.operator,

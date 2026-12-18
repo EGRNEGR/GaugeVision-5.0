@@ -9,7 +9,7 @@ function readStoredBase(key, fallback) {
   }
 }
 
-const defaultApiBase = winCfg.API_BASE || readStoredBase("gv5_api_base", "http://127.0.0.1:8000");
+const defaultApiBase = winCfg.API_BASE || readStoredBase("gv5_api_base", window.location.origin);
 const defaultWsBase =
   winCfg.WS_BASE ||
   defaultApiBase.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:");
@@ -37,6 +37,8 @@ export const ENDPOINTS = {
   incidentComments: (eventId) => `/api/v1/incidents/${encodeURIComponent(eventId)}/comments`,
   SAFETY_CAMERAS: "/api/v1/safety/cameras",
   SAFETY_EVENTS: "/api/v1/safety/events",
+  ALIGNMENT_TEST: "/api/v1/gauge/alignment/test",
+  RAG_SUMMARIZE: "/api/v1/rag/summarize",
   RAG_QUERY: "/api/v1/rag/query",
   RAG_SUMMARIZE_MULTI: "/api/v1/rag/summarize-multi",
   RAG_GENERATE_REPORT: "/api/v1/rag/generate-report",
@@ -49,11 +51,11 @@ export const ENDPOINTS = {
 
 export const GAUGE_CV_LINKS = {
   reducedUi: () => `${RUNTIME.GAUGE_CV_BASE}/reduced`,
-  hardCasesZip: () => `${RUNTIME.GAUGE_CV_BASE}/api/v1/hard-cases/export.zip`,
+  hardCasesZip: () => `${RUNTIME.API_BASE}/api/v1/hard-cases/export.zip`,
 };
 
 export const TTS_PRESETS = [
   { id: "no_helmet", text: "Наденьте каску!" },
   { id: "zone_intrusion", text: "Покиньте опасную зону!" },
-  { id: "post_check", text: "Проверка поста" },
+  { id: "no_vest", text: "Наденьте сигнальный жилет!" },
 ];

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+import os
 from typing import Any, Literal
 
 import cv2
@@ -489,6 +490,85 @@ def anonymize_faces(
         output[y1:y2, x1:x2] = roi
 
     return output
+
+
+class HaarFaceDetector:
+    """Lightweight offline OpenCV Haar cascade face detector with graceful unavailability."""
+
+    def __init__(self, cascade_path: str | None = None) -> None:
+        self.available: bool = False
+        self._classifier: Any = None
+        if not hasattr(cv2, "CascadeClassifier"):
+            return
+        if cascade_path is None:
+            cv2_data = getattr(cv2, "data", None)
+            haarcascades = (
+                getattr(cv2_data, "haarcascades", None)
+                if cv2_data is not None
+                else None
+            )
+            if not haarcascades:
+                return
+            cascade_path = os.path.join(
+                haarcascades, "haarcascade_frontalface_default.xml"
+            )
+        if not os.path.isfile(cascade_path):
+            return
+        classifier = cv2.CascadeClassifier(cascade_path)
+        if classifier is None or classifier.empty():
+            return
+        self._classifier = classifier
+        self.available = True
+
+    def detect(self, frame: np.ndarray) -> list[tuple[float, float, float, float]]:
+        """Detect faces in a BGR/gray frame, returning [] when unavailable."""
+        if not self.available or self._classifier is None:
+            return []
+        if frame is None or frame.ndim < 2 or frame.size == 0:
+            return []
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY) if frame.ndim == 3 else frame
+        faces = self._classifier.detectMultiScale(
+            gray,
+            scaleFactor=1.1,
+            minNeighbors=4,
+            minSize=(20, 20),
+        )
+        if faces is None or len(faces) == 0:
+            return []
+        return [
+            (float(x), float(y), float(x + w), float(y + h))
+            for (x, y, w, h) in faces
+            if w > 0 and h > 0
+        ]
+
+
+def anonymize_frame_fail_closed(
+    frame: np.ndarray,
+    face_bboxes: Sequence[Sequence[int | float]],
+    *,
+    padding_ratio: float = 0.15,
+    force_fallback_blur: bool = False,
+) -> np.ndarray:
+    """Anonymize face_bboxes with >=0.15 padding, or blur full frame on fail-closed fallback."""
+    if frame is None or frame.ndim < 2 or frame.size == 0:
+        raise ValueError("frame must be a non-empty image array")
+
+    valid_boxes = [
+        b
+        for b in face_bboxes
+        if len(b) == 4 and float(b[2]) > float(b[0]) and float(b[3]) > float(b[1])
+    ]
+    if valid_boxes:
+        return anonymize_faces(
+            frame,
+            valid_boxes,
+            padding_ratio=max(0.15, float(padding_ratio)),
+        )
+    if force_fallback_blur:
+        h, w = frame.shape[:2]
+        k = max(31, int(min(w, h) * 0.25) | 1)
+        return cv2.GaussianBlur(frame, (k, k), 0)
+    return frame.copy()
 
 
 @dataclass(slots=True, frozen=True)

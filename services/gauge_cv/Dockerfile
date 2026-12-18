@@ -24,8 +24,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     GAUGEVISION_MODBUS_HOST=0.0.0.0 \
     GAUGEVISION_MODBUS_PORT=15020 \
     YOLO_OFFLINE=1 \
-    OPENCV_IO_MAX_IMAGE_PIXELS=16777216 \
-    CUDA_VISIBLE_DEVICES=""
+    OPENCV_IO_MAX_IMAGE_PIXELS=16777216
 
 WORKDIR /app
 
@@ -33,15 +32,9 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt requirements.lock ./
-COPY wheels/ ./wheels/
+COPY requirements.txt ./
 
-RUN if [ "$OFFLINE_WHEELS" = "1" ]; then \
-        pip install --no-cache-dir --no-index --find-links=./wheels -r requirements.lock; \
-    else \
-        pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
-            --extra-index-url https://pypi.org/simple -r requirements.lock; \
-    fi && pip check && rm -rf ./wheels
+RUN pip install --no-cache-dir -r requirements.txt && pip check
 
 COPY app ./app
 COPY static ./static
@@ -59,4 +52,4 @@ EXPOSE 8443 15020
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
     CMD python -c "import ssl, urllib.request; urllib.request.urlopen('https://127.0.0.1:8443/api/health', context=ssl._create_unverified_context(), timeout=3)" || exit 1
 
-CMD ["python", "-B", "run.py", "--host", "0.0.0.0", "--port", "8443", "--device", "cpu"]
+CMD ["python", "-B", "run.py", "--host", "0.0.0.0", "--port", "8443"]

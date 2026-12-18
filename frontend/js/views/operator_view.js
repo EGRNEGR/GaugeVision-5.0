@@ -4,6 +4,7 @@ import {
   fetchGauges,
   loadLocalOperatorFeed,
   patchGauge,
+  testAlignment,
   pushLocalOperatorMessage,
   saveLocalOperatorFeed,
 } from "../api.js";
@@ -25,15 +26,29 @@ const WIZARD_STEPS = [
   "4. Тест и сохранение",
 ];
 
-function drawSyntheticGaugeFrame(ctx, w, h, gauge, opts = {}) {
-  const { shiftX = 0, shiftY = 0, rotDeg = 0, showTest = false } = opts;
+function calibrationFor(gauge, state, canvas) {
+  const { scale_min, scale_max, ...cal } = gauge.calibration || {};
+  const { x, y, w, h } = state.roi;
+  if (w <= 0 || h <= 0 || x < 0 || y < 0 || x + w > canvas.width || y + h > canvas.height) {
+    throw new Error("Выделите область прибора внутри кадра");
+  }
+  return {
+    ...cal,
+    v_min: cal.v_min ?? scale_min ?? 0,
+    v_max: cal.v_max ?? scale_max ?? 10,
+    fiducials: state.fiducials.map(({ x, y }) => ({ x, y })),
+    roi: {
+      mode: "manual",
+      cx: (x + w / 2) / canvas.width, cy: (y + h / 2) / canvas.height,
+      r: Math.min(w, h) / (2 * Math.min(canvas.width, canvas.height)),
+    },
+  };
+}
+
+function drawSyntheticGaugeFrame(ctx, w, h, gauge) {
   ctx.save();
   ctx.fillStyle = "#0b0e12";
   ctx.fillRect(0, 0, w, h);
-
-  ctx.translate(w / 2 + shiftX, h / 2 + shiftY);
-  ctx.rotate((rotDeg * Math.PI) / 180);
-  ctx.translate(-w / 2, -h / 2);
 
   // Subtle grid background (steel panel)
   ctx.strokeStyle = "#1d242c";
@@ -100,8 +115,8 @@ function drawSyntheticGaugeFrame(ctx, w, h, gauge, opts = {}) {
 
   // Needle
   const val = gauge?.reading?.value ?? 6.2;
-  const min = gauge?.calibration?.scale_min ?? 0;
-  const max = gauge?.calibration?.scale_max ?? 16;
+  const min = gauge?.calibration?.v_min ?? gauge?.calibration?.scale_min ?? 0;
+  const max = gauge?.calibration?.v_max ?? gauge?.calibration?.scale_max ?? 16;
   const ratio = Math.max(0, Math.min(1, (val - min) / Math.max(1e-6, max - min)));
   const needleAng = ((135 + ratio * 270) * Math.PI) / 180;
   ctx.strokeStyle = "#c4282d";
@@ -121,19 +136,11 @@ function drawSyntheticGaugeFrame(ctx, w, h, gauge, opts = {}) {
   ctx.textAlign = "center";
   ctx.fillText(gauge?.unit || "МПа", cx, cy + 44);
   ctx.restore();
-
-  if (showTest) {
-    ctx.save();
-    ctx.fillStyle = "rgba(82, 176, 115, 0.9)";
-    ctx.font = "bold 12px monospace";
-    ctx.fillText("ALIGN: template_affine | ROT_ERR: 0.18° | SCALE_ERR: 0.34%", 14, 22);
-    ctx.restore();
-  }
 }
 
 function renderRuler(gauge) {
-  const min = Number(gauge.calibration?.scale_min ?? 0);
-  const max = Number(gauge.calibration?.scale_max ?? 100);
+  const min = Number(gauge.calibration?.v_min ?? gauge.calibration?.scale_min ?? 0);
+  const max = Number(gauge.calibration?.v_max ?? gauge.calibration?.scale_max ?? 100);
   const span = Math.max(1e-6, max - min);
   const pct = (v) => Math.max(0, Math.min(100, ((v - min) / span) * 100));
   const th = gauge.thresholds || {};
@@ -213,7 +220,7 @@ export function renderOperatorView(root) {
       { x: 508, y: 88 },
     ],
     roi: { x: 180, y: 90, w: 280, h: 280 },
-    testDone: false,
+    testResult: "",
   };
 
   root.innerHTML = `
@@ -325,7 +332,7 @@ export function renderOperatorView(root) {
       .map((g) => {
         const cvStatus = resolveGaugeStatus(g);
         const level = g.reading?.level || "normal";
-        const span = (g.calibration?.scale_max ?? 100) - (g.calibration?.scale_min ?? 0);
+        const span = (g.calibration?.v_max ?? g.calibration?.scale_max ?? 100) - (g.calibration?.v_min ?? g.calibration?.scale_min ?? 0);
         const dec = decimalsForRange(span);
         const isSel = g.instrument_id === state.selectedId;
         const cls = [
@@ -365,7 +372,7 @@ export function renderOperatorView(root) {
     if (!g || !bodyEl) return;
     idEl.textContent = `${g.instrument_id} (${g.camera_id})`;
     const cvStatus = resolveGaugeStatus(g);
-    const span = (g.calibration?.scale_max ?? 100) - (g.calibration?.scale_min ?? 0);
+    const span = (g.calibration?.v_max ?? g.calibration?.scale_max ?? 100) - (g.calibration?.v_min ?? g.calibration?.scale_min ?? 0);
     const dec = decimalsForRange(span);
     bodyEl.innerHTML = `
       <div class="toolbar">
@@ -393,13 +400,6 @@ export function renderOperatorView(root) {
     const g = selectedGauge();
     if (state.uploadedImage) {
       ctx.drawImage(state.uploadedImage, 0, 0, canvas.width, canvas.height);
-    } else if (state.wizardStep === 3 && state.testDone) {
-      drawSyntheticGaugeFrame(ctx, canvas.width, canvas.height, g, {
-        shiftX: 8,
-        shiftY: -5,
-        rotDeg: 4.2,
-        showTest: true,
-      });
     } else {
       drawSyntheticGaugeFrame(ctx, canvas.width, canvas.height, g);
     }
@@ -465,11 +465,12 @@ export function renderOperatorView(root) {
     const basePx = Math.hypot(dx, dy);
     const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
 
+    if (state.wizardStep !== 3) state.testResult = "";
     if (state.wizardStep === 0) {
       ctrlEl.innerHTML = `
         <div class="toolbar">
           <div class="toolbar-group">
-            <button type="button" class="btn primary sm" id="wiz-capture">Захватить эталон с камеры</button>
+            <button type="button" class="btn primary sm" id="wiz-capture">Показать учебный кадр</button>
             <label class="btn sm">
               Загрузить файл
               <input type="file" id="wiz-file" accept="image/*" class="sr-only">
@@ -481,7 +482,7 @@ export function renderOperatorView(root) {
       ctrlEl.querySelector("#wiz-capture")?.addEventListener("click", () => {
         state.uploadedImage = null;
         drawWizardCanvas();
-        showToast("Эталонный кадр зафиксирован", "ok");
+        showToast("Показан синтетический кадр", "ok");
       });
       ctrlEl.querySelector("#wiz-file")?.addEventListener("change", (evt) => {
         const file = evt.target.files?.[0];
@@ -547,32 +548,44 @@ export function renderOperatorView(root) {
       ctrlEl.innerHTML = `
         <div class="toolbar">
           <div class="mono" style="font-size:0.75rem;">
-            ${state.testDone ? "Тест пройден: компенсация +4,2° успешна, ошибка 0,34% шкалы (допуск ≤ 1,5%)." : "Запустите проверку компенсации поворота на синтетическом сдвиге."}
+            ${escapeHtml(state.testResult || "Запустите проверку выравнивания на сервере КИПиА.")}
           </div>
           <div class="toolbar-group">
-            <button type="button" class="btn sm" id="wiz-run-test">Запустить тест (+4,2°)</button>
+            <button type="button" class="btn sm" id="wiz-run-test">Проверить</button>
             <button type="button" class="btn primary sm" id="wiz-save">Сохранить в калибровку</button>
           </div>
         </div>
       `;
-      ctrlEl.querySelector("#wiz-run-test")?.addEventListener("click", () => {
-        state.testDone = true;
-        renderWizard();
-        showToast("Автовыравнивание: точность 99,6% (template_affine)", "ok");
-      });
-      ctrlEl.querySelector("#wiz-save")?.addEventListener("click", async () => {
+      ctrlEl.querySelector("#wiz-run-test").addEventListener("click", async ({ currentTarget: btn }) => {
         if (!g) return;
-        const nextCal = {
-          ...(g.calibration || {}),
-          fiducials: state.fiducials,
-          roi: state.roi,
-        };
-        const res = await patchGauge(g.instrument_id, { calibration: nextCal });
-        g.calibration = nextCal;
-        if (res.status === 403) {
-          showToast("Роль operator: черновик реперов сохранён локально (требуется supervisor для PATCH)", "warn");
-        } else {
-          showToast(`Калибровка реперов для ${g.instrument_id} сохранена`, "ok");
+        btn.disabled = true;
+        btn.textContent = "Проверка…";
+        try {
+          const calibration = calibrationFor(g, state, canvas);
+          const result = await testAlignment({ instrument_id: g.instrument_id, calibration });
+          if (!btn.isConnected || selectedGauge() !== g) return;
+          const error = result.error_pct ?? result.scale_error_pct ?? result.error_percent ?? result.error_pct_scale ?? result.error_percent_of_scale ?? result.scale_error_percent;
+          if (!result.status) throw new Error("Нет статуса проверки от gauge_cv");
+          state.testResult = `${result.status} — ${Number.isFinite(error) ? "ошибка " + fmtNumber(error, 3) + "% шкалы" : "ошибка не измерена"}`;
+        } catch (err) {
+          if (!btn.isConnected || selectedGauge() !== g) return;
+          state.testResult = "Проверка не выполнена. " + err.message;
+        }
+        renderWizard();
+      });
+      ctrlEl.querySelector("#wiz-save").addEventListener("click", async ({ currentTarget: btn }) => {
+        if (!g) return;
+        btn.disabled = true;
+        try {
+          const calibration = calibrationFor(g, state, canvas);
+          const saved = await patchGauge(g.instrument_id, { calibration });
+          if (!saved.calibration?.fiducials) throw new Error("Сервер не подтвердил сохранение реперов");
+          g.calibration = saved.calibration;
+          showToast(`Калибровка ${g.instrument_id} сохранена`, "ok");
+        } catch (err) {
+          showToast(err.status === 403 ? "Сохранение доступно начальнику смены" : err.message, "alarm");
+        } finally {
+          btn.disabled = false;
         }
       });
     }
@@ -634,17 +647,22 @@ export function renderOperatorView(root) {
   async function selectGauge(instrumentId) {
     state.selectedId = instrumentId;
     const g = selectedGauge();
-    if (g?.calibration?.fiducials?.length === 2) {
-      state.fiducials = JSON.parse(JSON.stringify(g.calibration.fiducials));
-    }
-    if (g?.calibration?.roi) {
-      state.roi = { ...g.calibration.roi };
-    }
+    state.testResult = "";
+    state.uploadedImage = null;
+    state.fiducials = g?.calibration?.fiducials?.length === 2
+      ? g.calibration.fiducials.map(pt => ({ ...pt }))
+      : [{ x: 132, y: 84 }, { x: 508, y: 88 }];
+    const roi = g?.calibration?.roi;
+    const radius = roi?.r * Math.min(canvas.width, canvas.height);
+    state.roi = Number.isFinite(radius)
+      ? { x: roi.cx * canvas.width - radius, y: roi.cy * canvas.height - radius, w: radius * 2, h: radius * 2 }
+      : { x: 180, y: 90, w: 280, h: 280, ...roi };
     renderMatrix();
     renderWizard();
     renderDetail();
     if (g) {
       const hist = await fetchGaugeHistory(g.instrument_id, 60);
+      if (selectedGauge() !== g) return;
       state.history = hist.items;
       renderDetail();
     }
@@ -715,16 +733,26 @@ export function renderOperatorView(root) {
     ENDPOINTS.WS_OPERATOR,
     (msg) => {
       if (msg.type === "operator.task" || msg.type === "operator.comment") {
-        state.feed = loadLocalOperatorFeed();
+        if (!msg.data?.body) return;
+        const item = { ...msg.data, kind: msg.type === "operator.task" ? "task" : "comment", acked: false };
+        const duplicate = state.feed.some(m => m.timestamp === item.timestamp && m.event_id === item.event_id &&
+          m.author === item.author && m.body === item.body && m.kind === item.kind);
+        if (duplicate) return;
+        state.feed = [item, ...state.feed].slice(0, 60);
+        saveLocalOperatorFeed(state.feed);
         renderFeed();
         showToast(`Новое сообщение от ${msg.data?.author || "начальника смены"}`, "warn");
-      } else if (msg.type === "telemetry" && msg.data?.reading) {
-        const r = msg.data.reading;
-        const target = state.gauges.find(
-          (g) => g.instrument_id === r.instrument_id || g.camera_id === msg.data.camera_id
-        );
+      } else if (msg.data?.source === "gauge_cv") {
+        const r = msg.data.reading || msg.data.payload;
+        if (!r?.instrument_id) return;
+        const target = state.gauges.find(g => g.instrument_id === r.instrument_id);
         if (target) {
-          target.reading = r;
+          target.reading = {
+            ...(msg.data.reading ? {} : target.reading), ...r,
+            invalid_reason: r.invalid_reason ?? msg.data.invalid_reason,
+            diagnostic_status: r.diagnostic_status ?? msg.data.diagnostic_status,
+            event_type: r.event_type ?? msg.data.event_type,
+          };
           renderSummary();
           renderMatrix();
           if (target.instrument_id === state.selectedId) renderDetail();

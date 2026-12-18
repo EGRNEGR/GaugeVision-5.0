@@ -20,6 +20,7 @@ import unicodedata
 import uuid
 from collections import Counter
 from dataclasses import dataclass
+from datetime import UTC, datetime, time as day_time
 from pathlib import Path
 from typing import Any, Mapping, Protocol, Sequence, Self
 
@@ -463,6 +464,70 @@ def document_complete(chunks: Sequence[ParsedChunk]) -> bool:
     )
 
 
+def _timestamp(value: str, *, end: bool = False) -> datetime:
+    dt = datetime.fromisoformat(value)
+    if len(value) == 10 and end:
+        dt = datetime.combine(dt.date(), day_time.max)
+    return dt.astimezone(UTC) if dt.tzinfo else dt.replace(tzinfo=UTC)
+
+
+class PayloadFilters(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    shift_id: str | None = None
+    contour: str | None = None
+    zone_id: str | None = None
+    date_from: str | None = None
+    date_to: str | None = None
+
+    def model_post_init(self, context: Any) -> None:
+        start, end = self.bounds
+        if start and end and start > end:
+            raise ValueError("date_from must not exceed date_to")
+
+    @property
+    def bounds(self) -> tuple[datetime | None, datetime | None]:
+        return (
+            _timestamp(self.date_from) if self.date_from else None,
+            _timestamp(self.date_to, end=True) if self.date_to else None,
+        )
+
+    def _conditions(self):
+        for key in ("shift_id", "zone_id", "contour"):
+            value = getattr(self, key)
+            if value:
+                yield [(key, value), ("payload." + key, value)]
+        start, end = self.bounds
+        if start or end:
+            yield [("timestamp", (start, end)), ("payload.timestamp", (start, end))]
+
+    def matches(self, metadata: Mapping[str, Any]) -> bool:
+        payload = metadata.get("payload") or {}
+
+        def match(key, expected):
+            value = payload.get(key[8:]) if key.startswith("payload.") else metadata.get(key)
+            if isinstance(expected, tuple):
+                try:
+                    dt = _timestamp(str(value))
+                except ValueError:
+                    return False
+                start, end = expected
+                return (not start or dt >= start) and (not end or dt <= end)
+            return value == expected
+
+        return all(any(match(*pair) for pair in options) for options in self._conditions())
+
+    def qdrant_conditions(self) -> list[Any]:
+        def condition(key, expected):
+            field = "metadata." + key
+            if isinstance(expected, tuple):
+                start, end = expected
+                return models.FieldCondition(key=field, range=models.DatetimeRange(gte=start, lte=end))
+            return models.FieldCondition(key=field, match=models.MatchValue(value=expected))
+
+        return [models.Filter(should=[condition(*pair) for pair in options])
+                for options in self._conditions()]
+
+
 class _LocalPoint:
     def __init__(self, payload: dict[str, Any], score: float) -> None:
         self.payload = payload
@@ -517,7 +582,8 @@ class LocalVectorStore:
         self._persist()
 
     def query(
-        self, query_vector: Sequence[float], limit: int, excluded_doc_ids: set[str]
+        self, query_vector: Sequence[float], limit: int, excluded_doc_ids: set[str],
+        filters: PayloadFilters | None = None,
     ) -> list[_LocalPoint]:
         if not self._records:
             return []
@@ -528,6 +594,8 @@ class LocalVectorStore:
         scored: list[tuple[float, str, dict[str, Any]]] = []
         for pid, (vec, meta) in self._records.items():
             if excluded_doc_ids and meta.get("document_id") in excluded_doc_ids:
+                continue
+            if filters and not filters.matches(meta["metadata"]):
                 continue
             v = np.asarray(vec, dtype=np.float64)
             v_norm = float(np.linalg.norm(v))
@@ -906,13 +974,18 @@ class HybridRetriever:
                 ) from exc
             return len(keys)
 
-    def search(self, query: str, *, top_k: int | None = None) -> list[SearchResult]:
+    def search(
+        self, query: str, *, top_k: int | None = None,
+        filters: PayloadFilters | Mapping[str, Any] | None = None,
+    ) -> list[SearchResult]:
         """Return reranked candidates; dense-only matches need no lexical overlap."""
         if not query.strip():
             raise ValueError("query cannot be empty")
         limit = self.settings.rerank_top_k if top_k is None else top_k
         if limit < 1 or limit > 100:
             raise ValueError("top_k must be between 1 and 100")
+        if filters is not None and not isinstance(filters, PayloadFilters):
+            filters = PayloadFilters.model_validate(filters)
         effective_rerank_candidates = max(self.settings.rerank_candidates, limit)
         with self._lock:
             client = self._ready()
@@ -930,14 +1003,15 @@ class HybridRetriever:
                     limit=max(self.settings.dense_candidates, limit),
                     with_payload=True,
                     query_filter=models.Filter(
+                        must=filters.qdrant_conditions() if filters else None,
                         must_not=[
                             models.FieldCondition(
                                 key="document_id",
                                 match=models.MatchAny(any=sorted(self._pending_documents)),
                             )
-                        ]
+                        ] if self._pending_documents else None
                     )
-                    if self._pending_documents
+                    if self._pending_documents or filters
                     else None,
                 ).points
             elif self._local_store is not None:
@@ -945,6 +1019,7 @@ class HybridRetriever:
                     q_vec,
                     limit=max(self.settings.dense_candidates, limit),
                     excluded_doc_ids=self._pending_documents,
+                    filters=filters,
                 )
             else:
                 hits = []
@@ -960,7 +1035,7 @@ class HybridRetriever:
                     for key, score, tokens in zip(
                         self._ordered_ids, scores, self._token_sets, strict=True
                     )
-                    if tokens.intersection(terms)
+                    if tokens.intersection(terms) and (not filters or filters.matches(self._chunks[key].metadata))
                 }
                 if len(scores)
                 else {}
@@ -1034,13 +1109,13 @@ class HybridRetriever:
             )[:limit]
 
     def search_timed(
-        self, query: str, *, top_k: int | None = None
+        self, query: str, *, top_k: int | None = None, filters: PayloadFilters | None = None
     ) -> tuple[list[SearchResult], dict[str, float]]:
         """Return per-call timings while holding the index lock across measurement."""
         with self._lock:
             self._last_rerank_ms = 0.0
             started = time.perf_counter()
-            results = self.search(query, top_k=top_k)
+            results = self.search(query, top_k=top_k, filters=filters)
             elapsed = (time.perf_counter() - started) * 1000
             return results, {
                 "search_ms": max(0.0, elapsed - self._last_rerank_ms),
@@ -1048,11 +1123,11 @@ class HybridRetriever:
             }
 
     def search_trace(
-        self, query: str, *, top_k: int | None = None
+        self, query: str, *, top_k: int | None = None, filters: PayloadFilters | None = None
     ) -> tuple[list[SearchResult], dict[str, float], list[str], list[dict[str, Any]]]:
         """Capture pre-rerank candidates from the same retrieval call atomically."""
         with self._lock:
-            results, timing = self.search_timed(query, top_k=top_k)
+            results, timing = self.search_timed(query, top_k=top_k, filters=filters)
             return (
                 results,
                 timing,

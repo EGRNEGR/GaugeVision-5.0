@@ -18,6 +18,7 @@ import numpy as np
 from fastapi import HTTPException
 
 from . import config, db, demo, multigauge, vision
+from .reduced_ui import apply_freshness_contract
 from .stream_manager import encode_jpeg
 
 logger = logging.getLogger("gaugevision.multigauge")
@@ -195,9 +196,9 @@ class MultiGaugeServiceMixin:
         view = self.instrument_view(inst)
         source_id = inst["source_id"]
         st_info = self.streams.info(source_id)
-        rd = self.last.get(inst["id"])
-        if rd is not None:
-            rd = {**rd, **demo.compute_live_states(view, st_info, rd)}
+        rd_raw = self.last.get(inst["id"])
+        states = demo.compute_live_states(view, st_info, rd_raw)
+        rd, diag_status, inv_reason = apply_freshness_contract(view, states, rd_raw)
         raw = {**view, "status": self.streams.status_of(source_id), "stream": st_info, "reading": rd,
                "source_url": None}
         out = demo.unify_camera(raw, grid_pos=grid_pos, is_primary_demo=False)
@@ -206,6 +207,8 @@ class MultiGaugeServiceMixin:
         out["camera_id"] = source_id
         out["code"] = inst.get("code") or out["code"]
         out["group"] = src.get("name") or out.get("group")
+        out["diagnostic_status"] = diag_status
+        out["invalid_reason"] = inv_reason
         return out
 
     def public_source_instruments(self, source_id: str) -> list[dict[str, Any]]:

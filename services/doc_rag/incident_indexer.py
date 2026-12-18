@@ -20,22 +20,21 @@ if TYPE_CHECKING:
 
 LOGGER = logging.getLogger(__name__)
 
-INCIDENTS_TABLE_SQL = """
-CREATE TABLE IF NOT EXISTS incidents (
-    event_id TEXT PRIMARY KEY,
-    timestamp TEXT NOT NULL,
-    source TEXT NOT NULL,
-    camera_id TEXT NOT NULL,
-    event_type TEXT NOT NULL,
-    severity TEXT NOT NULL,
-    status TEXT NOT NULL DEFAULT 'new',
-    confidence REAL,
-    crop_path TEXT,
-    payload TEXT NOT NULL DEFAULT '{}',
-    reason TEXT,
-    updated_at TEXT
-);
-""".strip()
+# Only the gateway migration defines this table. Standalone service images
+# without the migration wait for the gateway to initialize the database.
+_MIGRATION = Path(__file__).resolve().parent.parent.parent / "shared/migrations/001_init.sql"
+_TABLE_START = "CREATE TABLE IF NOT EXISTS incidents ("
+INCIDENTS_TABLE_SQL = ""
+if _MIGRATION.is_file():
+    migration = _MIGRATION.read_text(encoding="utf-8")
+    _, marker, remainder = migration.partition(_TABLE_START)
+    if marker:
+        INCIDENTS_TABLE_SQL = marker + remainder.split(";", 1)[0] + ";"
+
+_COLUMNS = frozenset({
+    "event_id", "timestamp", "source", "camera_id", "event_type",
+    "severity", "status", "confidence", "crop_path", "payload",
+})
 
 _EVENT_TYPE_LABELS: dict[str, str] = {
     "GAUGE_THRESHOLD_BREACH": "Превышение уставки прибора КИПиА / манометра (GAUGE_THRESHOLD_BREACH, gauge threshold breach)",
@@ -66,8 +65,6 @@ class IncidentRecord(BaseModel):
     confidence: float | None = None
     crop_path: str | None = None
     payload: dict[str, Any] = Field(default_factory=dict)
-    reason: str | None = None
-    updated_at: str | None = None
 
 
 def ensure_incidents_schema(db_path: Path) -> None:
@@ -151,8 +148,6 @@ def format_incident_chunk(record: IncidentRecord) -> DocumentChunk:
     )
     sentence_2 = _format_payload_details(record.payload)
     lines = [sentence_1, sentence_2]
-    if record.reason:
-        lines.append(f"Причина изменения статуса: {record.reason}.")
     text = "\n".join(lines)
 
     doc_id = f"incident:{record.event_id}"
@@ -163,6 +158,7 @@ def format_incident_chunk(record: IncidentRecord) -> DocumentChunk:
         "event_id": record.event_id,
         "timestamp": record.timestamp,
         "source": record.source,
+        "contour": record.payload.get("contour") or record.source,
         "camera_id": record.camera_id,
         "event_type": record.event_type,
         "severity": record.severity,
@@ -194,10 +190,7 @@ def _rows_to_records(columns: list[str], rows: list[tuple[Any, ...]]) -> list[In
     records: list[IncidentRecord] = []
     for row in rows:
         row_dict = dict(zip(columns, row, strict=True))
-        raw_payload = row_dict.get("payload")
-        if raw_payload is None and "payload_json" in row_dict:
-            raw_payload = row_dict.get("payload_json")
-        row_dict["payload"] = _parse_payload(raw_payload)
+        row_dict["payload"] = _parse_payload(row_dict.get("payload"))
         records.append(IncidentRecord.model_validate(row_dict))
     return records
 
@@ -278,7 +271,7 @@ class IncidentIndexer:
     def sync_once(self) -> dict[str, int]:
         """Synchronize incidents synchronously using sqlite3."""
         if not self.db_path.is_file():
-            if not self.create_if_missing:
+            if not self.create_if_missing or not INCIDENTS_TABLE_SQL:
                 return {"added": 0, "updated": 0, "removed": 0, "total": self.indexed_count}
             ensure_incidents_schema(self.db_path)
 
@@ -287,17 +280,17 @@ class IncidentIndexer:
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='incidents'"
             ).fetchone()
             if not has_table:
-                if self.create_if_missing:
+                if self.create_if_missing and INCIDENTS_TABLE_SQL:
                     conn.execute(INCIDENTS_TABLE_SQL)
                     conn.commit()
                 return {"added": 0, "updated": 0, "removed": 0, "total": self.indexed_count}
 
             pragma_rows = conn.execute("PRAGMA table_info(incidents)").fetchall()
-            columns = [str(row[1]) for row in pragma_rows]
-            if not columns:
+            columns = [row[1] for row in pragma_rows if row[1] in _COLUMNS]
+            if "timestamp" not in columns:
                 return {"added": 0, "updated": 0, "removed": 0, "total": self.indexed_count}
-            col_sql = ", ".join(columns)
-            rows = conn.execute(f"SELECT {col_sql} FROM incidents ORDER BY timestamp DESC").fetchall()
+            col_sql = ", ".join(f'"{name}"' for name in columns)
+            rows = conn.execute(f'SELECT {col_sql} FROM incidents ORDER BY "timestamp" DESC').fetchall()
 
         records = _rows_to_records(columns, rows)
         return self._apply_records(records)
@@ -305,7 +298,7 @@ class IncidentIndexer:
     async def async_sync_once(self) -> dict[str, int]:
         """Synchronize incidents asynchronously using aiosqlite."""
         if not self.db_path.is_file():
-            if not self.create_if_missing:
+            if not self.create_if_missing or not INCIDENTS_TABLE_SQL:
                 return {"added": 0, "updated": 0, "removed": 0, "total": self.indexed_count}
             await async_ensure_incidents_schema(self.db_path)
 
@@ -315,19 +308,19 @@ class IncidentIndexer:
             )
             has_table = await cursor.fetchone()
             if not has_table:
-                if self.create_if_missing:
+                if self.create_if_missing and INCIDENTS_TABLE_SQL:
                     await conn.execute(INCIDENTS_TABLE_SQL)
                     await conn.commit()
                 return {"added": 0, "updated": 0, "removed": 0, "total": self.indexed_count}
 
             pragma_cursor = await conn.execute("PRAGMA table_info(incidents)")
             pragma_rows = await pragma_cursor.fetchall()
-            columns = [str(row[1]) for row in pragma_rows]
-            if not columns:
+            columns = [row[1] for row in pragma_rows if row[1] in _COLUMNS]
+            if "timestamp" not in columns:
                 return {"added": 0, "updated": 0, "removed": 0, "total": self.indexed_count}
-            col_sql = ", ".join(columns)
+            col_sql = ", ".join(f'"{name}"' for name in columns)
             data_cursor = await conn.execute(
-                f"SELECT {col_sql} FROM incidents ORDER BY timestamp DESC"
+                f'SELECT {col_sql} FROM incidents ORDER BY "timestamp" DESC'
             )
             rows = await data_cursor.fetchall()
 

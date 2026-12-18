@@ -251,6 +251,21 @@ class RAGSettings(_PydanticBaseSettings):
     llm_cpu_retry: bool = True
     nli_max_length: int = Field(default=512, ge=32, le=8192)
     document_root: Path = Path("data/documents")
+    generated_reports_dir: Path | None = None
+    pdf_ocr_enabled: bool = False
+    doc_rag_api_token: SecretStr = Field(default=SecretStr(""), validation_alias="DOC_RAG_API_TOKEN", repr=False)
+
+    @property
+    def reports_dir(self) -> Path:
+        root = (self.generated_reports_dir or self.document_root.parent / "generated_reports").resolve()
+        if root.is_relative_to(self.document_root):
+            raise ValueError("RAG_GENERATED_REPORTS_DIR must be outside document_root")
+        return root
+
+    @property
+    def requires_api_token(self) -> bool:
+        return bool(self.doc_rag_api_token.get_secret_value() or self.api_tokens)
+
     qdrant_path: Path = Field(
         default=Path("data/qdrant"),
         validation_alias=AliasChoices(
@@ -443,7 +458,7 @@ class RAGSettings(_PydanticBaseSettings):
             raise ValueError(
                 "API tokens must be unique, at least 32 characters, without edge spaces"
             )
-        if self.mode == "production" and not values:
+        if self.mode == "production" and not self.requires_api_token:
             raise ValueError("At least one API token is required in production")
         if not self.allow_fallback and self.llm_backend == "llama_cpp":
             for path in (self.embedding_model_path, self.reranker_model_path, self.nli_model_path):
@@ -477,7 +492,8 @@ class RAGSettings(_PydanticBaseSettings):
 
     def accepts_api_token(self, candidate: str) -> bool:
         """Compare every configured token without an early exit."""
-        accepted = False
+        service_token = self.doc_rag_api_token.get_secret_value()
+        accepted = bool(service_token) and secrets.compare_digest(candidate.encode(), service_token.encode())
         for token in self.api_tokens:
             accepted |= secrets.compare_digest(
                 candidate.encode("utf-8"), token.get_secret_value().encode("utf-8")

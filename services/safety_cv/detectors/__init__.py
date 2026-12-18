@@ -30,9 +30,11 @@ from .zones_fire_blur import (
     FireSmokeConfig,
     FireSmokeDetector,
     FireSmokeEvent,
+    HaarFaceDetector,
     PolygonZoneChecker,
     ZoneIntrusionEvent,
     anonymize_faces,
+    anonymize_frame_fail_closed,
 )
 
 __all__ = [
@@ -52,6 +54,7 @@ __all__ = [
     "FireSmokeEvent",
     "FrameQualityConfig",
     "FrameQualityResult",
+    "HaarFaceDetector",
     "PolygonZoneChecker",
     "PoseObservation",
     "VLMVerificationResult",
@@ -59,6 +62,7 @@ __all__ = [
     "VLMVerifierConfig",
     "ZoneIntrusionEvent",
     "anonymize_faces",
+    "anonymize_frame_fail_closed",
     "compute_ear",
     "compute_mar",
     "evaluate_frame_quality",

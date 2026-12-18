@@ -91,8 +91,6 @@ def _seed_incidents_db(db_path: Path) -> None:
                     },
                     ensure_ascii=False,
                 ),
-                None,
-                None,
             ),
             (
                 INCIDENT_2_ID,
@@ -105,8 +103,6 @@ def _seed_incidents_db(db_path: Path) -> None:
                 0.88,
                 "crops/cam-02/a1b2c3d4.jpg",
                 json.dumps({"zone_id": "zone-B", "track_id": "trk-14"}, ensure_ascii=False),
-                "Оператор предупреждён",
-                "2026-12-17T08:22:00Z",
             ),
             (
                 INCIDENT_3_ID,
@@ -119,16 +115,14 @@ def _seed_incidents_db(db_path: Path) -> None:
                 0.95,
                 "crops/cam-03/f9e8d7c6.jpg",
                 json.dumps({"class": "smoke", "zone_id": "zone-B"}, ensure_ascii=False),
-                None,
-                None,
             ),
         ]
         conn.executemany(
             """
             INSERT INTO incidents (
                 event_id, timestamp, source, camera_id, event_type, severity,
-                status, confidence, crop_path, payload, reason, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                status, confidence, crop_path, payload
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             rows,
         )
@@ -205,6 +199,7 @@ def test_summarize_multi_map_reduce_4_reports_mock_and_http_backend(
         assert resp.status_code == 200
         data = resp.json()
         assert data["refused"] is False
+        assert data["anchor_guard_passed"], data["anchor_violations"]
         assert data["report_count"] == 5
         assert len(data["sources"]) == 5
         assert len(data["citations"]) == 5
@@ -277,7 +272,10 @@ def test_generate_all_3_docx_templates_with_crop_image(
         encoding="utf-8",
     )
     reg_doc = pipeline.ingest_path("reglament_tb.md")
-    crop_png = _create_dummy_crop_png(tmp_path / "anonymized_crop.png")
+    crop_dir = pipeline.settings.document_root / "crops"
+    crop_dir.mkdir()
+    monkeypatch.setenv("CROP_ROOT", str(crop_dir))
+    crop_png = _create_dummy_crop_png(crop_dir / "anonymized_crop.png")
 
     indexer = IncidentIndexer(db_path, pipeline)
     app = create_app(pipeline=pipeline, incident_indexer=indexer)
@@ -328,7 +326,10 @@ def test_generate_all_3_docx_templates_with_crop_image(
         shift_data = shift_resp.json()
         assert shift_data["refused"] is False
         assert shift_data["template_type"] == "shift_supervisor_report"
+        assert shift_data["anchor_guard_passed"], shift_data["anchor_violations"]
         assert Path(shift_data["docx_path"]).is_file()
+        assert not Path(shift_data["docx_path"]).is_relative_to(pipeline.settings.document_root)
+        assert client.post("/ingest", json={"path": shift_data["docx_path"]}).status_code == 422
         assert shift_data["download_url"].startswith("/api/v1/rag/reports/")
 
         dl_resp = client.get(shift_data["download_url"])
@@ -362,3 +363,48 @@ def test_generate_all_3_docx_templates_with_crop_image(
         assert len(period_doc.tables[2].rows) >= 5  # sources citation table
 
     pipeline.close()
+
+
+def test_anchor_guard_on_final_drafts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import map_reduce
+    from llm_backend import MockLLMBackend
+
+    reports = [{"text": "Манометр g-07 показал 1.2 МПа.", "event_id": INCIDENT_1_ID}]
+    bad = f"Инцидент {INCIDENT_2_ID}, давление 12 МПа [S1]"
+    with _make_pipeline(tmp_path) as pipeline:
+        assert pipeline.summarize_multi(reports=reports)["anchor_guard_passed"]
+        monkeypatch.setattr(map_reduce, "_reduce_mock", lambda *args: (bad, {}))
+        monkeypatch.setattr(MockLLMBackend, "generate_report", lambda *args: bad)
+        for result in (pipeline.summarize_multi(reports=reports), pipeline.generate_report(reports=reports)):
+            assert result["anchor_guard_passed"] is False
+            assert {"12", INCIDENT_2_ID} <= set(result["anchor_violations"])
+    monkeypatch.setenv("RAG_NLI_ANCHOR_GUARD", "false")
+    with _make_pipeline(tmp_path) as pipeline:
+        assert "anchor_guard_passed" not in pipeline.summarize_multi(reports=reports)
+
+
+def test_relative_sqlite_crop_and_path_escape(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    from docx_generator import DocxReportGenerator
+
+    db = tmp_path / "incidents.db"
+    _seed_incidents_db(db)
+    root = tmp_path / "camera_storage"
+    monkeypatch.setenv("CROP_ROOT", str(root))
+    crop = root / "cam-02" / "a1b2c3d4.jpg"
+    crop.parent.mkdir(parents=True)
+    Image.new("RGB", (120, 80)).save(crop)
+    outside = _create_dummy_crop_png(tmp_path / "other.png")
+    generator = DocxReportGenerator()
+    for path in (str(outside), "../other.png", "crops/../other.png", "cam-02/file.txt"):
+        with pytest.raises(ValueError):
+            generator.resolve_crop_path(path)
+    assert generator.resolve_crop_path("cam-02/a1b2c3d4.jpg") == crop
+    assert generator.resolve_crop_path("crops/cam-02/a1b2c3d4.jpg") == crop
+    with _make_pipeline(tmp_path, db) as pipeline, TestClient(create_app(pipeline)) as client:
+        result = client.post("/reports/generate", json={
+            "event_ids": [INCIDENT_2_ID], "template_type": "safety_incident_act",
+            "response_format": "docx",
+        })
+        assert result.status_code == 200
+        assert result.headers["X-Crop-Embedded"] == "true"
+        assert len(Document(io.BytesIO(result.content)).inline_shapes) == 1

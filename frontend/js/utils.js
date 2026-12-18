@@ -89,17 +89,19 @@ export const GAUGE_STATUS_LABELS = {
 
 export function resolveGaugeStatus(gauge) {
   if (!gauge) return "STALE";
-  const explicit = gauge.cv_status || gauge.status;
-  if (explicit && GAUGE_STATUS_LABELS[explicit]) {
-    return explicit;
-  }
   const reading = gauge.reading;
-  if (!reading) return "STALE";
-  const q = String(reading.quality || "").toLowerCase();
-  if (q === "camera_shifted") return "CAMERA_SHIFTED";
-  if (q === "rejected_rate") return "REJECTED_RATE";
-  if (q === "occluded" || q === "partial_occlusion") return "OCCLUDED";
-  if (q === "stale" || q === "no_fresh_data" || reading.valid === false) return "STALE";
+  const codes = [reading, gauge].flatMap(item => [
+    item?.diagnostic_status, item?.invalid_reason, item?.event_type,
+    item?.quality, item?.level, item?.cv_status, item?.status,
+  ]).map(value => String(value || "").toUpperCase());
+  for (const code of codes) {
+    if (["PARTIAL_OCCLUSION", "SEVERE_GLARE", "UNREADABLE_DIAL", "SCALE_NOT_VISIBLE"].includes(code)) return "OCCLUDED";
+    if (["CAMERA_SHIFTED", "REJECTED_RATE", "OCCLUDED"].includes(code)) return code;
+  }
+  if (reading?.valid === false || codes.some(c => ["STALE", "GAUGE_STALE", "NO_FRESH_DATA"].includes(c))) {
+    return "STALE";
+  }
+  if (!reading && !codes.includes("VALID")) return "STALE";
   return "VALID";
 }
 

@@ -51,7 +51,7 @@ export function renderLoginView(root) {
           </label>
           <label class="field">
             <span class="field-label">Пароль</span>
-            <input class="input" id="login-pass" name="password" type="password" autocomplete="current-password" value="operator" required>
+            <input class="input" id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required>
           </label>
           <div id="login-error" class="muted" style="color:var(--alarm);min-height:1.1rem;"></div>
           <button class="btn primary" type="submit" id="login-submit">Войти в пульт</button>

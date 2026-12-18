@@ -1,6 +1,4 @@
-import { ragGenerateReport, ragQuery, ragSummarizeMulti } from "../api.js";
-import { DEMO_DOCUMENTS } from "../demo_data.js";
-import { downloadDocxReport } from "../docx_export.js";
+import { downloadReport, fetchRagIncidents, ragGenerateReport, ragQuery, ragSummarizeMulti } from "../api.js";
 import { escapeHtml, fmtNumber, showToast } from "../utils.js";
 
 const UUID_RE = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/g;
@@ -16,11 +14,12 @@ function linkifyIncidentIds(text) {
 export function renderSupRagTab(container, { onOpenIncident }) {
   const state = {
     messages: [],
-    selectedDocs: DEMO_DOCUMENTS.map((d) => d.document_id),
-    summaryText: "",
-    reportMarkdown: "",
-    reportSources: [],
-    activeCitation: null,
+    incidents: [],
+    documents: new Map(),
+    downloadUrl: null,
+    loading: true,
+    error: "",
+    revision: 0,
   };
 
   container.innerHTML = `
@@ -67,27 +66,35 @@ export function renderSupRagTab(container, { onOpenIncident }) {
           </div>
           <div class="block-body">
             <div class="field">
-              <span class="field-label">Документы для анализа (document_ids)</span>
-              <div id="rag-doc-list" class="field" style="gap:0.35rem;">
-                ${DEMO_DOCUMENTS.map(
-                  (doc) => `
-                    <label style="display:flex;align-items:center;gap:0.45rem;">
-                      <input type="checkbox" value="${escapeHtml(doc.document_id)}" checked data-rag-doc>
-                      <span>${escapeHtml(doc.title)}</span>
-                      <span class="mono dim" style="font-size:0.6875rem;">(${escapeHtml(doc.document_id)})</span>
-                    </label>
-                  `
-                ).join("")}
+              <span class="field-label">Источники отчёта и сводки</span>
+              <div class="toolbar-group" id="rag-filters">
+                <label>Смена<input class="input sm" name="shift_id" placeholder="ID смены"></label>
+                <label>Контур<select class="select sm" name="contour">
+                  <option value="">Все</option><option value="gauge_cv">КИПиА</option><option value="safety_cv">ТБ</option>
+                </select></label>
+                <label>Зона<input class="input sm" name="zone_id" placeholder="ID зоны"></label>
+                <label>С (UTC)<input class="input sm" type="date" name="date_from"></label>
+                <label>По (UTC)<input class="input sm" type="date" name="date_to"></label>
+                <button type="button" class="btn sm" id="rag-reload">Обновить</button>
               </div>
+              <div class="dim">До 500 последних инцидентов и документы из ответов поиска. Для общей сводки выберите 3–10 источников.</div>
+              <div id="rag-load-state" role="status"></div>
+              <div id="rag-doc-list" class="field" style="gap:0.35rem;max-height:14rem;overflow:auto;"></div>
             </div>
-
+            <label class="field">Шаблон
+              <select class="select" id="rag-template">
+                <option value="shift_supervisor_report">Сменный рапорт</option>
+                <option value="period_summary_report">Сводка за период</option>
+                <option value="safety_incident_act">Акт нарушения ТБ</option>
+              </select>
+            </label>
             <div class="field">
               <span class="field-label">Инструкции для генерации отчёта</span>
-              <textarea class="textarea" id="rag-instructions">Подготовь сводный сменный отчёт: критические уставки КИПиА, события CAMERA_SHIFTED, нарушения ТБ и план действий следующей смены.</textarea>
+              <textarea class="textarea" id="rag-instructions">Используй только выбранные источники и приведи ссылки на них.</textarea>
             </div>
 
             <div class="toolbar-group">
-              <button type="button" class="btn sm" id="rag-summarize-btn">Собрать сводный отчёт</button>
+              <button type="button" class="btn sm" id="rag-summarize-btn">Составить сводку</button>
               <button type="button" class="btn primary sm" id="rag-generate-btn">Сгенерировать отчёт</button>
               <button type="button" class="btn sm" id="rag-download-docx" disabled>Скачать .docx</button>
             </div>
@@ -110,6 +117,70 @@ export function renderSupRagTab(container, { onOpenIncident }) {
   function getSelectedDocIds() {
     return Array.from(container.querySelectorAll("[data-rag-doc]:checked")).map((el) => el.value);
   }
+
+  const list = container.querySelector("#rag-doc-list");
+  const status = container.querySelector("#rag-load-state");
+  const filters = container.querySelector("#rag-filters");
+  const download = container.querySelector("#rag-download-docx");
+  const template = container.querySelector("#rag-template");
+
+  function resetResults() {
+    state.revision++;
+    state.downloadUrl = null;
+    download.disabled = true;
+    container.querySelector("#rag-summary-box").hidden = true;
+    container.querySelector("#rag-report-box").hidden = true;
+  }
+
+  function renderSources() {
+    const selected = new Set(getSelectedDocIds());
+    const f = Object.fromEntries(Array.from(filters.querySelectorAll("[name]"), el => [el.name, el.value.trim()]));
+    const rows = new Map();
+    for (const event of state.incidents) {
+      const day = new Date(event.timestamp).toISOString().slice(0, 10);
+      const payload = event.payload || {};
+      if ((f.shift_id && String(payload.shift_id ?? "") !== f.shift_id) ||
+          (f.contour && event.source !== f.contour && payload.contour !== f.contour) ||
+          (f.zone_id && String(payload.zone_id ?? "") !== f.zone_id) ||
+          (f.date_from && day < f.date_from) || (f.date_to && day > f.date_to)) continue;
+      rows.set("incident:" + event.event_id,
+        `${day} — ${event.camera_id} / ${event.event_type} (${event.event_id.slice(0, 8)})`);
+    }
+    if (!Object.values(f).some(Boolean)) {
+      for (const [id, title] of state.documents) rows.set(id, title);
+    }
+    status.textContent = state.loading ? "Загрузка…" : state.error ||
+      (rows.size ? `Источников в списке — ${rows.size}` : "Нет источников по выбранным условиям.");
+    list.innerHTML = Array.from(rows, ([id, title]) => `
+      <label><input type="checkbox" data-rag-doc value="${escapeHtml(id)}" ${selected.has(id) ? "checked" : ""}>
+      ${escapeHtml(title)}</label>`).join("");
+  }
+
+  async function reload() {
+    state.loading = true;
+    state.error = "";
+    state.incidents = [];
+    resetResults();
+    renderSources();
+    const btn = container.querySelector("#rag-reload");
+    btn.disabled = true;
+    try {
+      state.incidents = await fetchRagIncidents();
+    } catch (err) {
+      state.error = "Не удалось получить инциденты. " + err.message;
+    } finally {
+      state.loading = false;
+      btn.disabled = false;
+      renderSources();
+    }
+  }
+
+  filters.addEventListener("input", () => { resetResults(); renderSources(); });
+  list.addEventListener("change", resetResults);
+  template.addEventListener("change", resetResults);
+  container.querySelector("#rag-instructions").addEventListener("input", resetResults);
+  container.querySelector("#rag-reload").addEventListener("click", reload);
+  reload();
 
   function renderChat() {
     const chatEl = container.querySelector("#rag-chat");
@@ -197,7 +268,13 @@ export function renderSupRagTab(container, { onOpenIncident }) {
     if (btn) btn.disabled = true;
     try {
       const res = await ragQuery(q, 8);
-      state.messages.push({ role: "assistant", response: res.data });
+      for (const src of res.sources || []) {
+        if (src.document_id && !state.incidents.some(e => "incident:" + e.event_id === src.document_id)) {
+          state.documents.set(src.document_id, src.source || src.document_id);
+        }
+      }
+      renderSources();
+      state.messages.push({ role: "assistant", response: res });
       renderChat();
     } catch (err) {
       showToast(err.message || "Ошибка запроса к FactRAG", "alarm");
@@ -218,53 +295,57 @@ export function renderSupRagTab(container, { onOpenIncident }) {
     btn.addEventListener("click", () => submitQuery(btn.dataset.quickQ));
   });
 
-  container.querySelector("#rag-summarize-btn")?.addEventListener("click", async () => {
-    const docIds = getSelectedDocIds();
-    if (docIds.length === 0) {
-      showToast("Выберите хотя бы один документ", "warn");
-      return;
-    }
-    const res = await ragSummarizeMulti(docIds);
-    state.summaryText = res.data.summary;
-    const box = container.querySelector("#rag-summary-box");
-    const txt = container.querySelector("#rag-summary-text");
-    if (box && txt) {
-      box.hidden = false;
-      txt.textContent = state.summaryText;
-    }
-    showToast("Сводный отчёт собран", "ok");
-  });
-
-  container.querySelector("#rag-generate-btn")?.addEventListener("click", async () => {
-    const docIds = getSelectedDocIds();
-    const instructions = container.querySelector("#rag-instructions")?.value.trim() || "Сменный отчёт";
-    if (docIds.length === 0) {
-      showToast("Выберите хотя бы один документ", "warn");
-      return;
-    }
-    try {
-      const res = await ragGenerateReport(docIds, instructions);
-      state.reportMarkdown = res.data.report_markdown;
-      state.reportSources = res.data.sources || [];
-      const box = container.querySelector("#rag-report-box");
-      const txt = container.querySelector("#rag-report-text");
-      const dlBtn = container.querySelector("#rag-download-docx");
-      if (box && txt) {
-        box.hidden = false;
-        txt.textContent = state.reportMarkdown;
+  for (const kind of ["summary", "report"]) {
+    const isReport = kind === "report";
+    const btn = container.querySelector(isReport ? "#rag-generate-btn" : "#rag-summarize-btn");
+    btn.addEventListener("click", async () => {
+      const ids = getSelectedDocIds();
+      if (!ids.length || ids.length > 10) return showToast("Выберите от 1 до 10 источников", "warn");
+      const revision = state.revision;
+      const box = container.querySelector(`#rag-${kind}-box`);
+      const text = container.querySelector(`#rag-${kind}-text`);
+      btn.disabled = true;
+      if (isReport) {
+        download.disabled = true;
+        state.downloadUrl = null;
       }
-      if (dlBtn) dlBtn.disabled = false;
-      showToast("Отчёт сформирован и готов к выгрузке в .docx", "ok");
+      box.hidden = false;
+      text.textContent = "Обработка источников…";
+      try {
+        const instructions = container.querySelector("#rag-instructions").value.trim() || template.selectedOptions[0].text;
+        const data = isReport ? await ragGenerateReport(ids, instructions, template.value) : await ragSummarizeMulti(ids);
+        if (revision !== state.revision) return;
+        const draft = isReport ? data.report_markdown : data.summary;
+        if (data.refused || !draft) throw new Error(draft || "Сервис не сформировал ответ");
+        if (data.anchor_guard_passed === false) {
+          throw new Error("Не подтверждены источниками — " + data.anchor_violations.join(", "));
+        }
+        const missing = ids.filter(id => !data.sources?.some(src => src.document_id === id));
+        if (missing.length) throw new Error("Нет данных в индексе для " + missing.join(", "));
+        text.textContent = draft;
+        if (isReport) {
+          if (!data.download_url) throw new Error("Сервер не вернул ссылку на DOCX");
+          state.downloadUrl = data.download_url;
+          download.disabled = false;
+        }
+      } catch (err) {
+        if (revision === state.revision) text.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+  download.addEventListener("click", async () => {
+    if (!state.downloadUrl) return;
+    download.disabled = true;
+    try {
+      await downloadReport(state.downloadUrl);
     } catch (err) {
-      showToast(err.message || "Ошибка генерации отчёта", "alarm");
+      showToast(err.message, "alarm");
+    } finally {
+      download.disabled = !state.downloadUrl;
     }
   });
 
-  container.querySelector("#rag-download-docx")?.addEventListener("click", () => {
-    if (!state.reportMarkdown) return;
-    downloadDocxReport(state.reportMarkdown, state.reportSources, "gaugevision_shift_report.docx");
-    showToast("Файл .docx сформирован и скачан", "ok");
-  });
-
-  return () => {};
+  return () => { state.revision++; };
 }

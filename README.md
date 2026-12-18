@@ -26,8 +26,8 @@
                            v                                  v
             +-----------------------------+    +-----------------------------+
             |      infra/go2rtc           |    |         frontend            |
-            |  WebRTC / Two-Way Audio /   |    |  SPA без сборщика (5173)    |
-            |  Browser Ingest (1984/8555) |    |  #/operator  | #/supervisor |
+            |  WebRTC / Two-Way Audio /   |    |  SPA через шлюз (HTTPS)     |
+            |  Browser Ingest (1984/8555) |    |  /operator  | /supervisor   |
             +-----------------------------+    +-----------------------------+
 ```
 
@@ -41,15 +41,15 @@
 | `services/doc_rag/` | Контур документации: гибридный поиск (BM25 + векторный/TF-IDF fallback), автоиндексатор таблицы `incidents`, двухэтапный Map-Reduce по 3–10 отчётам (`/api/v1/rag/summarize-multi`) и генерация `.docx` с таблицами и вставкой кропа (`/api/v1/rag/generate-report`). |
 | `shared/` | Общие Pydantic-схемы (`shared/schemas.py`), SQLite-слой (`shared/db.py`) и миграции (`shared/migrations/`). |
 | `infra/` | Конфигурация `mosquitto` (`infra/mosquitto/`) и `go2rtc` (`infra/go2rtc/go2rtc.yaml`, `ptt_manager.py`). |
-| `frontend/` | Лёгкий SPA на HTML5/CSS3/ES6 без `node_modules` с двумя режимами работы: `#/operator` и `#/supervisor`. |
+| `frontend/` | Лёгкий SPA на HTML5/CSS3/ES6 без `node_modules` с двумя режимами работы: `/operator` и `/supervisor`. |
 | `scripts/` | Скрипты локального запуска (`run_local_dev.ps1`), офлайн-бенчмарки (`benchmark_5_0.py`) и уведомления. |
 
 ### Два режима пользовательского интерфейса
 
-- **`#/operator`** — пульт дежурного оператора КИПиА: живые показания приборов по `/ws/operator`, мастер калибровки по 2 реперам, диагностические статусы (`VALID`, `STALE`, `CAMERA_SHIFTED`, `REJECTED_RATE`, `OCCLUDED`), быстрый переход в аварийный `/reduced` UI и выгрузка ZIP с трудными кропами.
-- **`#/supervisor`** — рабочее место начальника смены с тремя вкладками:
+- **`/operator`** — пульт дежурного оператора КИПиА: живые показания приборов по `/ws/operator`, мастер калибровки по 2 реперам, диагностические статусы (`VALID`, `STALE`, `CAMERA_SHIFTED`, `REJECTED_RATE`, `OCCLUDED`), быстрый переход в аварийный `/reduced` UI и выгрузка ZIP с трудными кропами.
+- **`/supervisor`** — рабочее место начальника смены с тремя вкладками:
   1. **Камеры ТБ** — WebRTC-потоки через `go2rtc`, Push-to-Talk (`PTTManager`, блокировка 30 с) и голосовые оповещения;
-  2. **Внештатные ситуации** — единая лента инцидентов КИПиА и ТБ (`/ws/incidents`), просмотр обезличенных кропов, смена статусов `new -> ack -> resolved / false_positive` и тепловая карта повторяющихся зон нарушений;
+  2. **Внештатные ситуации** — единая лента инцидентов КИПиА и ТБ (`/ws/incidents`), просмотр обезличенных кропов, смена статусов `new -> ack -> resolved / false_positive` и тепловая карта «день недели × час» по текущей выборке.
   3. **Документы (FactRAG)** — вопросы по регламентам и инцидентам с проверяемыми цитатами `[S#]`, сводка смены и выгрузка готовых `.docx`-отчётов.
 
 ---
@@ -70,15 +70,9 @@ Copy-Item .env.example .env
 .\scripts\run_local_dev.ps1
 ```
 
-Если запускаете сервисы вручную по отдельным терминалам:
+Шлюз раздаёт интерфейс по HTTPS. Откройте [пульт оператора](https://127.0.0.1:8000/operator) или [рабочее место начальника смены](https://127.0.0.1:8000/supervisor). Скрипт запускает также `gauge_cv` на порту 8443, `safety_cv` на 8002 и `doc_rag` на 8003.
 
-1. `gateway` (порт `8000`): `python -m uvicorn gateway.main:app --port 8000`
-2. `services/doc_rag` (порт `8003`): `python -m uvicorn api:app --app-dir services/doc_rag --port 8003`
-3. `services/gauge_cv` (порт `8443`): `python services/gauge_cv/run.py`
-4. `frontend` (порт `5173`): `python -m http.server 5173 --directory frontend`
-
-Откройте интерфейс: `http://localhost:5173/#/login`.
-Учётные записи стенда по умолчанию (`GATEWAY_*` в `.env`): `operator` / `operator`, `supervisor` / `supervisor`, `admin` / `admin`.
+Для Browser Ingest опубликуйте веб-интерфейс go2rtc (порт 1984) через отдельный защищённый HTTPS-прокси с поддержкой WebSocket. На смартфоне откройте `https://<хост-go2rtc>/webrtc.html?dst=demo_phone&media=camera+microphone`, разрешите доступ к камере и микрофону. Это [страница публикации go2rtc](https://github.com/AlexxIT/go2rtc/blob/master/www/links.html), её обслуживает медиасервер. Проверьте доступность WebRTC-порта 8555 с телефона и выберите `demo_phone` на вкладке камер.
 
 ### Вариант 2: запуск через Docker Compose
 
@@ -106,14 +100,16 @@ docker compose --profile apps up -d
 
 ## Реализованные возможности и офлайн-метрики
 
-Замеры выполнены на локальном тестовом стенде (`scripts/benchmark_5_0.py` и регрессионный прогон `services/gauge_cv`):
+Приведены результаты локального офлайн-прогона `scripts/benchmark_5_0.py` и регрессии `gauge_cv`. Для КИПиА использовали синтетические кадры со сдвигом, для шлюза — TestClient и временную SQLite, для FactRAG — `LLM_BACKEND=mock`. Время ответа FactRAG относится к запросу, генерация DOCX в этот замер не входит.
+
+Задержку WebRTC и воспроизведение звука проверяют с физической камерой или телефоном в целевой сети. Для оценки пропускной способности на нескольких камерах и скорости локальных нейросетей нужен отдельный прогон с реальными потоками, моделями и целевым GPU.
 
 | Подсистема / функция | Измеренный показатель / статус |
 | --- | --- |
-| Пайплайн КИПиА (`gauge_cv`) | **14.10 FPS**, задержка **P95 82.17 мс** |
-| Реперное выравнивание (2 репера) | Точность **99.0–99.6%**, ошибка **<= 0.25% шкалы** |
-| Шлюз `gateway` (запись инцидента в SQLite) | **30.49 мс** |
-| `doc_rag` FactRAG (`LLM_BACKEND=mock`) | **12.83 мс** |
+| Пайплайн КИПиА (`gauge_cv`) | **16,81 FPS**, задержка **P95 71,28 мс** |
+| Реперное выравнивание (2 репера) | Погрешность **≤ 0,25% шкалы** (в тесте 0,249%) |
+| Шлюз `gateway` (запись инцидента в SQLite) | **22,41 мс** |
+| `doc_rag` FactRAG (`LLM_BACKEND=mock`) | **5,09 мс** |
 | Сборщик трудных кропов (`hard_collector.py`) | Кольцевой буфер с авторотацией и выгрузкой `GET /api/v1/hard-cases/export.zip` |
 | Аварийный интерфейс и мониторинг | `GET /reduced` (без JS-фреймворков) и `GET /metrics` (Prometheus / OpenMetrics) |
 | Сводка смен и генерация `.docx` | Map-Reduce по 3–10 отчётам (`/api/v1/rag/summarize-multi`) + 3 шаблона `.docx` со вставкой кропа (`/api/v1/rag/generate-report`) |

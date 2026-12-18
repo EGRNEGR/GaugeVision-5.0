@@ -8,6 +8,7 @@ GaugeVision 5.0 (T-09) — Менеджер блокировки Push-to-Talk (P
 """
 from __future__ import annotations
 
+import posixpath
 import re
 import threading
 import time
@@ -23,9 +24,7 @@ _ALLOWED_AUDIO_EXTS = frozenset({".wav", ".mp3", ".ogg"})
 ALERT_PRESETS: dict[str, str] = {
     "no_helmet": "no_helmet.wav",
     "no_vest": "no_vest.wav",
-    "zone_intrusion": "zone_intrusion.mp3",
-    "evacuation": "evacuation.wav",
-    "gauge_alarm": "gauge_alarm.wav",
+    "zone_intrusion": "zone_intrusion.wav",
 }
 
 _CODEC_ARGS: dict[str, tuple[str, str, str]] = {
@@ -196,6 +195,16 @@ class PTTManager:
             del self._locks[cid]
             return True
 
+    def release_by_holder(self, user_id: str) -> list[str]:
+        """Освобождает все активные PTT-блокировки указанного пользователя и возвращает список camera_id."""
+        with self._lock:
+            now = float(self._clock())
+            self._purge_expired_locked(now)
+            released = [cid for cid, lk in self._locks.items() if lk.holder_id == user_id]
+            for cid in released:
+                del self._locks[cid]
+            return released
+
     def status(self, camera_id: str) -> PTTLock | None:
         """Возвращает текущую активную блокировку камеры или None."""
         cid = validate_camera_id(camera_id)
@@ -212,22 +221,50 @@ class PTTManager:
             return dict(self._locks)
 
 
+def _validate_safe_arg(value: str, name: str, *, allow_leading_dash: bool = True) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{name} не может быть пустым")
+    if any(ord(c) < 32 or c in {"#", "\0"} for c in value):
+        raise ValueError(f"Небезопасное значение {name}: {value!r}")
+    cleaned = value.strip()
+    if not allow_leading_dash and cleaned.startswith("-"):
+        raise ValueError(f"{name} не может начинаться с '-': {value!r}")
+    return cleaned
+
+
 def _resolve_audio_path(audio_source: str, alerts_dir: str = "/config/alerts") -> str:
     if not isinstance(audio_source, str) or not audio_source.strip():
         raise ValueError("audio_source не может быть пустым")
+    if any(ord(c) < 32 or c in {"#", "\\", "\0"} for c in audio_source):
+        raise ValueError(f"Небезопасный путь к аудиофайлу: {audio_source!r}")
+    if not isinstance(alerts_dir, str) or not alerts_dir.strip():
+        raise ValueError("alerts_dir не может быть пустым")
+    if any(ord(c) < 32 or c in {"#", "\\", "\0"} for c in alerts_dir):
+        raise ValueError(f"Небезопасный путь alerts_dir: {alerts_dir!r}")
+
     key = audio_source.strip()
-    base = PurePosixPath(alerts_dir)
+    base_norm = PurePosixPath(posixpath.normpath(alerts_dir.strip()))
     if key in ALERT_PRESETS:
-        return str(base / ALERT_PRESETS[key])
+        return str(base_norm / ALERT_PRESETS[key])
 
     candidate = PurePosixPath(key)
-    if ".." in candidate.parts:
+    if not candidate.parts or ".." in candidate.parts:
         raise ValueError(f"Небезопасный путь к аудиофайлу: {audio_source!r}")
+    if any(part.startswith("-") for part in candidate.parts):
+        raise ValueError(f"Небезопасный путь к аудиофайлу (ведущий '-'): {audio_source!r}")
     if candidate.suffix.lower() not in _ALLOWED_AUDIO_EXTS:
         raise ValueError(f"Неподдерживаемое расширение аудио: {candidate.suffix!r}")
+
     if candidate.is_absolute():
-        return str(candidate)
-    return str(base / candidate)
+        resolved = PurePosixPath(posixpath.normpath(str(candidate)))
+    else:
+        resolved = PurePosixPath(posixpath.normpath(str(base_norm / candidate)))
+
+    if not resolved.is_relative_to(base_norm) or resolved == base_norm:
+        raise ValueError(f"Путь к аудиофайлу выходит за пределы alerts_dir: {audio_source!r}")
+    if any(part.startswith("-") for part in resolved.parts):
+        raise ValueError(f"Небезопасный путь к аудиофайлу (ведущий '-'): {audio_source!r}")
+    return str(resolved)
 
 
 def build_tts_ffmpeg_command(
@@ -241,14 +278,16 @@ def build_tts_ffmpeg_command(
 ) -> list[str]:
     """Собирает argv-команду ffmpeg для отправки голосового предупреждения в backchannel камеры."""
     cid = validate_camera_id(camera_id)
+    safe_ffmpeg = _validate_safe_arg(ffmpeg_bin, "ffmpeg_bin", allow_leading_dash=False)
+    safe_rtsp_base = _validate_safe_arg(go2rtc_rtsp_base, "go2rtc_rtsp_base")
     codec_key = codec.strip().lower()
     if codec_key not in _CODEC_ARGS:
         raise ValueError(f"Неподдерживаемый аудиокодек: {codec!r}")
     enc, sample_rate, channels = _CODEC_ARGS[codec_key]
     src_path = _resolve_audio_path(audio_source, alerts_dir=alerts_dir)
-    target_url = f"{go2rtc_rtsp_base.rstrip('/')}/{cid}"
+    target_url = f"{safe_rtsp_base.rstrip('/')}/{cid}"
     return [
-        ffmpeg_bin,
+        safe_ffmpeg,
         "-hide_banner",
         "-loglevel",
         "warning",
@@ -279,9 +318,10 @@ def build_go2rtc_backchannel_post_url(
 ) -> str:
     """Формирует URL `POST /api/streams` go2rtc для проигрывания пресета в backchannel."""
     cid = validate_camera_id(camera_id)
+    safe_api_base = _validate_safe_arg(go2rtc_api_base, "go2rtc_api_base")
     src_path = _resolve_audio_path(audio_source, alerts_dir=alerts_dir)
     src_expr = f"ffmpeg:{src_path}#audio=opus#audio=pcmu"
-    base = go2rtc_api_base.rstrip("/")
+    base = safe_api_base.rstrip("/")
     return f"{base}/api/streams?dst={quote(cid, safe='')}&src={quote(src_expr, safe='')}"
 
 

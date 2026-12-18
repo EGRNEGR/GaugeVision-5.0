@@ -61,8 +61,6 @@ def _seed_incidents_db(db_path: Path) -> None:
                     },
                     ensure_ascii=False,
                 ),
-                None,
-                None,
             ),
             (
                 INCIDENT_2_ID,
@@ -74,9 +72,7 @@ def _seed_incidents_db(db_path: Path) -> None:
                 "ack",
                 0.88,
                 "crops/cam-02/a1b2c3d4.jpg",
-                json.dumps({"track_id": "trk-14"}, ensure_ascii=False),
-                "Оператор предупреждён",
-                "2026-12-17T08:22:00Z",
+                json.dumps({"track_id": "trk-14", "shift_id": "D", "zone_id": "zone-B"}, ensure_ascii=False),
             ),
             (
                 INCIDENT_3_ID,
@@ -89,16 +85,14 @@ def _seed_incidents_db(db_path: Path) -> None:
                 0.95,
                 "crops/cam-03/f9e8d7c6.jpg",
                 json.dumps({"class": "smoke"}, ensure_ascii=False),
-                None,
-                None,
             ),
         ]
         conn.executemany(
             """
             INSERT INTO incidents (
                 event_id, timestamp, source, camera_id, event_type, severity,
-                status, confidence, crop_path, payload, reason, updated_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                status, confidence, crop_path, payload
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             rows,
         )
@@ -205,6 +199,7 @@ def test_hybrid_search_ru_en_regulation_and_incidents(tmp_path: Path, monkeypatc
 
 def test_api_health_and_rag_query_with_citations(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("LLM_BACKEND", "mock")
+    monkeypatch.setenv("DOC_RAG_API_TOKEN", "local-test-token")
     db_path = tmp_path / "incidents.db"
     _seed_incidents_db(db_path)
     pipeline = _make_pipeline(tmp_path, db_path=db_path)
@@ -222,6 +217,24 @@ def test_api_health_and_rag_query_with_citations(tmp_path: Path, monkeypatch: py
         assert health_data["llm_backend"] == "mock"
         assert health_data["incidents_indexed"] == 3
         assert health_data["chunks"] >= 4
+
+        assert client.get("/docs").status_code == 401
+        assert client.post("/query", json={"query": "test"}).status_code == 401
+        client.headers["Authorization"] = "Bearer local-test-token"
+        single = client.post("/summarize", json={"document_id": reg_doc.document_id})
+        assert single.status_code == 200
+        assert single.json()["summary"] and single.json()["sources"][0]["document_id"] == reg_doc.document_id
+        filters = {
+            "shift_id": "D", "zone_id": "zone-B", "contour": "safety_cv",
+            "date_from": "2026-12-17", "date_to": "2026-12-17",
+        }
+        filtered = client.post("/query", json={"query": "Нарушение ТБ", "filters": filters})
+        assert filtered.status_code == 200
+        for key in ("dense_candidate_ids", "sparse_candidate_ids"):
+            assert filtered.json()[key] == [f"incident:{INCIDENT_2_ID}#0"]
+        assert client.post("/query", json={
+            "query": "Нарушение ТБ", **filters, "date_to": "2026-12-17T08:00:00Z",
+        }).json()["sources"] == []
 
         # Query 1: КИПиА HH pressure breach
         q1 = client.post(

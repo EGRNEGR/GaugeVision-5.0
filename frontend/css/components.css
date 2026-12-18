@@ -555,6 +555,11 @@
   display: block;
 }
 
+.cam-video-box [hidden],
+.rag-layout [hidden] {
+  display: none;
+}
+
 .cam-foot {
   background: var(--panel);
   padding: 0.45rem 0.65rem;

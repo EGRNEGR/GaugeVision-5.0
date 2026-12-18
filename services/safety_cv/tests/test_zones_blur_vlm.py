@@ -19,8 +19,10 @@ from detectors.zones_fire_blur import (
     CheckpointGateEvaluator,
     DangerZone,
     FireSmokeDetector,
+    HaarFaceDetector,
     PolygonZoneChecker,
     anonymize_faces,
+    anonymize_frame_fail_closed,
 )
 
 
@@ -153,3 +155,25 @@ def test_vlm_verifier_confidence_gating_and_mock_backend(monkeypatch) -> None:
         assert verifier.call_count == 1
 
     asyncio.run(_run_checks())
+
+
+def test_haar_face_detector_safe_init_and_fail_closed_anonymization() -> None:
+    detector = HaarFaceDetector(cascade_path="/nonexistent/haarcascade_frontalface_default.xml")
+    assert detector.available is False
+    frame = np.full((180, 220, 3), 120, dtype=np.uint8)
+    for row in range(40, 120, 8):
+        for col in range(60, 140, 8):
+            color = (240, 240, 240) if ((row + col) // 8) % 2 == 0 else (20, 20, 20)
+            frame[row : row + 8, col : col + 8] = color
+    assert detector.detect(frame) == []
+
+    # Fail-closed with empty face_bboxes and force_fallback_blur=True blurs entire frame.
+    blurred = anonymize_frame_fail_closed(frame, [], force_fallback_blur=True)
+    orig_var = float(cv2.Laplacian(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    blur_var = float(cv2.Laplacian(cv2.cvtColor(blurred, cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    assert blur_var < orig_var * 0.1
+
+    # With face_bboxes present, padding_ratio is at least 0.15.
+    roi_blurred = anonymize_frame_fail_closed(frame, [(60, 40, 140, 120)], padding_ratio=0.0)
+    # Pixel just outside original box (55, 45) should be blurred due to 0.15 padding (pad_x = 12).
+    assert not np.array_equal(roi_blurred[45, 55], frame[45, 55])

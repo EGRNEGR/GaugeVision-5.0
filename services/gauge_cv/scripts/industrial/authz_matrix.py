@@ -6,6 +6,7 @@ status codes and classifies the route:
   public      — anonymous gets something other than 401/403 (expected only for the allowlist);
   operator+ / engineer+ / admin — the lowest role that is not answered with 401/403;
   phone_token — WebSocket endpoint requiring a dedicated per-camera phone token.
+  device_token — ESP32 frame endpoint requiring X-Device-Token.
 Output: JSON to stdout (or --out file). Never touches real DBs: GAUGEVISION_DB -> temp dir.
 """
 from __future__ import annotations
@@ -14,6 +15,7 @@ import argparse
 import json
 import os
 import re
+import secrets
 import sys
 import tempfile
 from pathlib import Path
@@ -39,6 +41,7 @@ def _env() -> Path:
         "GAUGEVISION_DB": str(tmp / "gv.db"), "GAUGEVISION_DEMO": "0", "GAUGEVISION_AUTH_REQUIRED": "1",
         "CUDA_VISIBLE_DEVICES": "", "GAUGEVISION_DEVICE": "cpu", "YOLO_OFFLINE": "1",
         "GAUGEVISION_MODBUS_ENABLED": "0", "GAUGEVISION_MQTT_ENABLED": "0",
+        "GAUGEVISION_ESP32_DEVICE_TOKEN": secrets.token_hex(32),
         "GAUGEVISION_ADMIN_PASS": "t-admin-9f3k", "GAUGEVISION_ENGINEER_PASS": "t-eng-7d2q",
         "GAUGEVISION_OPERATOR_PASS": "t-op-5m1z", "GAUGEVISION_ALLOW_FAULT_INJECTION": "0",
     })
@@ -66,6 +69,13 @@ def _probe_http(c: Any, method: str, raw_path: str, route_type: str, tokens: dic
         rec["class"] = "public"
     elif rec["anonymous"] in (401, 403) and raw_path in STREAMING:
         rec["class"] = "stream"
+    elif (method, raw_path) == ("POST", "/api/v1/edge/esp32/frame"):
+        # An authenticated empty frame must reach image validation, never ingestion.
+        token = os.environ.get("GAUGEVISION_ESP32_DEVICE_TOKEN", "")
+        rec["invalid_device"] = c.post(path, headers={"X-Device-Token": "invalid"}).status_code
+        rec["device"] = c.post(path, headers={"X-Device-Token": token}).status_code
+        denied = all(rec[who] == 401 for who in ("anonymous", "operator", "engineer", "admin", "invalid_device"))
+        rec["class"] = "device_token" if token and denied and rec["device"] == 400 else None
     elif rec["anonymous"] in (401, 403):
         rec["class"] = next(
             (

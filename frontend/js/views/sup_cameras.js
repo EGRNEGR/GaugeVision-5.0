@@ -140,6 +140,12 @@ export function renderSupCamerasTab(container) {
     return state.cameras.find((c) => c.camera_id === state.selectedId) || state.cameras[0] || null;
   }
 
+  function hasVideo(cam) {
+    const video = container.querySelector("#cam-focus-video");
+    return cam.camera_id === state.selectedId && !video?.hidden && video?.srcObject &&
+      state.peerConn?.connectionState === "connected";
+  }
+
   function renderGrid() {
     const grid = container.querySelector("#cam-grid");
     if (!grid) return;
@@ -150,7 +156,8 @@ export function renderSupCamerasTab(container) {
         return `
           <button type="button" class="cam-tile ${isSel ? "is-selected" : ""}" data-cam-id="${escapeHtml(cam.camera_id)}">
             <div class="cam-video-box">
-              <canvas width="360" height="202" data-cam-canvas="${escapeHtml(cam.camera_id)}"></canvas>
+              ${hasVideo(cam) ? '<video data-live-video autoplay playsinline muted></video>' :
+                `<canvas width="360" height="202" data-cam-canvas="${escapeHtml(cam.camera_id)}"></canvas>`}
             </div>
             <div class="cam-foot">
               <div>
@@ -158,6 +165,7 @@ export function renderSupCamerasTab(container) {
                 <div class="dim" style="font-size:0.75rem;">${escapeHtml(cam.zone || "Пост ТБ")}</div>
               </div>
               <div class="toolbar-group">
+                <span class="tag">${hasVideo(cam) ? "WebRTC" : "Демо-превью"}</span>
                 <span class="mono dim" style="font-size:0.75rem;">${cam.fps != null ? fmtNumber(cam.fps, 1) + " fps" : "—"}</span>
                 <span class="tag ${cam.online ? "ok" : "stale"}">${cam.online ? "ONLINE" : "OFFLINE"}</span>
               </div>
@@ -167,6 +175,8 @@ export function renderSupCamerasTab(container) {
       })
       .join("");
 
+    const live = grid.querySelector("[data-live-video]");
+    if (live) live.srcObject = container.querySelector("#cam-focus-video").srcObject;
     grid.querySelectorAll("[data-cam-id]").forEach((btn) => {
       btn.addEventListener("click", () => selectCamera(btn.dataset.camId));
     });
@@ -190,7 +200,7 @@ export function renderSupCamerasTab(container) {
     const idEl = container.querySelector("#cam-active-id");
     const metaEl = container.querySelector("#cam-focus-meta");
     if (!cam || !metaEl) return;
-    idEl.textContent = cam.camera_id;
+    idEl.textContent = cam.camera_id + (hasVideo(cam) ? " — WebRTC" : " — демо-превью");
     metaEl.innerHTML = `
       <div class="kv-cell"><div class="kv-k">Статус</div><div class="kv-v">${cam.online ? "ONLINE" : "OFFLINE"}</div></div>
       <div class="kv-cell"><div class="kv-k">FPS</div><div class="kv-v">${cam.fps != null ? fmtNumber(cam.fps, 1) : "—"}</div></div>
@@ -232,6 +242,11 @@ export function renderSupCamerasTab(container) {
     }
     const videoEl = container.querySelector("#cam-focus-video");
     const focusCanvas = container.querySelector("#cam-focus-canvas");
+    videoEl.hidden = true;
+    videoEl.srcObject = null;
+    focusCanvas.hidden = false;
+    renderGrid();
+    renderFocusMeta();
     if (typeof RTCPeerConnection === "undefined") return false;
     let pc;
     try {
@@ -240,7 +255,10 @@ export function renderSupCamerasTab(container) {
       pc.addTransceiver("video", { direction: "recvonly" });
       pc.addTransceiver("audio", { direction: ptt ? "sendrecv" : "recvonly" });
 
-      if (ptt && navigator.mediaDevices?.getUserMedia) {
+      if (ptt?.presetStream) {
+        const sender = pc.getTransceivers().find(t => t.receiver.track.kind === "audio").sender;
+        await sender.replaceTrack(ptt.presetStream.getAudioTracks()[0]);
+      } else if (ptt && navigator.mediaDevices?.getUserMedia) {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           if (ptt.stopped || state.peerConn !== pc) {
@@ -255,17 +273,33 @@ export function renderSupCamerasTab(container) {
       }
 
       if (state.peerConn !== pc) return false;
-      pc.ontrack = (evt) => {
-        if (state.peerConn === pc && videoEl && evt.streams?.[0]) {
-          videoEl.srcObject = evt.streams[0];
-          videoEl.hidden = false;
-          if (focusCanvas) focusCanvas.hidden = true;
-        }
+      let videoTrack;
+      function syncVideo() {
+        if (state.peerConn !== pc || state.disposed) return;
+        const active = pc.connectionState === "connected" && videoTrack?.readyState === "live" && !videoTrack.muted;
+        videoEl.hidden = !active;
+        focusCanvas.hidden = !!active;
+        renderGrid();
+        renderFocusMeta();
+      }
+      pc.onconnectionstatechange = syncVideo;
+      pc.ontrack = ({ track }) => {
+        if (state.peerConn !== pc || track.kind !== "video") return;
+        videoTrack = track;
+        videoEl.srcObject = new MediaStream([track]);
+        track.onunmute = track.onmute = track.onended = syncVideo;
+        syncVideo();
       };
 
       const offer = await pc.createOffer();
       await pc.setLocalDescription(offer);
-      if (state.peerConn !== pc) return false;
+      // The offer is sent once over HTTP, with no separate ICE candidate endpoint.
+      const iceDeadline = performance.now() + 2000;
+      while (pc.iceGatheringState !== "complete" && performance.now() < iceDeadline) {
+        if (state.peerConn !== pc || ptt?.stopped) return false;
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
+      if (state.peerConn !== pc || ptt?.stopped) return false;
       const res = await sendWebRtcOffer(cameraId, {
         type: "offer",
         sdp: pc.localDescription?.sdp || offer.sdp,
@@ -307,6 +341,7 @@ export function renderSupCamerasTab(container) {
     const ptt = state.ptt;
     if (!ptt || ptt.stopped) return;
     ptt.stopped = true;
+    ptt.presetStream?.getTracks().forEach(track => track.stop());
     clearTimeout(ptt.timer);
     stopMic(ptt);
     setPttActive(false);
@@ -411,31 +446,76 @@ export function renderSupCamerasTab(container) {
     else void startPtt();
   });
 
+  // The gateway grants the exclusive PTT lease. Send the recorded phrase
+  // over its negotiated WebRTC backchannel, never to the local speakers.
+  async function sendPreset(cam, preset) {
+    if (state.ptt) throw new Error("Голосовой канал занят");
+    const started = performance.now();
+    const audio = new AudioContext();
+    const destination = audio.createMediaStreamDestination();
+    const ptt = {
+      cameraId: cam.camera_id, presetStream: destination.stream, stopped: false,
+      request: acquirePttLock(cam.camera_id),
+    };
+    state.ptt = ptt;
+    pttButton.disabled = true;
+    pttStatus.textContent = "Запрашиваем канал для предупреждения…";
+    try {
+      await audio.resume();
+      const lease = await ptt.request;
+      if (!lease.locked || ptt.stopped) {
+        throw new Error(lease.error || (lease.status === 409 ? "Канал занят" : "Нет доступа к PTT"));
+      }
+      ptt.timer = setTimeout(() => void stopPtt(), Math.max(0, started + lease.remaining_s * 1000 - performance.now()));
+      const response = await fetch(new URL(`../alerts/${preset}.wav`, import.meta.url));
+      if (!response.ok) throw new Error("Нет записи предупреждения");
+      const phrase = audio.createBufferSource();
+      phrase.buffer = await audio.decodeAudioData(await response.arrayBuffer());
+      phrase.connect(destination);
+      if (ptt.stopped || !await negotiateWebRtc(cam.camera_id, ptt)) throw new Error("Нет соединения WebRTC");
+      const pc = state.peerConn;
+      const deadline = performance.now() + 6000;
+      while (!ptt.stopped && pc.connectionState !== "connected" && performance.now() < deadline) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
+      const tx = pc.getTransceivers().find(t => t.sender.track?.kind === "audio");
+      if (ptt.stopped || pc.connectionState !== "connected" || !tx?.currentDirection?.includes("send")) {
+        throw new Error("Обратный аудиоканал недоступен");
+      }
+      pttStatus.textContent = "Передаём предупреждение…";
+      await new Promise(resolve => {
+        phrase.onended = resolve;
+        phrase.start();
+      });
+      if (ptt.stopped || pc.connectionState !== "connected") throw new Error("Передача прервана");
+      return "Передано в WebRTC, воспроизведение на камере не подтверждено";
+    } finally {
+      destination.stream.getTracks().forEach(track => track.stop());
+      if (state.ptt === ptt) await stopPtt();
+      await audio.close();
+    }
+  }
+
   container.querySelectorAll("[data-tts-text]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const cam = selectedCam();
-      const text = btn.dataset.ttsText;
       if (!cam) return;
-      if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utt = new SpeechSynthesisUtterance(text);
-          utt.lang = "ru-RU";
-          window.speechSynthesis.speak(utt);
-        } catch {
-          /* ignore */
-        }
+      btn.disabled = true;
+      let status;
+      try {
+        status = await sendPreset(cam, btn.dataset.ttsId);
+        showToast(status, "info");
+      } catch (err) {
+        status = "Ошибка передачи — " + err.message;
+        showToast(status, "alarm");
+      } finally {
+        btn.disabled = false;
       }
-      await sendWebRtcOffer(cam.camera_id, { type: "offer", sdp: "v=0\r\no=- 0 0 IN IP4 127.0.0.1\r\ns=tts\r\n" }).catch(
-        () => {}
-      );
       state.ttsLog.unshift({
-        camera_id: cam.camera_id,
-        time: new Date().toLocaleTimeString("ru-RU"),
-        text: `TTS: «${text}»`,
+        camera_id: cam.camera_id, time: new Date().toLocaleTimeString("ru-RU"),
+        text: `«${btn.dataset.ttsText}» — ${status}`,
       });
       renderTtsLog();
-      showToast(`Отправлено в ${cam.camera_id}: ${text}`, "ok");
     });
   });
 

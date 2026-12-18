@@ -23,9 +23,12 @@ import hashlib
 import json
 import logging
 import math
+import os
+import re
 import ssl
 import struct
 import time
+import uuid
 from collections import OrderedDict, deque
 from typing import Any
 
@@ -38,6 +41,260 @@ logger = logging.getLogger("gaugevision.scada")
 _STATUS_TO_CODE = {"normal": 0, "warning": 1, "alert": 2, "stale": 3}
 _IEEE754_QNAN_HI = 0x7FC0
 _IEEE754_QNAN_LO = 0x0000
+
+GAUGE_CV_EVENT_TYPES: frozenset[str] = frozenset({
+    "GAUGE_THRESHOLD_BREACH",
+    "GAUGE_STALE",
+    "CAMERA_SHIFTED",
+    "REJECTED_RATE",
+    "OCCLUDED",
+})
+_DEFAULT_LEGACY_PREFIX = "interrao/tec22/ktc/gaugevision"
+_CAM_ID_SANITIZE_RE = re.compile(r"[^A-Za-z0-9_-]+")
+_UUID_RE = re.compile(r"^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$", re.IGNORECASE)
+
+
+def normalize_camera_id(raw: str | None) -> str:
+    """Нормализует camera_id под контракт CONTRACTS.md (^[A-Za-z0-9_-]+$)."""
+    cleaned = _CAM_ID_SANITIZE_RE.sub("_", (raw or "").strip()).strip("_")
+    return cleaned or "cam-default"
+
+
+def to_rfc3339_utc(ts: str | None = None) -> str:
+    """Преобразует ISO-метку времени к UTC RFC 3339 с суффиксом Z."""
+    if ts and isinstance(ts, str):
+        try:
+            dt = _dt.datetime.fromisoformat(ts.strip().replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=_dt.timezone.utc)
+            return dt.astimezone(_dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        except ValueError:
+            pass
+    return _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def v1_mqtt_topic_prefix(explicit: str | None = None) -> str:
+    """Возвращает префикс топиков v1 (`gaugevision/v1` по умолчанию, с поддержкой env)."""
+    if explicit and explicit.strip():
+        return explicit.strip().strip("/")
+    env_pref = (
+        os.environ.get("GAUGEVISION_MQTT_TOPIC_PREFIX")
+        or os.environ.get("MQTT_TOPIC_PREFIX")
+        or ""
+    ).strip().strip("/")
+    if env_pref:
+        return env_pref
+    cfg_pref = (config.MQTT_TOPIC_PREFIX or "").strip().strip("/")
+    if cfg_pref and cfg_pref != _DEFAULT_LEGACY_PREFIX:
+        return cfg_pref
+    return "gaugevision/v1"
+
+
+def _map_severity(raw: str | None, *, default: str = "warning") -> str:
+    val = (raw or "").strip().lower()
+    if val in ("critical", "alert"):
+        return "critical"
+    if val == "warning":
+        return "warning"
+    if val == "info":
+        return "info"
+    return default
+
+
+def _sanitize_crop_path(crop_path: str | None) -> str | None:
+    if not crop_path or not isinstance(crop_path, str):
+        return None
+    norm = crop_path.strip().replace("\\", "/").lstrip("/")
+    if not norm or "\x00" in norm:
+        return None
+    parts = [p for p in norm.split("/") if p]
+    if not parts or any(p in (".", "..") for p in parts) or ":" in parts[0]:
+        return None
+    return "/".join(parts)
+
+
+def build_gauge_event_envelope(
+    event_type: str,
+    *,
+    camera_id: str,
+    payload: dict[str, Any],
+    severity: str = "warning",
+    confidence: float | None = None,
+    crop_path: str | None = None,
+    event_id: str | None = None,
+    timestamp: str | None = None,
+) -> dict[str, Any]:
+    """Собирает EventEnvelope v1 согласно CONTRACTS.md для одного из 5 событий КИПиА."""
+    ev_type = str(event_type).strip().upper()
+    if ev_type not in GAUGE_CV_EVENT_TYPES:
+        raise ValueError(f"Unsupported gauge_cv event_type: {event_type!r}")
+
+    ev_uuid = str(event_id).strip().lower() if (event_id and _UUID_RE.fullmatch(str(event_id).strip())) else str(uuid.uuid4())
+    cam_id = normalize_camera_id(camera_id)
+    ts_utc = to_rfc3339_utc(timestamp)
+    sev = _map_severity(severity, default="critical" if ev_type == "CAMERA_SHIFTED" else "warning")
+
+    conf_val: float | None = None
+    if confidence is not None:
+        try:
+            cf = float(confidence)
+            if math.isfinite(cf):
+                conf_val = round(max(0.0, min(1.0, cf)), 4)
+        except (TypeError, ValueError):
+            conf_val = None
+
+    raw_p = _sanitize_json_obj(dict(payload or {}))
+    clean_p: dict[str, Any]
+    if ev_type == "GAUGE_THRESHOLD_BREACH":
+        sp = str(raw_p.get("setpoint") or "").upper()
+        if sp not in ("LL", "L", "H", "HH"):
+            raise ValueError(f"Invalid threshold setpoint: {sp!r}")
+        val_f = raw_p.get("value")
+        sp_val_f = raw_p.get("setpoint_value")
+        if not isinstance(val_f, (int, float)) or not math.isfinite(float(val_f)):
+            raise ValueError("GAUGE_THRESHOLD_BREACH requires finite numeric value")
+        if not isinstance(sp_val_f, (int, float)) or not math.isfinite(float(sp_val_f)):
+            raise ValueError("GAUGE_THRESHOLD_BREACH requires finite numeric setpoint_value")
+        clean_p = {
+            **raw_p,
+            "instrument_id": str(raw_p.get("instrument_id") or cam_id),
+            "value": float(val_f),
+            "unit": str(raw_p.get("unit") or ""),
+            "setpoint": sp,
+            "setpoint_value": float(sp_val_f),
+        }
+    elif ev_type == "GAUGE_STALE":
+        lvt = raw_p.get("last_valid_ts")
+        clean_p = {
+            **raw_p,
+            "instrument_id": str(raw_p.get("instrument_id") or cam_id),
+            "last_valid_ts": to_rfc3339_utc(lvt) if isinstance(lvt, str) and lvt.strip() else None,
+        }
+    elif ev_type == "CAMERA_SHIFTED":
+        clean_p = {
+            **raw_p,
+            "reason": str(raw_p.get("reason") or "camera_shifted"),
+        }
+    elif ev_type == "REJECTED_RATE":
+        rr = float(raw_p.get("rejected_rate") or 0.0)
+        ws = float(raw_p.get("window_s") or 60.0)
+        clean_p = {
+            **raw_p,
+            "instrument_id": str(raw_p.get("instrument_id") or cam_id),
+            "rejected_rate": max(0.0, min(1.0, rr if math.isfinite(rr) else 0.0)),
+            "window_s": ws if (math.isfinite(ws) and ws > 0.0) else 60.0,
+        }
+    else:  # OCCLUDED
+        clean_p = {
+            **raw_p,
+            "instrument_id": str(raw_p.get("instrument_id") or cam_id),
+            "reason": str(raw_p.get("reason") or "occluded"),
+        }
+
+    return {
+        "event_id": ev_uuid,
+        "timestamp": ts_utc,
+        "source": "gauge_cv",
+        "camera_id": cam_id,
+        "event_type": ev_type,
+        "severity": sev,
+        "status": "new",
+        "confidence": conf_val,
+        "crop_path": _sanitize_crop_path(crop_path),
+        "payload": clean_p,
+    }
+
+
+def item_to_event_envelope(item: dict[str, Any]) -> dict[str, Any] | None:
+    """Адаптирует запись Store-and-Forward / EventLog в EventEnvelope v1 (или None для обычной телеметрии)."""
+    raw = item.get("payload")
+    if not isinstance(raw, dict):
+        return None
+    if isinstance(raw.get("v1_envelope"), dict):
+        env = raw["v1_envelope"]
+        return build_gauge_event_envelope(
+            env["event_type"],
+            camera_id=str(env.get("camera_id") or item.get("channel_id") or "cam-default"),
+            payload=dict(env.get("payload") or {}),
+            severity=str(env.get("severity") or item.get("severity") or "warning"),
+            confidence=env.get("confidence"),
+            crop_path=env.get("crop_path"),
+            event_id=str(env.get("event_id") or item.get("event_uuid") or ""),
+            timestamp=str(env.get("timestamp") or item.get("created_at") or ""),
+        )
+
+    ev_uuid = item.get("event_uuid")
+    created_at = item.get("created_at")
+    ptype = str(item.get("payload_type") or "").lower()
+    ev_type = str(raw.get("event_type") or "").upper()
+    cam_id = str(raw.get("camera_id") or raw.get("source_id") or item.get("channel_id") or raw.get("cam_id") or "cam-default")
+    inst_id = str(raw.get("instrument_id") or raw.get("cam_id") or item.get("channel_id") or cam_id)
+
+    if ev_type in GAUGE_CV_EVENT_TYPES:
+        ep = dict(raw.get("event_payload") or {})
+        if ev_type == "GAUGE_STALE":
+            ep.setdefault("instrument_id", inst_id)
+            ep.setdefault("last_valid_ts", raw.get("last_valid_ts"))
+        elif ev_type == "CAMERA_SHIFTED":
+            ep.setdefault("reason", raw.get("reason") or "camera_shifted")
+        elif ev_type == "REJECTED_RATE":
+            ep.setdefault("instrument_id", inst_id)
+            ep.setdefault("rejected_rate", raw.get("rejected_rate", 0.0))
+            ep.setdefault("window_s", raw.get("window_s", 60.0))
+        elif ev_type == "OCCLUDED":
+            ep.setdefault("instrument_id", inst_id)
+            ep.setdefault("reason", raw.get("reason") or "occluded")
+        return build_gauge_event_envelope(
+            ev_type,
+            camera_id=cam_id,
+            payload=ep,
+            severity=str(raw.get("severity") or item.get("severity") or "warning"),
+            confidence=raw.get("confidence"),
+            crop_path=raw.get("crop_path"),
+            event_id=ev_uuid,
+            timestamp=str(raw.get("ts") or created_at or ""),
+        )
+
+    if ptype == "alarm" and str(raw.get("kind") or "alarm") == "alarm":
+        lv = str(raw.get("level") or item.get("severity") or "").lower()
+        sp = str(raw.get("setpoint") or "").upper()
+        val = raw.get("value")
+        sp_val = raw.get("setpoint_value")
+        if lv in ("warning", "alert", "critical") and sp in ("LL", "L", "H", "HH") \
+                and isinstance(val, (int, float)) and math.isfinite(float(val)) \
+                and isinstance(sp_val, (int, float)) and math.isfinite(float(sp_val)):
+            return build_gauge_event_envelope(
+                "GAUGE_THRESHOLD_BREACH",
+                camera_id=cam_id,
+                payload={
+                    "instrument_id": inst_id,
+                    "value": float(val),
+                    "unit": str(raw.get("unit") or ""),
+                    "setpoint": sp,
+                    "setpoint_value": float(sp_val),
+                },
+                severity="critical" if lv in ("alert", "critical") else "warning",
+                confidence=raw.get("confidence"),
+                crop_path=raw.get("crop_path"),
+                event_id=ev_uuid,
+                timestamp=str(raw.get("ts") or created_at or ""),
+            )
+
+    if ptype == "health" and str(raw.get("text") or "").lower() in ("offline", "stale", "no_fresh_data"):
+        return build_gauge_event_envelope(
+            "GAUGE_STALE",
+            camera_id=cam_id,
+            payload={
+                "instrument_id": inst_id,
+                "last_valid_ts": raw.get("last_valid_ts"),
+            },
+            severity="warning",
+            confidence=None,
+            crop_path=None,
+            event_id=ev_uuid,
+            timestamp=str(raw.get("ts") or created_at or ""),
+        )
+    return None
 
 
 def _sanitize_json_obj(obj: Any) -> Any:
@@ -930,8 +1187,10 @@ class MqttAsyncAdapter:
         *,
         seq_id: int | None = None,
         qos: int | None = None,
+        topic_prefix: str | None = None,
     ) -> bool:
-        topic = f"{config.MQTT_TOPIC_PREFIX.rstrip('/')}/{subtopic.lstrip('/')}"
+        prefix = (config.MQTT_TOPIC_PREFIX if topic_prefix is None else topic_prefix).rstrip("/")
+        topic = f"{prefix}/{subtopic.lstrip('/')}"
         clean_payload = _sanitize_json_obj(payload)
         raw = json.dumps(clean_payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
         ts = utcnow_iso()
@@ -1054,6 +1313,24 @@ class ScadaGateway:
         await self.modbus.stop()
         await self.mqtt.close()
 
+    async def publish_event_envelope(
+        self,
+        envelope: dict[str, Any],
+        *,
+        prefix: str | None = None,
+        seq_id: int | None = None,
+    ) -> bool:
+        """Публикует событие КИПиА в формате EventEnvelope (CONTRACTS.md) в {prefix}/events/gauge_cv/{camera_id}."""
+        cam_id = normalize_camera_id(str(envelope.get("camera_id") or "cam-default"))
+        v1_prefix = v1_mqtt_topic_prefix(prefix)
+        return await self.mqtt.publish(
+            f"events/gauge_cv/{cam_id}",
+            envelope,
+            seq_id=seq_id,
+            qos=1,
+            topic_prefix=v1_prefix,
+        )
+
     async def deliver_batch(self, items: list[dict[str, Any]]) -> BatchDelivery:
         """
         Доставляет пачку сообщений в MQTT (и локальный инспектор).
@@ -1092,6 +1369,13 @@ class ScadaGateway:
             if not ok:
                 self.messages_delivered += delivered_in_batch
                 return BatchDelivery(delivered_in_batch, total)
+
+            envelope = item_to_event_envelope(item)
+            if envelope is not None:
+                ok_env = await self.publish_event_envelope(envelope, seq_id=item.get("seq_id"))
+                if not ok_env:
+                    self.messages_delivered += delivered_in_batch
+                    return BatchDelivery(delivered_in_batch, total)
 
             # Если к событию приложен доказательный кадр (DEF-06) — передаём его отдельным сообщением frame
             if isinstance(frame_blob, (bytes, bytearray)) and len(frame_blob) > 0:

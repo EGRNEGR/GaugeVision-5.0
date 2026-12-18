@@ -293,6 +293,24 @@ def validate_network_stream_url(cam_type: str, url: str) -> str:
     return url
 
 
+_DEVICE_INDEX_RE = re.compile(r"^\d{1,3}$")
+_DEVICE_V4L_RE = re.compile(r"^/dev/video\d+$")
+
+
+def validate_device_source(raw: str | None) -> str:
+    """Допускает для cam_type='device' только числовой индекс (0..999) или /dev/videoN (защита от SSRF/Path Traversal)."""
+    cleaned = (raw or "").strip()
+    if not cleaned:
+        return "0"
+    if "\x00" in cleaned:
+        raise ValueError("Источник устройства содержит недопустимый NUL-байт")
+    if _DEVICE_INDEX_RE.fullmatch(cleaned) or _DEVICE_V4L_RE.fullmatch(cleaned):
+        return cleaned
+    raise ValueError(
+        "Для локального устройства (device) допускается только числовой индекс (например, 0) или /dev/videoN"
+    )
+
+
 def validate_video_file_path(raw_path: str, allowed_root: Path | None = None) -> str:
     """
     Строгая валидация пути видеофайла (DEF-07):
@@ -333,7 +351,7 @@ def validate_video_file_path(raw_path: str, allowed_root: Path | None = None) ->
     return str(rel).replace("\\", "/")
 
 
-_TOKEN_QUERY_RE = re.compile(r"((?:^|[?&])(?:token|access_token|api_key)=)[^&\s\"']+", re.IGNORECASE)
+_TOKEN_QUERY_RE = re.compile(r"((?:^|[?&])(?:token|access_token|api_key|device_token)=)[^&\s\"']+", re.IGNORECASE)
 
 
 def redact_secrets_in_text(text: str) -> str:

@@ -205,7 +205,12 @@ export function renderSupIncidentsTab(container, { initialEventId = null } = {})
     const inc = selectedIncident();
     const idEl = container.querySelector("#inc-det-id");
     const bodyEl = container.querySelector("#inc-detail-body");
-    if (!inc || !bodyEl) return;
+    if (!bodyEl) return;
+    if (!inc) {
+      idEl.textContent = "—";
+      bodyEl.textContent = "Нет событий по выбранным фильтрам.";
+      return;
+    }
     idEl.textContent = inc.event_id;
 
     const cropUrl = `${RUNTIME.API_BASE}${ENDPOINTS.incidentCrop(inc.event_id)}`;
@@ -283,8 +288,7 @@ export function renderSupIncidentsTab(container, { initialEventId = null } = {})
       }
       try {
         const res = await updateIncidentStatus(inc.event_id, targetStatus, reason);
-        const idx = state.incidents.findIndex((x) => x.event_id === inc.event_id);
-        if (idx >= 0) state.incidents[idx] = res.item;
+        applyIncident(res.item);
         renderList();
         renderDetail();
         showToast(`Статус инцидента обновлён: ${targetStatus}`, "ok");
@@ -313,12 +317,31 @@ export function renderSupIncidentsTab(container, { initialEventId = null } = {})
     });
   }
 
-  async function load() {
-    const res = await fetchIncidents(state.filters);
-    state.incidents = res.items;
-    if (!state.selectedId && state.incidents.length > 0) {
-      state.selectedId = state.incidents[0].event_id;
+  let pending = null;
+  let connectedBefore = false;
+  function applyIncident(event) {
+    if (!event?.event_id) return;
+    pending?.set(event.event_id, event);
+    const matches = Object.entries(state.filters).every(([key, value]) => !value || event[key] === value);
+    const index = state.incidents.findIndex(i => i.event_id === event.event_id);
+    if (index !== -1) state.incidents.splice(index, 1);
+    if (matches) {
+      state.incidents.unshift(event);
+      state.incidents.sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp));
+      state.incidents.length = Math.min(state.incidents.length, 100);
     }
+    state.selectedId = selectedIncident()?.event_id || null;
+  }
+
+  async function load() {
+    const changes = new Map();
+    pending = changes;
+    const res = await fetchIncidents({ ...state.filters });
+    if (pending !== changes) return;
+    pending = null;
+    state.incidents = res.items;
+    for (const event of changes.values()) applyIncident(event);
+    state.selectedId = selectedIncident()?.event_id || null;
     renderList();
     renderDetail();
   }
@@ -335,17 +358,17 @@ export function renderSupIncidentsTab(container, { initialEventId = null } = {})
   const disconnectWs = connectChannelWs(
     ENDPOINTS.WS_INCIDENTS,
     (msg) => {
-      if (msg.type === "incident.created" && msg.data) {
-        state.incidents = [msg.data, ...state.incidents.filter((i) => i.event_id !== msg.data.event_id)];
-        renderList();
-      } else if (msg.type === "incident.updated" && msg.data) {
-        const idx = state.incidents.findIndex((i) => i.event_id === msg.data.event_id);
-        if (idx >= 0) state.incidents[idx] = msg.data;
-        renderList();
-        if (state.selectedId === msg.data.event_id) renderDetail();
-      }
+      if (!["incident.created", "incident.updated"].includes(msg.type) || !msg.data) return;
+      const previous = state.selectedId;
+      applyIncident(msg.data);
+      renderList();
+      if (previous !== state.selectedId || msg.data.event_id === state.selectedId) renderDetail();
     },
     (wsState) => {
+      if (wsState === "online") {
+        if (connectedBefore) load();
+        connectedBefore = true;
+      }
       state.wsState = wsState;
       if (wsBadge) {
         wsBadge.textContent =
@@ -355,5 +378,5 @@ export function renderSupIncidentsTab(container, { initialEventId = null } = {})
   );
 
   load();
-  return () => disconnectWs();
+  return () => { pending = null; disconnectWs(); };
 }

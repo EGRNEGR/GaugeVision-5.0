@@ -195,6 +195,7 @@ class DocumentParser:
         chunking: ChunkingConfig | None = None,
         *,
         tokenizer: TokenCounter | None = None,
+        pdf_ocr_enabled: bool = False,
         max_pages: int = 500,
         max_file_bytes: int = 100 * 1024 * 1024,
     ) -> None:
@@ -212,6 +213,7 @@ class DocumentParser:
         self.tokenizer = tokenizer
         if max_pages < 1 or max_file_bytes < 1:
             raise ValueError("Document limits must be positive")
+        self.pdf_ocr_enabled = pdf_ocr_enabled
         self.max_pages = max_pages
         self.max_file_bytes = max_file_bytes
 
@@ -231,6 +233,7 @@ class DocumentParser:
                 overlap_tokens=settings.chunk_overlap_tokens,
             ),
             tokenizer=tokenizer,
+            pdf_ocr_enabled=settings.pdf_ocr_enabled,
             max_pages=settings.max_document_pages,
             max_file_bytes=settings.max_upload_file_size_mb * 1024 * 1024,
         )
@@ -548,6 +551,22 @@ class DocumentParser:
         if pending:
             yield emit(pending)
 
+    @staticmethod
+    def _ocr_page(path: Path, page: int) -> str:
+        try:
+            import pytesseract
+            from pdf2image import convert_from_path
+        except ImportError as exc:
+            raise DocumentParseError("PDF OCR requires pytesseract and pdf2image") from exc
+        try:
+            images = convert_from_path(path, first_page=page, last_page=page, size=2400, timeout=45)
+            with images[0] as image:
+                return pytesseract.image_to_string(image, lang="rus+eng", timeout=45).strip()
+        except Exception as exc:
+            raise DocumentParseError(
+                f"OCR failed on page {page}. Check Poppler and Tesseract (rus+eng): {exc}"
+            ) from exc
+
     def _parse_pymupdf(self, path: Path) -> list[DocumentElement]:
         import pymupdf
 
@@ -618,9 +637,15 @@ class DocumentParser:
                                 ),
                             )
                         )
+                if not positioned and self.pdf_ocr_enabled:
+                    text = self._ocr_page(path, page_index)
+                    if not text:
+                        raise DocumentParseError(f"OCR returned no text on page {page_index}")
+                    output.extend(self._parse_lines(text.splitlines(), str(path), page_index))
+                    continue
                 if not positioned:
                     raise DocumentParseError(
-                        f"Page {page_index} has no extractable content; local OCR required"
+                        f"Page {page_index} has no extractable content; set RAG_PDF_OCR_ENABLED=true for OCR"
                     )
                 output.extend(item[2] for item in sorted(positioned, key=lambda item: item[:2]))
         return output

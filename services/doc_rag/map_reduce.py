@@ -7,6 +7,7 @@ import re
 from collections import Counter, defaultdict
 from typing import Any, Mapping, Sequence
 
+from grounding import claim_anchors
 from llm_backend import MockLLMBackend
 from prompts import detect_language, load_prompt
 
@@ -32,6 +33,50 @@ _INSTRUMENT_RE = re.compile(
 _GAUGE_ID_RE = re.compile(r"\b(g-\d+)\b", re.I)
 _ZONE_ID_RE = re.compile(r"\b(zone[-_]?[A-Za-z0-9]+|cam[-_]\d+)\b", re.I)
 _INCIDENT_ID_RE = re.compile(r"\b([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b", re.I)
+
+
+_NAMED_ID = re.compile(
+    r"\b(?:event_id|incident_id|incident:|инцидент\s+№)\s*[:=#]?\s*([\w-]+)", re.I
+)
+_NUMBER = re.compile(r"(?<![\w.])[+-]?\d+(?:\.\d+)?(?!\w)")
+_MEASUREMENT = re.compile(
+    r"(?<![\w.])([+-]?\d+(?:\.\d+)?)\s*(МПа|кПа|Па|MPa|kPa|Pa|bar|бар|°[CС]|%)(?!\w)", re.I
+)
+
+
+def _anchors(text: str) -> set[str]:
+    text = re.sub(r"(?<=\d),(?=\d)", ".", text)
+    text = _MEASUREMENT.sub(r"\1 \2", text)
+    ids = {value.casefold() for value in _INCIDENT_ID_RE.findall(text) + _NAMED_ID.findall(text)}
+    text = _INCIDENT_ID_RE.sub(" ", text)
+    measurements = {f"{value} {unit.casefold()}" for value, unit in _MEASUREMENT.findall(text)}
+    return ids | measurements | set(claim_anchors(text)) | set(_NUMBER.findall(text))
+
+
+def check_anchors(text: str, units: Sequence[Mapping[str, Any]], enabled: bool) -> dict[str, Any]:
+    """Check the final draft against original evidence, never intermediate summaries."""
+    if not enabled:
+        return {}
+    evidence = set()
+    for unit in units:
+        meta = unit.get("metadata") or {}
+        evidence.update(_anchors(str(unit["text"])))
+        for value in (unit.get("incident_id"), meta.get("incident_id"), meta.get("event_id")):
+            if value:
+                evidence.add(str(value).casefold())
+    # Section ordinals and source labels are layout, not measured values.
+    draft = re.sub(r"(?m)^#{1,6}\s+[1-4]\.\s+", "", text)
+    draft = re.sub(r"\[S\d+\]", "", draft)
+    violations = sorted(_anchors(draft) - evidence)
+    return {"anchor_guard_passed": not violations, "anchor_violations": violations}
+
+
+def mark_violations(text: str, guard: Mapping[str, Any]) -> str:
+    """Preserve the warning in DOCX and when gateway v1 projects away extra fields."""
+    violations = guard.get("anchor_violations")
+    if violations:
+        return "Требуют сверки с источниками — " + ", ".join(violations) + ".\n\n" + text
+    return text
 
 
 def _split_sentences(text: str) -> list[str]:
@@ -150,9 +195,9 @@ def _reduce_mock(mapped: Sequence[Mapping[str, Any]], lang: str) -> tuple[str, d
         refs = "".join(f"[{s}]" for s in zone_sids[zone])
         if cnt >= 2:
             recurring_zones.append(
-                f"Зона/камера {zone}: повторяющиеся нарушения ({cnt} упоминаний) {refs}."
+                f"Зона/камера {zone}: повторяющиеся нарушения {refs}."
                 if lang == "ru"
-                else f"Zone/camera {zone}: recurring violations ({cnt} occurrences) {refs}."
+                else f"Zone/camera {zone}: recurring violations {refs}."
             )
     if not recurring_zones:
         for zone, notes in zone_notes.items():
@@ -166,15 +211,15 @@ def _reduce_mock(mapped: Sequence[Mapping[str, Any]], lang: str) -> tuple[str, d
         matching_note = next((n for n in inst_notes if inst in n.lower()), "")
         if matching_note:
             problematic_instruments.append(
-                f"Прибор {inst} (событий: {cnt}): {matching_note}"
+                f"Прибор {inst}: {matching_note}"
                 if lang == "ru"
-                else f"Instrument {inst} (events: {cnt}): {matching_note}"
+                else f"Instrument {inst}: {matching_note}"
             )
         else:
             problematic_instruments.append(
-                f"Прибор {inst}: зафиксированы отклонения ({cnt}) {refs}."
+                f"Прибор {inst}: зафиксированы отклонения {refs}."
                 if lang == "ru"
-                else f"Instrument {inst}: anomalies recorded ({cnt}) {refs}."
+                else f"Instrument {inst}: anomalies recorded {refs}."
             )
     for note in inst_notes:
         if not any(inst in note.lower() for inst in inst_counts):

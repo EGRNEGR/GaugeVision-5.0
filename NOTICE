@@ -28,11 +28,17 @@ full effect.
      are implemented independently in Python and OpenCV without copying C++ or
      ESP32 firmware source code.
 
+5. EGRNEGR/FactRAG-NLI
+   - License: BSD 3-Clause License (BSD-3-Clause)
+   - URL: https://github.com/EGRNEGR/FactRAG-NLI
+   - Usage: Cross-project provenance and verification methodology referenced in
+     section 8.2 of ТЗ.
+
 Runtime Dependencies
 --------------------
 The platform relies on standard open-source runtime components and libraries,
-including FastAPI (MIT), Pydantic (MIT), OpenCV (Apache-2.0), python-docx (MIT),
-Pillow (MIT-CMU), NumPy (BSD-3-Clause), and Eclipse Mosquitto (EPL-2.0 / EDL-1.0).
+including FastAPI (MIT), Pydantic (MIT), OpenCV (Apache-2.0), ultralytics (AGPL-3.0),
+python-docx (MIT), Pillow (MIT-CMU), NumPy (BSD-3-Clause), and Eclipse Mosquitto (EPL-2.0 / EDL-1.0).
 
 License Hygiene Statement
 -------------------------

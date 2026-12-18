@@ -243,9 +243,11 @@ class HardCaseCollector:
                     continue
             return items
 
-    def export_zip_bytes(self) -> bytes:
-        """Собирает все накопленные кропы и метаданные в один ZIP-архив в памяти."""
+    def export_zip_bytes(self, *, max_total_bytes: int | None = None) -> bytes:
+        """Собирает все накопленные кропы и метаданные в один ZIP-архив в памяти с проверкой путей и размера."""
+        limit = int(max_total_bytes if max_total_bytes is not None else app_config.HARD_CASES_MAX_ZIP_BYTES)
         with self._lock:
+            root = self.storage_dir.resolve()
             buf = io.BytesIO()
             items = self.list_cases()
             manifest = {
@@ -254,16 +256,21 @@ class HardCaseCollector:
                 "max_items": self.max_items,
                 "items": items,
             }
+            total_bytes = 0
             with zipfile.ZipFile(buf, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
-                zf.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2))
+                manifest_bytes = json.dumps(manifest, ensure_ascii=False, indent=2).encode("utf-8")
+                total_bytes += len(manifest_bytes)
+                zf.writestr("manifest.json", manifest_bytes)
                 for item in items:
-                    case_id = str(item.get("case_id") or "")
-                    if not case_id:
+                    case_id = str(item.get("case_id") or "").strip()
+                    if not case_id or "/" in case_id or "\\" in case_id or ".." in case_id or "\x00" in case_id:
                         continue
-                    img_path = self.storage_dir / f"{case_id}.jpg"
-                    meta_path = self.storage_dir / f"{case_id}.json"
-                    if img_path.is_file():
-                        zf.write(img_path, arcname=img_path.name)
-                    if meta_path.is_file():
-                        zf.write(meta_path, arcname=meta_path.name)
+                    for path in ((root / f"{case_id}.jpg").resolve(), (root / f"{case_id}.json").resolve()):
+                        if not path.is_relative_to(root) or not path.is_file():
+                            continue
+                        size = path.stat().st_size
+                        if total_bytes + size > limit:
+                            raise ValueError(f"ZIP export exceeds limit of {limit} bytes")
+                        total_bytes += size
+                        zf.write(path, arcname=path.name)
             return buf.getvalue()

@@ -1,84 +1,264 @@
+x-mqtt-auth: &mqtt-auth
+  MQTT_USERNAME: &mqtt-user ${MQTT_USERNAME:-gaugevision}
+  MQTT_PASSWORD: &mqtt-password ${MQTT_PASSWORD:-gv-local-dev}
+
 x-mqtt-env: &mqtt-env
+  <<: *mqtt-auth
   MQTT_HOST: ${MQTT_HOST:-mosquitto}
   MQTT_PORT: "${MQTT_PORT:-1883}"
-  MQTT_TOPIC_PREFIX: gaugevision/v1
+  MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-gaugevision/v1}
 
 services:
   gateway:
+    build:
+      context: .
+      dockerfile: infra/docker/gateway.Dockerfile
     image: ${GATEWAY_IMAGE:-gaugevision/gateway:dev}
     profiles: [apps]
     networks: [gaugevision]
-    depends_on: [mosquitto, go2rtc]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      go2rtc:
+        condition: service_healthy
+      gauge_cv:
+        condition: service_healthy
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-8000}:8000"
+      - "${GATEWAY_BIND_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-8000}:8000"
     environment:
       <<: *mqtt-env
-      SQLITE_DB_PATH: ${SQLITE_DB_PATH:-/var/lib/gaugevision/incidents.db}
-      GAUGE_CV_URL: https://gauge_cv:8443
-      SAFETY_CV_URL: http://safety_cv:8002
-      DOC_RAG_URL: http://doc_rag:8003
-      GO2RTC_URL: http://go2rtc:1984
+      SQLITE_DB_PATH: ${SQLITE_DB_PATH:-/data/incidents/incidents.db}
+      CROP_ROOT: /data/crops
+      GAUGE_CV_URL: ${GAUGE_CV_URL:-https://gauge_cv:8443}
+      GAUGE_CV_CA_FILE: ${GAUGE_CV_CA_FILE:-/data/certs/cert.pem}
+      GAUGE_CV_TOKEN: ${GAUGE_CV_TOKEN:-}
+      SAFETY_CV_URL: ${SAFETY_CV_URL:-http://safety_cv:8002}
+      SAFETY_CV_API_TOKEN: ${SAFETY_CV_API_TOKEN:-}
+      DOC_RAG_URL: ${DOC_RAG_URL:-http://doc_rag:8003}
+      DOC_RAG_API_TOKEN: ${DOC_RAG_API_TOKEN:-}
+      GO2RTC_URL: ${GO2RTC_URL:-http://go2rtc:1984}
       JWT_SECRET: ${JWT_SECRET:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://127.0.0.1:8000}
+      GATEWAY_ALLOW_DEFAULT_PASSWORDS: ${GATEWAY_ALLOW_DEFAULT_PASSWORDS:-0}
+      GATEWAY_OPERATOR_USERNAME: ${GATEWAY_OPERATOR_USERNAME:-operator}
+      GATEWAY_OPERATOR_PASSWORD: ${GATEWAY_OPERATOR_PASSWORD:-}
+      GATEWAY_SUPERVISOR_USERNAME: ${GATEWAY_SUPERVISOR_USERNAME:-supervisor}
+      GATEWAY_SUPERVISOR_PASSWORD: ${GATEWAY_SUPERVISOR_PASSWORD:-}
+      GATEWAY_ADMIN_USERNAME: ${GATEWAY_ADMIN_USERNAME:-admin}
+      GATEWAY_ADMIN_PASSWORD: ${GATEWAY_ADMIN_PASSWORD:-}
     volumes:
-      - incident_data:/var/lib/gaugevision
+      - incident_data:/data/incidents
+      - crops_data:/data/crops
+      - gauge_cv_certs:/data/certs:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, ssl, urllib.request; ctx = ssl._create_unverified_context(); scheme = 'https' if os.getenv('GATEWAY_SSL_CERTFILE') else 'http'; urllib.request.urlopen(f'{scheme}://127.0.0.1:8000/health', context=ctx, timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
 
   gauge_cv:
+    build:
+      context: ./services/gauge_cv
+      dockerfile: Dockerfile
     image: ${GAUGE_CV_IMAGE:-gaugevision/gauge-cv:dev}
     profiles: [apps]
     networks: [gaugevision]
-    depends_on: [mosquitto]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${GAUGE_CV_PORT:-8443}:8443"
+      - "127.0.0.1:${GAUGE_CV_PORT:-8443}:8443"
+      - "${MODBUS_BIND_ADDRESS:-127.0.0.1}:${MODBUS_PORT:-15020}:15020"
     environment:
       <<: *mqtt-env
+      CUDA_VISIBLE_DEVICES: "${CV_NLI_CUDA_VISIBLE_DEVICES:-1}"
+      GAUGEVISION_DEVICE: ${GAUGEVISION_DEVICE:-cpu}
       GAUGEVISION_DB: ${GAUGE_CV_SQLITE_DB_PATH:-/app/data/gaugevision.db}
-      GAUGEVISION_MQTT_ENABLED: "1"
+      GAUGEVISION_DEMO: ${GAUGEVISION_DEMO:-0}
+      GAUGEVISION_AUTH_REQUIRED: ${GAUGEVISION_AUTH_REQUIRED:-1}
+      GAUGEVISION_MQTT_ENABLED: "${GAUGEVISION_MQTT_ENABLED:-1}"
       GAUGEVISION_MQTT_HOST: ${MQTT_HOST:-mosquitto}
+      GAUGEVISION_MQTT_USERNAME: *mqtt-user
+      GAUGEVISION_MQTT_PASSWORD: *mqtt-password
       GAUGEVISION_MQTT_PORT: "${MQTT_PORT:-1883}"
+      GAUGEVISION_MQTT_TOPIC_PREFIX: ${MQTT_TOPIC_PREFIX:-gaugevision/v1}
+      GAUGEVISION_MQTT_ALLOW_PLAINTEXT: "${GAUGEVISION_MQTT_ALLOW_PLAINTEXT:-1}"
+      GAUGEVISION_ESP32_DEVICE_TOKEN: ${GAUGEVISION_ESP32_DEVICE_TOKEN:-}
+      GAUGEVISION_MODBUS_ENABLED: "${GAUGEVISION_MODBUS_ENABLED:-0}"
+      GAUGEVISION_MODBUS_ALLOWED_CLIENTS: ${GAUGEVISION_MODBUS_ALLOWED_CLIENTS:-127.0.0.1}
     volumes:
       - gauge_cv_data:/app/data
+      - gauge_cv_certs:/app/certs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl, urllib.request; urllib.request.urlopen('https://127.0.0.1:8443/api/health', context=ssl._create_unverified_context(), timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
 
   safety_cv:
+    build:
+      context: .
+      dockerfile: infra/docker/safety_cv.Dockerfile
     image: ${SAFETY_CV_IMAGE:-gaugevision/safety-cv:dev}
     profiles: [apps]
     networks: [gaugevision]
-    depends_on: [mosquitto]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      gateway:
+        condition: service_healthy
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${SAFETY_CV_PORT:-8002}:8002"
+      - "127.0.0.1:${SAFETY_CV_PORT:-8002}:8002"
     environment:
       <<: *mqtt-env
+      CUDA_VISIBLE_DEVICES: "${CV_NLI_CUDA_VISIBLE_DEVICES:-1}"
+      SAFETY_CV_DEVICE: ${SAFETY_CV_DEVICE:-cpu}
+      SAFETY_CV_DETECTOR_MODE: ${SAFETY_CV_DETECTOR_MODE:-auto}
+      SAFETY_CV_API_TOKEN: ${SAFETY_CV_API_TOKEN:-}
+      VLM_BACKEND: ${VLM_BACKEND:-mock}
+      CROP_ROOT: /data/crops
+      GATEWAY_URL: ${GATEWAY_INTERNAL_URL:-http://gateway:8000}
+      GATEWAY_SUPERVISOR_USERNAME: ${GATEWAY_SUPERVISOR_USERNAME:-supervisor}
+      GATEWAY_SUPERVISOR_PASSWORD: ${GATEWAY_SUPERVISOR_PASSWORD:-}
+      SAFETY_CV_OUTBOX_DB: /data/crops/.safety_outbox.sqlite3
+    volumes:
+      - crops_data:/data/crops
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   doc_rag:
+    build:
+      context: .
+      dockerfile: infra/docker/doc_rag.Dockerfile
     image: ${DOC_RAG_IMAGE:-gaugevision/doc-rag:dev}
     profiles: [apps]
     networks: [gaugevision]
+    depends_on:
+      gateway:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${DOC_RAG_PORT:-8003}:8003"
+      - "127.0.0.1:${DOC_RAG_PORT:-8003}:8003"
     environment:
+      CUDA_VISIBLE_DEVICES: "${CV_NLI_CUDA_VISIBLE_DEVICES:-1}"
+      RAG_MODE: ${RAG_MODE:-development}
+      RAG_ALLOW_FALLBACK: "${RAG_ALLOW_FALLBACK:-true}"
+      RAG_MODEL_DEVICE: ${RAG_MODEL_DEVICE:-cpu}
+      LLM_BACKEND: ${LLM_BACKEND:-mock}
       RAG_LLM_BACKEND: ${LLM_BACKEND:-mock}
       RAG_LLM_LOCAL_PROVIDER: ${RAG_LLM_LOCAL_PROVIDER:-ollama}
       RAG_LLM_API_BASE: ${RAG_LLM_API_BASE:-${OPENAI_BASE_URL:-}}
-      RAG_LLM_API_MODEL: ${RAG_LLM_API_MODEL:-}
-      RAG_LLM_API_KEY: ${OPENAI_API_KEY:-}
+      RAG_LLM_API_MODEL: ${RAG_LLM_API_MODEL:-${OPENAI_MODEL:-}}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      RAG_LLM_API_KEY: ${RAG_LLM_API_KEY:-${OPENAI_API_KEY:-}}
+      RAG_NLI_ANCHOR_GUARD: "${RAG_NLI_ANCHOR_GUARD:-true}"
+      DOC_RAG_API_TOKEN: ${DOC_RAG_API_TOKEN:-}
+      INCIDENTS_DB_PATH: /data/incidents/incidents.db
+      CROP_ROOT: /data/crops
+      RAG_DOCUMENT_ROOT: /data/doc_rag/documents
+      RAG_QDRANT_PATH: /data/doc_rag/qdrant
+      RAG_GENERATED_REPORTS_DIR: /data/doc_rag/generated_reports
+    volumes:
+      - incident_data:/data/incidents:ro
+      - crops_data:/data/crops:ro
+      - doc_rag_data:/data/doc_rag
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8003/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 25s
+
+  qdrant:
+    image: ${QDRANT_IMAGE:-qdrant/qdrant:v1.13.4}
+    networks: [gaugevision]
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  llm_server:
+    image: ${LLM_SERVER_IMAGE:-vllm/vllm-openai:latest}
+    profiles: [gpu-llm]
+    networks: [gaugevision]
+    ports:
+      - "127.0.0.1:${LLM_SERVER_PORT:-8080}:8000"
+    environment:
+      CUDA_VISIBLE_DEVICES: "${LLM_CUDA_VISIBLE_DEVICES:-0}"
+      VLLM_MODEL: ${RAG_LLM_API_MODEL:-Qwen/Qwen2.5-14B-Instruct-AWQ}
+    command: ["--model", "${RAG_LLM_API_MODEL:-Qwen/Qwen2.5-14B-Instruct-AWQ}", "--port", "8000"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
 
   mosquitto:
     image: eclipse-mosquitto:2
+    user: mosquitto
+    environment: *mqtt-auth
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        umask 077
+        mosquitto_passwd -c -b /tmp/mosquitto.passwd "$$MQTT_USERNAME" "$$MQTT_PASSWORD"
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
     networks: [gaugevision]
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${MQTT_PUBLISHED_PORT:-1883}:1883"
+      - "127.0.0.1:${MQTT_PUBLISHED_PORT:-1883}:1883"
     volumes:
       - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'mosquitto_pub -h 127.0.0.1 -p 1883 -u "$$MQTT_USERNAME" -P "$$MQTT_PASSWORD" -t healthcheck -m ok']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   go2rtc:
     image: alexxit/go2rtc
     networks: [gaugevision]
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_API_PORT:-1984}:1984"
-      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_RTSP_PORT:-8554}:8554"
-      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_WEBRTC_PORT:-8555}:8555/tcp"
-      - "${BIND_ADDRESS:-127.0.0.1}:${GO2RTC_WEBRTC_PORT:-8555}:8555/udp"
+      - "127.0.0.1:${GO2RTC_API_PORT:-1984}:1984"
+      - "127.0.0.1:${GO2RTC_RTSP_PORT:-8554}:8554"
+      - "127.0.0.1:${GO2RTC_WEBRTC_PORT:-8555}:8555/tcp"
+      - "127.0.0.1:${GO2RTC_WEBRTC_PORT:-8555}:8555/udp"
+    environment:
+      CAM01_USER: ${CAM01_USER:-admin}
+      CAM01_PASS: ${CAM01_PASS:-}
+      CAM01_HOST: ${CAM01_HOST:-192.168.1.101}
+      ONVIF01_USER: ${ONVIF01_USER:-admin}
+      ONVIF01_PASS: ${ONVIF01_PASS:-}
+      ONVIF01_HOST: ${ONVIF01_HOST:-192.168.1.102}
     volumes:
       - ./infra/go2rtc:/config:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:1984/api/streams >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
 networks:
   gaugevision:
@@ -86,4 +266,8 @@ networks:
 
 volumes:
   incident_data:
+  crops_data:
   gauge_cv_data:
+  gauge_cv_certs:
+  doc_rag_data:
+  qdrant_data:

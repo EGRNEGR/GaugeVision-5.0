@@ -66,9 +66,7 @@ def is_loopback_host(host: str) -> bool:
 # -- MQTT (OBS-SHARED-02) ------------------------------------------------------
 def mqtt_transport_error() -> str | None:
     """Причина запрета соединения с брокером или None, если соединение допустимо."""
-    if config.MQTT_TLS or is_loopback_host(config.MQTT_HOST):
-        return None
-    if _env_on("GAUGEVISION_MQTT_ALLOW_PLAINTEXT"):
+    if config.MQTT_TLS or _env_on("GAUGEVISION_MQTT_ALLOW_PLAINTEXT") or is_loopback_host(config.MQTT_HOST):
         return None
     return (f"MQTT без TLS к брокеру вне loopback ({config.MQTT_HOST}) запрещён: включите "
             "GAUGEVISION_MQTT_TLS=1 (при собственном УЦ — GAUGEVISION_MQTT_CA_FILE) "

@@ -9,9 +9,11 @@ import math
 import mimetypes
 import os
 import re
+import sqlite3
 import sys
 import time
 from collections.abc import Callable
+from contextlib import closing
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -27,6 +29,82 @@ from shared.schemas import EventEnvelope
 LOG = logging.getLogger(__name__)
 TELEGRAM_API = "https://api.telegram.org"
 MAX_PHOTO_BYTES = 10_000_000
+DEFAULT_CROP_ROOT = Path("data/crops")
+
+_OUTBOX_SCHEMA = """
+CREATE TABLE IF NOT EXISTS notifier_outbox (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_id TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    event_json TEXT NOT NULL,
+    attempts INTEGER NOT NULL DEFAULT 1,
+    last_error TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE(event_id, channel)
+);
+"""
+
+
+def default_crop_root() -> Path:
+    return Path(os.getenv("CROP_ROOT", str(DEFAULT_CROP_ROOT)))
+
+
+class NotifierOutbox:
+    """Persistent SQLite WAL outbox for notifications that exhausted in-memory retries."""
+
+    def __init__(self, db_path: Path | str) -> None:
+        self.db_path = Path(db_path)
+
+    def _connect(self) -> sqlite3.Connection:
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(self.db_path), timeout=10.0)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.executescript(_OUTBOX_SCHEMA)
+        return conn
+
+    def enqueue(self, event: EventEnvelope, channel: str, detail: str | None) -> None:
+        now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        payload = event.model_dump_json()
+        with closing(self._connect()) as conn, conn:
+            conn.execute(
+                """INSERT INTO notifier_outbox (event_id, channel, event_json, attempts, last_error, created_at, updated_at)
+                   VALUES (?, ?, ?, 1, ?, ?, ?)
+                   ON CONFLICT(event_id, channel) DO UPDATE SET
+                       attempts = notifier_outbox.attempts + 1,
+                       last_error = excluded.last_error,
+                       updated_at = excluded.updated_at""",
+                (event.event_id, channel, payload, detail, now, now),
+            )
+
+    def pending(self, *, limit: int = 100) -> list[dict[str, object]]:
+        with closing(self._connect()) as conn:
+            rows = conn.execute(
+                "SELECT id, event_id, channel, event_json, attempts, last_error, created_at, updated_at "
+                "FROM notifier_outbox ORDER BY id ASC LIMIT ?",
+                (limit,),
+            ).fetchall()
+            return [dict(r) for r in rows]
+
+    def remove(self, row_id: int) -> None:
+        with closing(self._connect()) as conn, conn:
+            conn.execute("DELETE FROM notifier_outbox WHERE id = ?", (row_id,))
+
+    def record_attempt(self, row_id: int, detail: str | None) -> None:
+        now = datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        with closing(self._connect()) as conn, conn:
+            conn.execute(
+                "UPDATE notifier_outbox SET attempts = attempts + 1, last_error = ?, updated_at = ? WHERE id = ?",
+                (detail, now, row_id),
+            )
+
+    def count(self) -> int:
+        if not self.db_path.exists():
+            return 0
+        with closing(self._connect()) as conn:
+            row = conn.execute("SELECT COUNT(*) AS n FROM notifier_outbox").fetchone()
+            return int(row["n"] if row else 0)
 
 
 @dataclass(frozen=True)
@@ -125,7 +203,8 @@ def notify(
     telegram_token: str | None = None,
     telegram_chat_id: str | None = None,
     webhook_url: str | None = None,
-    crop_root: Path = Path("."),
+    crop_root: Path | None = None,
+    outbox_db: Path | None = None,
     dry_run: bool = False,
     transport: httpx.BaseTransport | None = None,
     attempts: int = 3,
@@ -133,6 +212,8 @@ def notify(
     sleep: Callable[[float], None] = time.sleep,
 ) -> dict[str, Delivery]:
     """Return one result per destination. An injected transport is owned by its caller."""
+    if crop_root is None:
+        crop_root = default_crop_root()
     if attempts < 1 or not math.isfinite(backoff_s) or backoff_s < 0:
         raise ValueError("attempts must be positive and backoff non-negative")
     if not dry_run and bool(telegram_token) != bool(telegram_chat_id):
@@ -188,24 +269,88 @@ def notify(
                 for channel, build in requests.items()}
 
     if transport is not None:
-        return deliver(transport)
-    with httpx.HTTPTransport() as default_transport:
-        return deliver(default_transport)
+        results = deliver(transport)
+    else:
+        with httpx.HTTPTransport() as default_transport:
+            results = deliver(default_transport)
+
+    if outbox_db is not None:
+        outbox = NotifierOutbox(outbox_db)
+        for channel, result in results.items():
+            if result.status == "failed":
+                outbox.enqueue(event, channel, result.detail)
+    return results
+
+
+def flush_outbox(
+    outbox_db: Path,
+    *,
+    telegram_token: str | None = None,
+    telegram_chat_id: str | None = None,
+    webhook_url: str | None = None,
+    crop_root: Path | None = None,
+    transport: httpx.BaseTransport | None = None,
+    attempts: int = 3,
+    backoff_s: float = 0.5,
+    sleep: Callable[[float], None] = time.sleep,
+    limit: int = 100,
+) -> dict[str, int]:
+    """Retry persisted undelivered notifications from SQLite outbox."""
+    outbox = NotifierOutbox(outbox_db)
+    rows = outbox.pending(limit=limit)
+    delivered = 0
+    failed = 0
+    for row in rows:
+        channel = str(row["channel"])
+        event = EventEnvelope.model_validate_json(str(row["event_json"]))
+        res = notify(
+            event,
+            telegram_token=telegram_token if channel == "telegram" else None,
+            telegram_chat_id=telegram_chat_id if channel == "telegram" else None,
+            webhook_url=webhook_url if channel == "webhook" else None,
+            crop_root=crop_root,
+            outbox_db=None,
+            transport=transport,
+            attempts=attempts,
+            backoff_s=backoff_s,
+            sleep=sleep,
+        )
+        delivery = res.get(channel)
+        if delivery and delivery.status == "delivered":
+            outbox.remove(int(row["id"]))
+            delivered += 1
+        else:
+            outbox.record_attempt(int(row["id"]), delivery.detail if delivery else "missing channel config")
+            failed += 1
+    return {"delivered": delivered, "failed": failed, "remaining": outbox.count()}
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("event", nargs="?", default="-", help="EventEnvelope JSON file or - for stdin")
-    parser.add_argument("--crop-root", type=Path, default=Path(os.getenv("CROP_ROOT", ".")))
+    parser.add_argument("--crop-root", type=Path, default=default_crop_root())
+    parser.add_argument("--outbox-db", type=Path, default=Path(os.getenv("NOTIFIER_OUTBOX_DB", "data/notifier_outbox.db")))
+    parser.add_argument("--flush-outbox", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     try:
+        if args.flush_outbox:
+            summary = flush_outbox(
+                args.outbox_db,
+                telegram_token=os.getenv("TELEGRAM_BOT_TOKEN"),
+                telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID"),
+                webhook_url=os.getenv("WEBHOOK_URL"),
+                crop_root=args.crop_root,
+            )
+            print(json.dumps(summary))
+            return int(summary["failed"] > 0)
         content = sys.stdin.buffer.read() if args.event == "-" else Path(args.event).read_bytes()
         event = EventEnvelope.model_validate_json(content)
         results = notify(event, telegram_token=os.getenv("TELEGRAM_BOT_TOKEN"),
                          telegram_chat_id=os.getenv("TELEGRAM_CHAT_ID"), webhook_url=os.getenv("WEBHOOK_URL"),
-                         crop_root=args.crop_root, dry_run=args.dry_run)
+                         crop_root=args.crop_root, outbox_db=None if args.dry_run else args.outbox_db,
+                         dry_run=args.dry_run)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"{exc}\n")
     print(json.dumps({key: asdict(delivery) for key, delivery in results.items()}))

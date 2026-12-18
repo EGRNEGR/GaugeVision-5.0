@@ -78,6 +78,8 @@ class PoseObservation:
     hip_center: Point2D | None = None
     bbox: BBox | None = None
     confidence: float = 1.0
+    nose: Point2D | None = None
+    head_center: Point2D | None = None
 
 
 @dataclass(slots=True)

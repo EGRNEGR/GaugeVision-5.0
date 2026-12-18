@@ -253,8 +253,12 @@ POSTPROCESS_REJECTED_WINDOW_S: float = _env_float("GAUGEVISION_POSTPROCESS_REJEC
 # T-10: Сборщик трудных кропов (кольцевой буфер на диске)
 HARD_CASES_ENABLED: bool = _env_bool("GAUGEVISION_HARD_CASES_ENABLED", True, unknown=True)
 HARD_CASES_MAX_ITEMS: int = _env_int("GAUGEVISION_HARD_CASES_MAX_ITEMS", 200, lo=1, hi=10000)
+HARD_CASES_MAX_ZIP_BYTES: int = _env_int(
+    "GAUGEVISION_HARD_CASES_MAX_ZIP_BYTES", 100 * 1024 * 1024, lo=1024 * 1024, hi=512 * 1024 * 1024
+)
 HARD_CASES_LOW_CONF_THRESHOLD: float = _env_float("GAUGEVISION_HARD_CASES_LOW_CONF", 0.45, lo=0.0, hi=1.0)
 HARD_CASES_DISAGREE_PCT: float = _env_float("GAUGEVISION_HARD_CASES_DISAGREE_PCT", 8.0, lo=0.5, hi=100.0)
+MAX_DYNAMIC_EDGE_PIPELINES: int = _env_int("GAUGEVISION_MAX_EDGE_PIPELINES", 64, lo=1, hi=1000)
 
 # ---------------------------------------------------------------------------
 # Демонстрационный профиль (36 приборов: 1 живая камера + 35 симуляция)
@@ -375,9 +379,18 @@ SF_BATCH_DELAY_S: float = _env_float("GAUGEVISION_SF_BATCH_DELAY", 0.0)
 
 # Промышленные протоколы интеграции АСУ ТП (MQTT 3.1.1 / Modbus TCP)
 MQTT_ENABLED: bool = _env_bool("GAUGEVISION_MQTT_ENABLED", False)
-MQTT_HOST: str = os.environ.get("GAUGEVISION_MQTT_HOST", "127.0.0.1")
-MQTT_PORT: int = _env_int("GAUGEVISION_MQTT_PORT", 1883, lo=1, hi=65535)
-MQTT_TOPIC_PREFIX: str = os.environ.get("GAUGEVISION_MQTT_TOPIC_PREFIX", "interrao/tec22/ktc/gaugevision")
+MQTT_HOST: str = (os.environ.get("GAUGEVISION_MQTT_HOST") or os.environ.get("MQTT_HOST") or "127.0.0.1").strip()
+MQTT_PORT: int = _env_int(
+    "GAUGEVISION_MQTT_PORT" if "GAUGEVISION_MQTT_PORT" in os.environ else "MQTT_PORT",
+    1883,
+    lo=1,
+    hi=65535,
+)
+MQTT_TOPIC_PREFIX: str = (
+    os.environ.get("GAUGEVISION_MQTT_TOPIC_PREFIX")
+    or os.environ.get("MQTT_TOPIC_PREFIX")
+    or "interrao/tec22/ktc/gaugevision"
+).strip()
 MQTT_CLIENT_ID: str = os.environ.get("GAUGEVISION_MQTT_CLIENT_ID", f"gv-{EDGE_NODE_ID}")
 MQTT_USERNAME: str = os.environ.get("GAUGEVISION_MQTT_USERNAME", "")
 MQTT_PASSWORD: str = os.environ.get("GAUGEVISION_MQTT_PASSWORD", "")

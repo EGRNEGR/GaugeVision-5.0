@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
+import io
 import json
 from pathlib import Path
 import sys
@@ -11,6 +13,7 @@ import cv2
 from fastapi.testclient import TestClient
 import httpx
 import numpy as np
+from PIL import Image
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
@@ -269,3 +272,249 @@ def test_checkpoint_kpp_route(tmp_path: Path) -> None:
         assert denied.json()["decision"] == "DENIED"
         assert denied.json()["granted"] is False
         assert denied.json()["missing_ppe"] == ["helmet"]
+
+
+def test_vlm_receives_pre_anonymized_frame(tmp_path: Path) -> None:
+    from services.safety_cv.detectors import AlertCandidate, VLMVerificationResult, VLMVerifier
+
+    captured_frames: list[np.ndarray] = []
+
+    class CapturingVLM(VLMVerifier):
+        async def verify(self, candidate: AlertCandidate) -> VLMVerificationResult:
+            if candidate.frame is not None:
+                captured_frames.append(candidate.frame.copy())
+            return VLMVerificationResult(
+                confirmed=True,
+                decision="CONFIRMED",
+                vlm_called=True,
+                original_confidence=candidate.confidence,
+                verified_confidence=candidate.confidence,
+                reason="captured",
+                backend="mock",
+                latency_ms=0.1,
+            )
+
+    face_box = (120, 24, 200, 96)
+    lit_frame = _make_sharp_lit_frame_with_face(face_box=face_box)
+    orig_roi_var = float(
+        cv2.Laplacian(
+            cv2.cvtColor(lit_frame[face_box[1] : face_box[3], face_box[0] : face_box[2]], cv2.COLOR_BGR2GRAY),
+            cv2.CV_64F,
+        ).var()
+    )
+
+    pipeline = SafetyPipeline(
+        SafetyPipelineConfig(detector_mode="mock", device="cpu", crop_root=tmp_path),
+        detector=MockDetector(helmet=False, vest=True, track_id="trk-vlm"),
+        vlm_verifier=CapturingVLM(),
+    )
+
+    async def _run() -> None:
+        # Run enough frames for EventConsolidatorV3 (window=5) to emit NO_HELMET
+        for i in range(6):
+            await pipeline.analyze_frame(
+                lit_frame,
+                camera_id="cam-vlm",
+                timestamp_s=10.0 + i * 0.5,
+                face_bboxes=[face_box],
+                run_fire_detector=False,
+            )
+
+    asyncio.run(_run())
+    assert len(captured_frames) >= 1
+    vlm_frame = captured_frames[0]
+    vlm_roi_var = float(
+        cv2.Laplacian(
+            cv2.cvtColor(vlm_frame[face_box[1] : face_box[3], face_box[0] : face_box[2]], cv2.COLOR_BGR2GRAY),
+            cv2.CV_64F,
+        ).var()
+    )
+    assert vlm_roi_var < orig_roi_var * 0.2
+
+
+def test_fail_closed_anonymization_empty_face_boxes_and_horizontal_fall(tmp_path: Path) -> None:
+    from services.safety_cv.detectors import FallDetector, FallDetectorConfig, PoseObservation
+
+    pipeline = SafetyPipeline(
+        SafetyPipelineConfig(detector_mode="mock", device="cpu", crop_root=tmp_path, save_crops=True),
+        detector=MockDetector(helmet=True, vest=True, track_id="trk-fc"),
+    )
+
+    # 1) Direct _save_anonymized_crop with empty face_boxes must still blur (fail-closed)
+    lit_frame = _make_sharp_lit_frame_with_face(face_box=(120, 24, 200, 96))
+    orig_var = float(cv2.Laplacian(cv2.cvtColor(lit_frame, cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    rel = pipeline._save_anonymized_crop(lit_frame, "cam-fc", "evt-direct", [])
+    assert rel is not None
+    saved = cv2.imread(str(tmp_path / rel))
+    assert saved is not None
+    saved_var = float(cv2.Laplacian(cv2.cvtColor(saved, cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    assert saved_var < orig_var * 0.2
+
+    # 2) Horizontal bbox blur covers both ends for FALL_DETECTED
+    fall_pipeline = SafetyPipeline(
+        SafetyPipelineConfig(detector_mode="mock", device="cpu", crop_root=tmp_path, save_crops=True),
+        detector=MockDetector(helmet=True, vest=True, track_id="trk-fall"),
+        fall_detector=FallDetector(
+            FallDetectorConfig(velocity_threshold_px_per_s=50.0, immobility_threshold_s=0.5)
+        ),
+    )
+    horiz_frame = _make_sharp_lit_frame_with_face(face_box=(20, 120, 70, 180))
+    # Add another high-frequency patch on the right end of the horizontal bbox
+    fy, fx = np.indices((60, 50))
+    chk = (((fx // 4) + (fy // 4)) % 2).astype(np.uint8)
+    patch = np.where(chk == 0, 20, 240).astype(np.uint8)
+    horiz_frame[120:180, 230:280] = np.stack([patch, patch, patch], axis=-1)
+
+    left_orig = float(cv2.Laplacian(cv2.cvtColor(horiz_frame[120:180, 20:70], cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    right_orig = float(cv2.Laplacian(cv2.cvtColor(horiz_frame[120:180, 230:280], cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+
+    async def _run_fall() -> list[str]:
+        # Frame 0: upright
+        await fall_pipeline.analyze_frame(
+            horiz_frame,
+            camera_id="cam-fall",
+            timestamp_s=1.0,
+            pose_observations=[PoseObservation(track_id="p1", timestamp=1.0, bbox=(20, 20, 80, 180))],
+            run_ppe_detector=False,
+            run_fire_detector=False,
+        )
+        # Frame 1: rapid drop + horizontal
+        await fall_pipeline.analyze_frame(
+            horiz_frame,
+            camera_id="cam-fall",
+            timestamp_s=1.5,
+            pose_observations=[PoseObservation(track_id="p1", timestamp=1.5, bbox=(20, 120, 280, 180))],
+            run_ppe_detector=False,
+            run_fire_detector=False,
+        )
+        # Frame 2: immobile >= 0.5s -> FALL_DETECTED
+        res = await fall_pipeline.analyze_frame(
+            horiz_frame,
+            camera_id="cam-fall",
+            timestamp_s=2.2,
+            pose_observations=[PoseObservation(track_id="p1", timestamp=2.2, bbox=(20, 120, 280, 180))],
+            run_ppe_detector=False,
+            run_fire_detector=False,
+        )
+        return res.crop_paths
+
+    crop_paths = asyncio.run(_run_fall())
+    assert len(crop_paths) == 1
+    fall_img = cv2.imread(str(tmp_path / crop_paths[0]))
+    assert fall_img is not None
+    left_after = float(cv2.Laplacian(cv2.cvtColor(fall_img[120:180, 20:70], cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    right_after = float(cv2.Laplacian(cv2.cvtColor(fall_img[120:180, 230:280], cv2.COLOR_BGR2GRAY), cv2.CV_64F).var())
+    assert left_after < left_orig * 0.2
+    assert right_after < right_orig * 0.2
+
+
+def test_bearer_token_auth_and_oversized_image_413(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("SAFETY_CV_API_TOKEN", "secret-token-123")
+    pipeline = SafetyPipeline(
+        SafetyPipelineConfig(detector_mode="mock", device="cpu", crop_root=tmp_path)
+    )
+    app = create_app(pipeline)
+
+    with TestClient(app) as client:
+        # /health and /metrics remain open
+        assert client.get("/health").status_code == 200
+        assert client.get("/metrics").status_code == 200
+
+        # /api/v1/safety/* requires Bearer token
+        assert client.get("/api/v1/safety/cameras").status_code == 401
+        assert client.get("/api/v1/safety/events").status_code == 401
+        assert client.post("/api/v1/safety/checkpoint", json={"ppe_status": {}}).status_code == 401
+        assert client.post("/api/v1/safety/analyze-frame", json={"camera_id": "cam-01"}).status_code == 401
+
+        # Wrong token -> 401
+        assert (
+            client.get(
+                "/api/v1/safety/cameras",
+                headers={"Authorization": "Bearer wrong-token"},
+            ).status_code
+            == 401
+        )
+
+        # Valid token -> 200
+        headers = {"Authorization": "Bearer secret-token-123"}
+        assert client.get("/api/v1/safety/cameras", headers=headers).status_code == 200
+
+        # Oversized base64 (> SAFETY_CV_MAX_IMAGE_BYTES) -> 413
+        monkeypatch.setenv("SAFETY_CV_MAX_IMAGE_BYTES", "2048")
+        big_payload = base64.b64encode(b"x" * 3000).decode("ascii")
+        resp_big = client.post(
+            "/api/v1/safety/analyze-frame",
+            headers=headers,
+            json={"camera_id": "cam-01", "image_base64": big_payload},
+        )
+        assert resp_big.status_code == 413
+
+        # Decompression-bomb / oversized image dimensions (> 4096x4096) -> 413
+        monkeypatch.setenv("SAFETY_CV_MAX_IMAGE_BYTES", str(10 * 1024 * 1024))
+        huge_img = Image.new("RGB", (5000, 5000), color=(128, 128, 128))
+        buf = io.BytesIO()
+        huge_img.save(buf, format="PNG")
+        huge_b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        resp_bomb = client.post(
+            "/api/v1/safety/analyze-frame",
+            headers=headers,
+            json={"camera_id": "cam-01", "image_base64": huge_b64},
+        )
+        assert resp_bomb.status_code == 413
+
+
+def test_crop_quota_ring_rotation(tmp_path: Path) -> None:
+    pipeline = SafetyPipeline(
+        SafetyPipelineConfig(
+            detector_mode="mock",
+            device="cpu",
+            crop_root=tmp_path,
+            max_stored_crops=3,
+            save_crops=True,
+        )
+    )
+    frame = _make_sharp_lit_frame_with_face()
+    for i in range(6):
+        pipeline._save_anonymized_crop(frame, "cam-quota", f"evt-{i:03d}", [(120, 24, 200, 96)])
+
+    crops = list((tmp_path / "crops" / "cam-quota").glob("*.jpg"))
+    assert len(crops) == 3
+
+
+def test_lifespan_starts_and_stops_connector_drain_loop(tmp_path: Path) -> None:
+    delivered: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/v1/incidents":
+            delivered.append(json.loads(request.content.decode("utf-8")))
+            return httpx.Response(201, json={"status": "created"})
+        return httpx.Response(404)
+
+    mock_http = httpx.AsyncClient(
+        base_url="https://gateway.local",
+        transport=httpx.MockTransport(handler),
+    )
+    connector = EventConnector(tmp_path / "outbox.sqlite3", GatewayTransport(mock_http))
+
+    # Track calls to connector.run
+    run_started = False
+    run_stopped = False
+    orig_run = connector.run
+
+    async def tracked_run(stop: asyncio.Event, *, retry_interval: float = 5.0) -> None:
+        nonlocal run_started, run_stopped
+        run_started = True
+        await orig_run(stop, retry_interval=0.05)
+        run_stopped = True
+
+    connector.run = tracked_run  # type: ignore[method-assign]
+
+    pipeline = SafetyPipeline(
+        SafetyPipelineConfig(detector_mode="mock", device="cpu", crop_root=tmp_path),
+        connector=connector,
+    )
+    app = create_app(pipeline)
+    with TestClient(app) as client:
+        assert client.get("/health").status_code == 200
+        assert run_started is True
+    assert run_stopped is True

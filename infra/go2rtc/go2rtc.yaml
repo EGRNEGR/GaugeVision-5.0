@@ -3,7 +3,7 @@
 
 api:
   listen: ":1984"
-  origin: "*"
+  origin: "${GO2RTC_ALLOWED_ORIGIN:-https://127.0.0.1:8000}"
 
 rtsp:
   listen: ":8554"
@@ -12,9 +12,6 @@ webrtc:
   listen: ":8555"
   candidates:
     - stun:8555
-  ice_servers:
-    - urls:
-        - stun:stun.l.google.com:19302
 
 ffmpeg:
   bin: ffmpeg
@@ -25,12 +22,12 @@ log:
 streams:
   # Шаблон промышленной RTSP-камеры с двусторонним звуком (backchannel=1)
   cam-01:
-    - "rtsp://${CAM01_USER:-admin}:${CAM01_PASS:-admin}@${CAM01_HOST:-192.168.1.101}:554/stream1#backchannel=1"
+    - "rtsp://${CAM01_USER}:${CAM01_PASS}@${CAM01_HOST:-192.168.1.101}:554/stream1#backchannel=1"
     - "ffmpeg:cam-01#audio=opus#audio=pcmu"
 
   # Шаблон ONVIF-камеры с поддержкой backchannel=1 (Two-Way Audio)
   cam-onvif-01:
-    - "onvif://${ONVIF01_USER:-admin}:${ONVIF01_PASS:-admin}@${ONVIF01_HOST:-192.168.1.102}:80?subtype=Profile_1#backchannel=1"
+    - "onvif://${ONVIF01_USER}:${ONVIF01_PASS}@${ONVIF01_HOST:-192.168.1.102}:80?subtype=Profile_1#backchannel=1"
     - "ffmpeg:cam-onvif-01#audio=opus#audio=pcmu"
 
   # Динамический поток для режима Browser Ingest (смартфон/ноутбук как IP-камера с двусторонним звуком)
@@ -42,4 +39,4 @@ streams:
 
   # Пример преднастроенного аудио-предупреждения через встроенный ffmpeg-модуль go2rtc
   alert_zone_intrusion:
-    - "ffmpeg:/config/alerts/zone_intrusion.mp3#audio=opus#audio=pcmu"
+    - "ffmpeg:/config/alerts/zone_intrusion.wav#audio=opus#audio=pcmu"

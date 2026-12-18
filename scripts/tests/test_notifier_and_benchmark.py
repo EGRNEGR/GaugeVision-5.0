@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import httpx
 import pytest
 
-from scripts.notifier import notify
+from scripts.notifier import NotifierOutbox, default_crop_root, flush_outbox, notify
 from shared.schemas import EventEnvelope
 
 SCRIPTS = Path(__file__).resolve().parents[1]
@@ -107,3 +107,33 @@ def test_benchmark_offline_cli(work: Path):
     assert "| Metric | Result | Unit |" in completed.stdout
     assert "| FactRAG mock response median |" in completed.stdout
     print(completed.stdout)
+
+
+def test_notifier_outbox_persists_and_flushes_and_default_crop_root(work: Path, monkeypatch):
+    monkeypatch.delenv("CROP_ROOT", raising=False)
+    assert default_crop_root() == Path("data/crops")
+
+    outbox_db = work / "notifier_outbox.db"
+    failing_transport = httpx.MockTransport(lambda request: httpx.Response(503))
+    res = notify(
+        _event(),
+        webhook_url="https://hooks.test/events",
+        outbox_db=outbox_db,
+        transport=failing_transport,
+        attempts=2,
+        sleep=lambda _: None,
+    )
+    assert res["webhook"].status == "failed"
+    outbox = NotifierOutbox(outbox_db)
+    assert outbox.count() == 1
+
+    ok_transport = httpx.MockTransport(lambda request: httpx.Response(204))
+    summary = flush_outbox(
+        outbox_db,
+        webhook_url="https://hooks.test/events",
+        transport=ok_transport,
+        attempts=2,
+        sleep=lambda _: None,
+    )
+    assert summary == {"delivered": 1, "failed": 0, "remaining": 0}
+    assert outbox.count() == 0

@@ -30,11 +30,12 @@ def _build_subject_alt_names(lan_ip: str) -> list[x509.GeneralName]:
     """
     alt_names: list[x509.GeneralName] = [
         x509.DNSName("localhost"),
+        x509.DNSName("gauge_cv"),
         x509.IPAddress(ipaddress.IPv4Address("127.0.0.1")),
     ]
     try:
         host = socket.gethostname()
-        if host and host.isascii() and host.lower() != "localhost":
+        if host and host.isascii() and host.lower() not in ("localhost", "gauge_cv"):
             alt_names.append(x509.DNSName(host))
     except OSError:
         pass

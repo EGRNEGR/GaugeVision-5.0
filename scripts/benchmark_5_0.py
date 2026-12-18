@@ -69,8 +69,8 @@ def _measure_incidents(client: httpx.Client, count: int, camera_id: str) -> dict
             writes.append((saved - start) * 1000)
             reads.append((loaded - saved) * 1000)
             round_trips.append((loaded - start) * 1000)
-    return {"incident_write_ms": median(writes), "incident_read_ms": median(reads),
-            "incident_round_trip_ms": median(round_trips)}
+    return {"incident_write_ms": median(writes), "incident_write_p95_ms": _p95(writes),
+            "incident_read_ms": median(reads), "incident_round_trip_ms": median(round_trips)}
 
 
 def _measure_rag(client: httpx.Client, count: int, query: str) -> dict[str, float]:
@@ -86,11 +86,12 @@ def _measure_rag(client: httpx.Client, count: int, query: str) -> dict[str, floa
         RagQueryResponse.model_validate(contract)
         if index:
             durations.append(elapsed)
-    return {"rag_ms": median(durations)}
+    return {"rag_ms": median(durations), "rag_p95_ms": _p95(durations)}
 
 
 def _offline_apis(work: Path, count: int) -> dict[str, float]:
     from dataclasses import replace
+    from unittest.mock import patch
 
     from fastapi.testclient import TestClient
 
@@ -98,8 +99,10 @@ def _offline_apis(work: Path, count: int) -> dict[str, float]:
     from gateway.main import create_app
     from services.doc_rag import api
 
+    with patch.dict(os.environ, {"GATEWAY_ALLOW_DEFAULT_PASSWORDS": "1"}):
+        base_settings = Settings.from_env()
     settings = replace(
-        Settings.from_env(), db_path=work / "incidents.sqlite", crop_root=work,
+        base_settings, db_path=work / "incidents.sqlite", crop_root=work / "crops",
         mqtt_host=None, gauge_cv_ca_file=None, doc_rag_url="http://doc-rag.test",
         accounts={"benchmark": Account(role=Role.SUPERVISOR, password="benchmark")},
     )
@@ -174,6 +177,36 @@ def _measure_cv(work: Path, reference, frames, fiducials, calibration: dict, thr
             "cv_complete_samples": complete, "cv_valid_samples": valid}
 
 
+def _measure_safety_cv(work: Path, count: int) -> dict[str, float]:
+    import asyncio
+    from unittest.mock import patch
+
+    import numpy as np
+
+    from services.safety_cv.core.models import MockDetector
+    from services.safety_cv.pipeline import SafetyPipeline, SafetyPipelineConfig
+
+    frame = np.full((240, 320, 3), 120, dtype=np.uint8)
+    with patch.dict(os.environ, {"VLM_BACKEND": "mock"}):
+        cfg = SafetyPipelineConfig(detector_mode="mock", device="cpu", crop_root=work / "safety_crops", save_crops=False)
+        pipe = SafetyPipeline(cfg, detector=MockDetector(helmet=False, vest=True, track_id="trk-bench"))
+
+    async def _run() -> list[float]:
+        durations = []
+        await pipe.analyze_frame(frame, camera_id="cam-bench", timestamp_s=0.0)
+        for idx in range(count):
+            t0 = perf_counter()
+            await pipe.analyze_frame(frame, camera_id="cam-bench", timestamp_s=(idx + 1) * 0.5)
+            durations.append((perf_counter() - t0) * 1000)
+        return durations
+
+    durations = asyncio.run(_run())
+    return {
+        "safety_cv_fps": 1000 * len(durations) / max(1e-6, sum(durations)),
+        "safety_cv_p95_ms": _p95(durations),
+    }
+
+
 def _sample_live_camera(client: httpx.Client, camera_id: str, count: int, window_s: float):
     import cv2
     import numpy as np
@@ -222,10 +255,13 @@ def _live(work: Path, args: argparse.Namespace, run_id: str) -> tuple[dict, dict
     timeout = httpx.Timeout(10.0, connect=3.0)
     token = os.getenv("GAUGE_CV_TOKEN")
     headers = {"Authorization": f"Bearer {token}"} if token else {}
+    rag_token = os.getenv("DOC_RAG_API_TOKEN")
+    rag_headers = {"Authorization": f"Bearer {rag_token}"} if rag_token else {}
     with (httpx.Client(base_url=args.gateway_url, verify=tls, timeout=timeout, trust_env=False) as gateway,
           httpx.Client(base_url=args.gauge_cv_url, verify=gauge_tls, timeout=timeout, trust_env=False,
                        headers=headers) as gauge,
-          httpx.Client(base_url=args.doc_rag_url, verify=tls, timeout=timeout, trust_env=False) as doc_rag):
+          httpx.Client(base_url=args.doc_rag_url, verify=tls, timeout=timeout, trust_env=False,
+                       headers=rag_headers) as doc_rag):
         if gateway.base_url.scheme == "http" and gateway.base_url.host not in {"localhost", "127.0.0.1", "::1"}:
             raise ValueError("Use HTTPS for a non-loopback gateway URL")
         if _json(gateway.get("/health")).get("status") != "ok":
@@ -255,10 +291,14 @@ def _markdown(report: dict) -> str:
         ("CV pipeline P95 (local)", "p95_ms", "ms"),
         ("gauge_cv observed throughput", "service_fps", "frames/s"),
         ("gauge_cv reported processing P95", "service_p95_ms", "ms"),
+        ("safety_cv pipeline throughput (mock)", "safety_cv_fps", "frames/s"),
+        ("safety_cv pipeline P95 (mock)", "safety_cv_p95_ms", "ms"),
         ("Incident write median", "incident_write_ms", "ms"),
+        ("Incident write P95", "incident_write_p95_ms", "ms"),
         ("Incident read median", "incident_read_ms", "ms"),
         ("Incident round trip median", "incident_round_trip_ms", "ms"),
         ("FactRAG mock response median", "rag_ms", "ms"),
+        ("FactRAG mock response P95", "rag_p95_ms", "ms"),
     ]
     metrics = report["metrics"]
     lines = [f"GaugeVision 5.0 ({report['mode']}, {report['samples_per_metric']} samples per metric)", "",
@@ -306,8 +346,9 @@ def main(argv: list[str] | None = None) -> int:
                 cv = _measure_cv(work, ref, frames, fiducials, CALIBRATION, THRESHOLDS, "MPa")
                 if cv["cv_complete_samples"] != args.samples or not cv["cv_valid_samples"]:
                     raise ValueError("Synthetic CV did not complete alignment and postprocess or yield a valid reading")
-                metrics = {**cv, **_offline_apis(work, args.samples)}
+                metrics = {**cv, **_measure_safety_cv(work, args.samples), **_offline_apis(work, args.samples)}
                 method = {"cv_input": "synthetic gauge with shifted frames", "cv_resolution": [800, 600],
+                          "safety_cv": "MockDetector + VLM_BACKEND=mock",
                           "incidents": "gateway TestClient + temporary SQLite", "rag": "gateway TestClient -> doc_rag mock"}
             else:
                 metrics, method = _live(work, args, run_id)

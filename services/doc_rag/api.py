@@ -8,17 +8,19 @@ import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator
+from zipfile import ZipFile
 
 _SERVICE_DIR = str(Path(__file__).resolve().parent)
 if _SERVICE_DIR not in sys.path:
     sys.path.insert(0, _SERVICE_DIR)
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field, model_validator
 
 from docx_generator import TemplateType
 from incident_indexer import IncidentIndexer
+from hybrid_retriever import PayloadFilters
 from pipeline import PipelineError, RAGPipeline, RAGResponse
 
 logging.basicConfig(level=logging.INFO)
@@ -35,12 +37,31 @@ class TextIngestRequest(BaseModel):
     document_id: str | None = None
 
 
-class QueryRequest(BaseModel):
+class FilteredRequest(BaseModel):
+    filters: PayloadFilters | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def collect_filters(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            fields = {key: data[key] for key in PayloadFilters.model_fields if key in data}
+            if fields:
+                if data.get("filters") is not None:
+                    raise ValueError("Specify filters either at top level or inside filters")
+                return {**data, "filters": fields}
+        return data
+
+
+class SummarizeRequest(FilteredRequest):
+    document_id: str = Field(min_length=1, max_length=256)
+
+
+class QueryRequest(FilteredRequest):
     query: str = Field(min_length=1)
     top_k: int = Field(default=8, ge=1, le=100)
 
 
-class SummarizeMultiRequest(BaseModel):
+class SummarizeMultiRequest(FilteredRequest):
     document_ids: list[str] = Field(default_factory=list)
     reports: list[str | dict[str, Any]] = Field(default_factory=list)
     event_ids: list[str] = Field(default_factory=list)
@@ -48,14 +69,14 @@ class SummarizeMultiRequest(BaseModel):
 
     @model_validator(mode="after")
     def _validate_inputs(self) -> SummarizeMultiRequest:
-        if len(self.reports) > 10:
-            raise ValueError("reports must contain at most 10 items")
+        if len(self.document_ids) + len(self.event_ids) + len(self.reports) > 10:
+            raise ValueError("Multi-summary accepts at most 10 documents in total")
         if not self.document_ids and not self.reports and not self.event_ids:
             raise ValueError("At least one of document_ids, reports, or event_ids is required")
         return self
 
 
-class GenerateReportRequest(BaseModel):
+class GenerateReportRequest(FilteredRequest):
     document_ids: list[str] = Field(default_factory=list)
     event_ids: list[str] = Field(default_factory=list)
     reports: list[str | dict[str, Any]] = Field(default_factory=list)
@@ -138,6 +159,15 @@ def create_app(
         lifespan=lifespan,
     )
 
+    @service.middleware("http")
+    async def authorize(request: Request, call_next: Any) -> Response:
+        if request.url.path != "/health" and rag.settings.requires_api_token:
+            scheme, _, token = request.headers.get("authorization", "").partition(" ")
+            if scheme.lower() != "bearer" or not token or not rag.settings.accepts_api_token(token):
+                return JSONResponse({"detail": "Invalid API token"}, status_code=401,
+                                    headers={"WWW-Authenticate": "Bearer"})
+        return await call_next(request)
+
     def health() -> Any:
         try:
             chunks = rag.retriever.size
@@ -178,12 +208,22 @@ def create_app(
         if indexer is not None:
             indexer.sync_once()
         try:
-            response = rag.query(request.query, top_k=request.top_k)
+            response = rag.query(request.query, top_k=request.top_k, filters=request.filters)
         except (ValueError, RuntimeError) as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         payload = response.model_dump(mode="json")
         payload["citations"] = _build_citations(response)
         return payload
+
+    def summarize(request: SummarizeRequest) -> dict[str, Any]:
+        if indexer is not None:
+            indexer.sync_once()
+        try:
+            return rag.summarize(request.document_id, filters=request.filters)
+        except ValueError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     def summarize_multi(request: SummarizeMultiRequest) -> dict[str, Any]:
         if indexer is not None:
@@ -194,11 +234,14 @@ def create_app(
                 reports=request.reports,
                 event_ids=request.event_ids,
                 language=request.language,
+                filters=request.filters,
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         if not result["sources"]:
             raise HTTPException(status_code=404, detail="No matching documents found")
+        if len({src["document_id"] for src in result["sources"]}) < 3:
+            result["warnings"] = ["Для сводки рекомендуется выбрать 3–10 документов."]
         return result
 
     def generate_report(request: GenerateReportRequest) -> Any:
@@ -217,6 +260,7 @@ def create_app(
                 crop_path=request.crop_path,
                 metadata=request.metadata,
                 language=request.language,
+                filters=request.filters,
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -248,12 +292,15 @@ def create_app(
             or not filename.endswith(".docx")
         ):
             raise HTTPException(status_code=404, detail="Report not found")
-        reports_dir = (rag.settings.document_root / "generated_reports").resolve()
+        reports_dir = rag.settings.reports_dir
         target = (reports_dir / filename).resolve()
         if not target.is_relative_to(reports_dir) or not target.is_file():
             raise HTTPException(status_code=404, detail="Report not found")
+        with ZipFile(target) as report:
+            embedded = any(name.startswith("word/media/image") for name in report.namelist())
         return FileResponse(
             path=str(target),
+            headers={"X-Crop-Embedded": str(embedded).lower()},
             media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             filename=target.name,
         )
@@ -268,6 +315,10 @@ def create_app(
     service.add_api_route("/ingest/text", ingest_text, methods=["POST"])
     service.add_api_route("/query", query, methods=["POST"])
     service.add_api_route("/api/v1/rag/query", query, methods=["POST"])
+    service.add_api_route("/summarize", summarize, methods=["POST"])
+    service.add_api_route("/api/v1/rag/summarize", summarize, methods=["POST"])
+    service.add_api_route("/summarize/multi", summarize_multi, methods=["POST"])
+    service.add_api_route("/reports/generate", generate_report, methods=["POST"])
     service.add_api_route("/api/v1/rag/summarize-multi", summarize_multi, methods=["POST"])
     service.add_api_route("/api/v1/rag/generate-report", generate_report, methods=["POST"])
     service.add_api_route("/api/v1/rag/reports/{filename}", download_report, methods=["GET"])

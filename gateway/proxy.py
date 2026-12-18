@@ -1,12 +1,13 @@
 from datetime import UTC, datetime
+import logging
 import re
 from typing import Annotated, Any, Literal
 from urllib.parse import quote
 
 import httpx
-from fastapi import APIRouter, HTTPException, Path, Query, Request
+from fastapi import APIRouter, Body, HTTPException, Path, Query, Request
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, field_validator, model_validator
 from starlette.background import BackgroundTask
 
 from shared.schemas import (
@@ -18,8 +19,10 @@ from .auth import Operator, Supervisor
 
 router = APIRouter(tags=["services"])
 pages = APIRouter()
+logger = logging.getLogger(__name__)
 InstrumentPath = Annotated[str, Path(min_length=1, max_length=200, pattern=r"^[\w-][\w.-]*$")]
 REPORT_PATH = r"/api/v1/rag/reports/([\w-]+\.docx)"
+DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
 
 class Gauge(BaseModel):
@@ -100,7 +103,19 @@ class ReportInputs(BaseModel):
 
 class GenerateReport(ReportInputs):
     instructions: NonEmptyString
+    crop_path: NonEmptyString | None = None
+    response_format: Literal["json", "docx"] = "json"
     template_type: Literal["shift_supervisor_report", "safety_incident_act", "period_summary_report"] = "shift_supervisor_report"
+
+    @field_validator("crop_path")
+    @classmethod
+    def relative_crop(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        path = value.strip().replace("\\", "/")
+        if ":" in path or "\0" in path or any(part in {"", ".", ".."} for part in path.split("/")):
+            raise ValueError("crop_path must be relative to CROP_ROOT")
+        return path
 
 
 class GeneratedReport(RagGenerateReportResponse):
@@ -118,8 +133,13 @@ async def _upstream_response(
     state = request.app.state
     url = getattr(state.settings, f"{service}_url").rstrip("/") + path
     headers = {}
-    if service == "gauge_cv" and state.settings.gauge_cv_token:
-        headers["Authorization"] = f"Bearer {state.settings.gauge_cv_token}"
+    token = {
+        "gauge_cv": state.settings.gauge_cv_token,
+        "safety_cv": state.settings.safety_cv_token,
+        "doc_rag": state.settings.doc_rag_token,
+    }.get(service)
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
     if service == "doc_rag":
         kwargs["timeout"] = httpx.Timeout(state.settings.doc_rag_timeout_s, connect=2.0)
     client: httpx.AsyncClient = state.http
@@ -128,6 +148,8 @@ async def _upstream_response(
         # Keep upstream cookies isolated even when services use the same host and different ports.
         outbound.headers.pop("Cookie", None)
         response = await client.send(outbound, stream=stream)
+    except httpx.TimeoutException as exc:
+        raise HTTPException(504, f"{service} timed out") from exc
     except httpx.RequestError as exc:
         raise HTTPException(503, f"{service} unavailable") from exc
     if response.is_error or response.is_redirect:
@@ -156,21 +178,32 @@ async def _upstream(request: Request, service: str, path: str, **kwargs: Any) ->
         raise HTTPException(503, f"Invalid response from {service}") from exc
 
 
-async def _stream(request: Request, service: str, path: str, media_type: str) -> StreamingResponse:
-    upstream = await _upstream_response(request, service, path, stream=True)
+async def _stream(request: Request, service: str, path: str, media_type: str, **kwargs: Any) -> StreamingResponse:
+    upstream = await _upstream_response(request, service, path, stream=True, **kwargs)
     if upstream.headers.get("content-type", "").split(";", 1)[0].lower() != media_type:
         await upstream.aclose()
         raise HTTPException(503, f"Invalid response from {service}")
     headers = {name: upstream.headers[name] for name in (
         "content-type", "content-disposition", "content-security-policy", "x-content-type-options",
+        "x-crop-embedded",
     ) if name in upstream.headers}
     headers["Cache-Control"] = "no-store"
-    return StreamingResponse(upstream.aiter_bytes(), status_code=upstream.status_code, headers=headers,
+
+    async def _iter_upstream():
+        try:
+            async for chunk in upstream.aiter_bytes():
+                yield chunk
+        except httpx.HTTPError as exc:
+            logger.warning("Upstream stream error from %s: %s", service, exc)
+        finally:
+            await upstream.aclose()
+
+    return StreamingResponse(_iter_upstream(), status_code=upstream.status_code, headers=headers,
                              background=BackgroundTask(upstream.aclose))
 
 
 @pages.get("/reduced", include_in_schema=False)
-async def reduced(request: Request) -> StreamingResponse:
+async def reduced(request: Request, _: Operator) -> StreamingResponse:
     return await _stream(request, "gauge_cv", "/reduced", "text/html")
 
 
@@ -181,8 +214,18 @@ async def hard_cases(request: Request, _: Supervisor,
 
 
 @router.get("/hard-cases/export.zip", response_class=StreamingResponse)
-async def export_hard_cases(request: Request, _: Supervisor) -> StreamingResponse:
+async def export_hard_cases(request: Request, _: Operator) -> StreamingResponse:
     return await _stream(request, "gauge_cv", "/api/v1/hard-cases/export.zip", "application/zip")
+
+
+@router.post("/gauge/alignment/test")
+async def gauge_alignment_test(
+    request: Request, _: Operator, body: dict[str, Any] | None = Body(default=None),
+) -> Any:
+    kwargs: dict[str, Any] = {"params": dict(request.query_params)}
+    if body is not None:
+        kwargs["json"] = body
+    return await _upstream(request, "gauge_cv", "/api/v1/alignment/test", **kwargs)
 
 
 def _gauge_entry(row: dict[str, Any]) -> Gauge:
@@ -283,8 +326,16 @@ async def rag_summarize(body: ReportInputs, request: Request, _: Operator) -> Ba
     return await _rag(request, "summarize-multi", body, RagSummarizeMultiResponse)
 
 
+@router.post("/rag/summarize")
+async def rag_summarize_doc(body: dict[str, Any], request: Request, _: Operator) -> Any:
+    return await _upstream(request, "doc_rag", "/summarize", json=body)
+
+
 @router.post("/rag/generate-report", response_model=GeneratedReport, response_model_exclude_none=True)
-async def rag_report(body: GenerateReport, request: Request, _: Supervisor) -> BaseModel:
+async def rag_report(body: GenerateReport, request: Request, _: Supervisor) -> BaseModel | StreamingResponse:
+    if body.response_format == "docx":
+        return await _stream(request, "doc_rag", "/api/v1/rag/generate-report", DOCX_TYPE,
+                             json=body.model_dump(mode="json"))
     return await _rag(request, "generate-report", body, GeneratedReport)
 
 
@@ -293,8 +344,7 @@ async def download_report(filename: str, request: Request, _: Supervisor) -> Str
     path = f"/api/v1/rag/reports/{filename}"
     if re.fullmatch(REPORT_PATH, path, flags=re.ASCII) is None or len(filename) > 200:
         raise HTTPException(404, "Report not found")
-    return await _stream(request, "doc_rag", path,
-                         "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+    return await _stream(request, "doc_rag", path, DOCX_TYPE)
 
 
 @router.get("/webrtc/streams")
@@ -320,7 +370,7 @@ async def webrtc_offer(camera_id: CameraId, offer: WebRtcOffer, request: Request
 
 
 @router.post("/webrtc/{camera_id}/ptt")
-async def push_to_talk(camera_id: CameraId, body: PushToTalkRequest, request: Request, session: Operator) -> dict:
+async def push_to_talk(camera_id: CameraId, body: PushToTalkRequest, request: Request, session: Supervisor) -> dict:
     manager = request.app.state.ptt
     if body.action == "unlock":
         if not manager.release(camera_id, session.session_id):

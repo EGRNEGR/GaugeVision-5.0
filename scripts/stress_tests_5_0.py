@@ -84,26 +84,116 @@ def _event(event_type: str, payload: dict, source: str = "gauge_cv") -> EventEnv
 
 
 def _stale_and_sqlite(work: Path) -> str:
-    from services.gauge_cv.app.demo import compute_live_states
+    from services.gauge_cv.app import config as gv_config
+    from services.gauge_cv.app.main import GaugeService
     from services.gauge_cv.app.ng_contracts import Measurement
-    from services.gauge_cv.app.scada_gateway import FLAG_READING_STALE, ModbusTcpGateway
+    from services.gauge_cv.app.reduced_ui import classify_diagnostic_status
+    from services.gauge_cv.app.scada_gateway import FLAG_READING_STALE, ScadaGateway
+    from services.gauge_cv.app.store_forward import StoreAndForwardBuffer
 
     last_valid = (datetime.now(UTC) - timedelta(minutes=2)).isoformat().replace("+00:00", "Z")
-    reading = {"instrument_id": "g-07", "source_id": "cam-stress", "ts": last_valid, "valid": True,
-               "value": 9.4, "level": "alert", "last_valid_ts": last_valid}
-    states = compute_live_states({"type": "rtsp"}, {"status": "offline", "frames_total": 2}, reading)
-    assert states["meas_state"] == "no_fresh_data" and not states["has_fresh_reading"]
-    printed = Measurement.from_reading({**reading, **states, "valid": False, "level": "stale",
-                                        "value": None, "raw_value": float("nan")}).to_wire()
+    stale_reading = {
+        "instrument_id": "g-07",
+        "source_id": "cam-stress",
+        "ts": last_valid,
+        "valid": True,
+        "value": 9.4,
+        "raw_value": 9.4,
+        "level": "alert",
+        "last_valid_ts": last_valid,
+    }
+    cam_meta = {
+        "id": "cam-stress",
+        "name": "Stress Cam",
+        "type": "rtsp",
+        "gauge_type": "pressure",
+        "unit": "МПа",
+        "calibration": {"v_min": 0.0, "v_max": 10.0},
+        "thresholds": {},
+    }
+    inst_meta = {
+        "id": "g-07",
+        "source_id": "cam-stress",
+        "is_primary": False,
+        "name": "Gauge 07",
+        "code": "G-07",
+        "gauge_type": "pressure",
+        "unit": "МПа",
+        "calibration": {"v_min": 0.0, "v_max": 10.0},
+        "thresholds": {},
+        "roi": {"cx": 0.5, "cy": 0.5, "r": 0.2},
+        "enabled": True,
+        "created_at": last_valid,
+    }
+
+    svc = GaugeService()
+    svc.cameras["cam-stress"] = cam_meta
+    svc.instruments["g-07"] = inst_meta
+    svc.last["cam-stress"] = dict(stale_reading)
+    svc.last["g-07"] = dict(stale_reading)
+    offline_info = {"status": "offline", "fps": 0.0, "frames_total": 2, "fail_count": 3, "frame_age": 120.0}
+    with patch.object(svc.streams, "info", return_value=offline_info), \
+            patch.object(svc.streams, "status_of", return_value="offline"):
+        pub_cam = svc.public_camera(cam_meta)
+        pub_inst = svc.public_instrument(inst_meta, grid_pos=2)
+
+    for pub in (pub_cam, pub_inst):
+        assert pub["meas_state"] == "no_fresh_data"
+        assert pub["diagnostic_status"] == "STALE"
+        assert pub["reading"]["value"] is None
+        assert pub["reading"]["valid"] is False
+        assert pub["reading"]["level"] == "stale"
+        assert classify_diagnostic_status(pub)[0] == "STALE"
+
+    printed = Measurement.from_reading(pub_inst["reading"]).to_wire()
     assert printed["value"] is None and printed["raw_value"] is None and printed["level"] is None
     json.dumps(printed, allow_nan=False)
 
-    scada = ModbusTcpGateway()
-    scada.update_from_instruments([{"id": "g-07", "reading": reading, **states}])
-    row = scada.registers_snapshot()["instruments"][0]
+    scada = ScadaGateway()
+    scada.modbus.update_from_instruments([pub_inst])
+    row = scada.modbus.registers_snapshot()["instruments"][0]
     assert row["status_code"] == 3 and row["state_flags"] & FLAG_READING_STALE
     assert (row["raw_hi"], row["raw_lo"]) == (0x7FC0, 0)
     assert math.isnan(struct.unpack(">f", struct.pack(">HH", row["raw_hi"], row["raw_lo"]))[0])
+
+    async def test_sf_drain() -> None:
+        sf = StoreAndForwardBuffer(work / "sf_stress.db")
+        sf.configure(deliver_cb=scada.deliver_batch)
+        try:
+            with patch.object(gv_config, "MQTT_ENABLED", False), \
+                    patch.dict(os.environ, {"MQTT_TOPIC_PREFIX": "gaugevision/v1"}):
+                await sf.init()
+                await sf.set_outage(True, "stress outage")
+                enq = await sf.enqueue(
+                    channel_id="g-07",
+                    payload_type="health",
+                    severity="warning",
+                    payload={
+                        "event_type": "GAUGE_STALE",
+                        "camera_id": "cam-stress",
+                        "instrument_id": "g-07",
+                        "last_valid_ts": last_valid,
+                        "text": "no_fresh_data",
+                        "ts": last_valid,
+                    },
+                )
+                assert enq["status"] == "pending"
+                assert await sf.pending_count() == 1
+                await sf.set_outage(False, "recovered")
+                if sf._recover_task is not None:
+                    await sf._recover_task
+                else:
+                    await sf.flush_pending(max_batches=5)
+                assert await sf.pending_count() == 0
+                recent = scada.mqtt.recent_messages(limit=5)
+                topics = [m["topic"] for m in recent]
+                assert "gaugevision/v1/events/gauge_cv/cam-stress" in topics
+                env_msg = next(m["payload"] for m in recent if m["topic"] == "gaugevision/v1/events/gauge_cv/cam-stress")
+                EventEnvelope.model_validate(env_msg)
+        finally:
+            await sf.close()
+
+    asyncio.run(test_sf_drain())
 
     db_path = work / "incidents.db"
     event = _event("GAUGE_STALE", {"instrument_id": "g-07", "last_valid_ts": last_valid})
@@ -123,7 +213,7 @@ def _stale_and_sqlite(work: Path) -> str:
         assert db.execute("PRAGMA foreign_key_check").fetchall() == []
         assert db.execute("SELECT event_id, status FROM incidents").fetchall() == [(event.event_id, "ack")]
         assert db.execute("SELECT event_id, status FROM operator_notes").fetchall() == [(event.event_id, "ack")]
-    return "JSON null, Modbus STALE и quiet NaN. 12 повторов дали одну запись и одно квитирование."
+    return "public_camera/instrument STALE->null, S&F дренаж EventEnvelope, Modbus qNaN, 12x SQLite ok."
 
 
 def _ppe(work: Path) -> str:
@@ -199,7 +289,11 @@ def _ppe(work: Path) -> str:
 
 
 def _tracking(_work: Path) -> str:
+    import numpy as np
+
+    from services.safety_cv.detectors.drowsiness import DrowsinessDetector, FaceObservation
     from services.safety_cv.detectors.fall_detector import FallDetector, FallDetectorConfig, PoseObservation
+    from services.safety_cv.detectors.zones_fire_blur import DangerZone, PolygonZoneChecker
 
     detector = FallDetector(FallDetectorConfig(immobility_threshold_s=3.5))
 
@@ -276,13 +370,52 @@ def _tracking(_work: Path) -> str:
     assert validated.severity.value == "critical"
     assert validated.payload["track_id"] == "trk-fall"
 
-    return f"Приседание — 0 ложных тревог. Падение + 3.5 с неподвижности — FALL_DETECTED за {elapsed:.1f} с."
+    # 3. Polygonal danger zone check -> ZONE_INTRUSION inside, 0 outside.
+    checker = PolygonZoneChecker([DangerZone(zone_id="zone-hv", polygon=[(100, 100), (220, 100), (220, 220), (100, 220)])])
+    assert checker.check_person((20, 20, 60, 90), track_id="trk-safe") == []
+    zone_hits = checker.check_person((130, 80, 170, 180), track_id="trk-intruder", confidence=0.91)
+    assert len(zone_hits) == 1 and zone_hits[0].zone_id == "zone-hv"
+    EventEnvelope.model_validate({
+        "event_id": str(uuid4()), "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "source": "safety_cv", "camera_id": "cam-stress", "event_type": "ZONE_INTRUSION",
+        "severity": "critical", "status": "new", "confidence": zone_hits[0].confidence,
+        "crop_path": None, "payload": zone_hits[0].to_event_payload(),
+    })
+
+    # 4. Drowsiness check on sharp, well-lit Profile B frame -> DROWSINESS_ALERT (Profile A guarded).
+    sharp_frame = np.full((240, 320, 3), 120, dtype=np.uint8)
+    for r in range(0, 240, 8):
+        sharp_frame[r : r + 4, ::8] = 200
+    drowsy = DrowsinessDetector()
+    closed_eye = [(0.0, 10.0), (6.0, 9.0), (14.0, 9.0), (20.0, 10.0), (14.0, 11.0), (6.0, 11.0)]
+    res_a = drowsy.process(sharp_frame, FaceObservation(
+        track_id="trk-a", timestamp=10.0, face_bbox=(60.0, 40.0, 180.0, 160.0),
+        left_eye=closed_eye, right_eye=closed_eye, camera_profile="A",
+    ))
+    assert res_a.event_type is None and res_a.status == "PROFILE_NOT_SUPPORTED"
+    drowsy_env = None
+    for step in range(6):
+        res_b = drowsy.process(sharp_frame, FaceObservation(
+            track_id="trk-b", timestamp=20.0 + step * 0.5, face_bbox=(60.0, 40.0, 180.0, 160.0),
+            left_eye=closed_eye, right_eye=closed_eye, camera_profile="B", confidence=0.93,
+        ))
+        if res_b.event_type == "DROWSINESS_ALERT":
+            drowsy_env = res_b.to_event_envelope(camera_id="cam-stress")
+    assert drowsy_env is not None
+    assert EventEnvelope.model_validate(drowsy_env).event_type.value == "DROWSINESS_ALERT"
+
+    return (
+        f"Приседание — 0 ложных тревог, падение — {elapsed:.1f} с, "
+        f"зона ZONE_INTRUSION и сонливость DROWSINESS_ALERT (Profile B) подтверждены."
+    )
 
 
 def _visibility(_work: Path) -> str:
+    import cv2
     import numpy as np
 
     from services.safety_cv.detectors.drowsiness import DrowsinessDetector, FaceObservation, evaluate_frame_quality
+    from services.safety_cv.detectors.zones_fire_blur import FireSmokeDetector
 
     dark_frame = np.full((240, 320, 3), 15, dtype=np.uint8)
     backlit_frame = np.full((240, 320, 3), 250, dtype=np.uint8)
@@ -324,17 +457,41 @@ def _visibility(_work: Path) -> str:
     validated = EventEnvelope.model_validate(envelope)
     assert validated.event_type.value == "LOW_LIGHT_DEGRADED"
 
-    return "Тёмный и засвеченный кадры — LOW_LIGHT_DEGRADED, 0 ложных DROWSINESS_ALERT."
+    # Fire & smoke detector check: clean frame -> None; synthetic fire frame -> FIRE_SMOKE; YOLO both -> FIRE_SMOKE.
+    fire_det = FireSmokeDetector()
+    clean_frame = np.full((240, 320, 3), 110, dtype=np.uint8)
+    assert fire_det.detect(clean_frame) is None
+    fire_frame = np.full((240, 320, 3), 40, dtype=np.uint8)
+    cv2.rectangle(fire_frame, (100, 80), (190, 170), (20, 100, 250), -1)  # bright orange-red BGR
+    hsv_fire = fire_det.detect(fire_frame)
+    assert hsv_fire is not None and hsv_fire.fire_class == "fire"
+    yolo_both = fire_det.detect(clean_frame, yolo_detections=[
+        {"label": "fire", "confidence": 0.88, "bbox": [50, 50, 120, 120]},
+        {"label": "smoke", "confidence": 0.81, "bbox": [130, 40, 220, 130]},
+    ])
+    assert yolo_both is not None and yolo_both.fire_class == "both"
+    fire_env = EventEnvelope.model_validate({
+        "event_id": str(uuid4()), "timestamp": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+        "source": "safety_cv", "camera_id": "cam-stress", "event_type": "FIRE_SMOKE",
+        "severity": "critical", "status": "new", "confidence": yolo_both.confidence,
+        "crop_path": None, "payload": yolo_both.to_event_payload(),
+    })
+    assert fire_env.payload["class"] == "both"
+
+    return "Тёмный/засвеченный кадры — LOW_LIGHT_DEGRADED (0 ложных DROWSINESS_ALERT); FireSmokeDetector — FIRE_SMOKE."
 
 
 def _gateway_settings(work: Path):
     from gateway.config import Account, Role, Settings
 
-    return replace(Settings.from_env(), db_path=work / "incidents.db", crop_root=work, gauge_cv_ca_file=None,
+    with patch.dict(os.environ, {"GATEWAY_ALLOW_DEFAULT_PASSWORDS": "1"}):
+        base = Settings.from_env()
+    return replace(base, db_path=work / "incidents.db", crop_root=work / "crops", gauge_cv_ca_file=None,
                    mqtt_host=None, doc_rag_url="http://doc-rag.test", accounts={
                        "operator1": Account(Role.OPERATOR, "stress"),
                        "operator2": Account(Role.OPERATOR, "stress"),
                        "supervisor": Account(Role.SUPERVISOR, "stress"),
+                       "supervisor2": Account(Role.SUPERVISOR, "stress"),
                    })
 
 
@@ -351,7 +508,7 @@ def _ptt_and_tts(work: Path) -> str:
     path = "/api/v1/webrtc/cam-stress/ptt"
     with TestClient(create_app(_gateway_settings(work)), base_url="https://stress.test") as client:
         lock, unlock = {"action": "lock"}, {"action": "unlock"}
-        first, second = _login(client, "operator1"), _login(client, "operator2")
+        first, second = _login(client, "supervisor"), _login(client, "supervisor2")
         granted = client.post(path, json=lock, headers=first)
         assert granted.status_code == 200 and granted.json()["remaining_s"] == 30
         assert client.post(path, json=lock, headers=second).status_code == 409
@@ -395,7 +552,8 @@ def _factrag(work: Path) -> str:
     asyncio.run(seed())
     rag_settings = base_rag_settings.model_copy(update={
         "mode": "development", "allow_fallback": True, "llm_backend": "mock", "model_device": "cpu",
-        "document_root": work, "qdrant_path": work / "index", "incidents_db_path": settings.db_path,
+        "document_root": work / "documents", "generated_reports_dir": work / "generated_reports",
+        "qdrant_path": work / "index", "incidents_db_path": settings.db_path,
         "embedding_model_path": work / "no-embedding", "reranker_model_path": work / "no-reranker",
         "nli_model_path": work / "no-nli", "llm_model_path": work / "no-llm",
     })
@@ -428,7 +586,20 @@ def _factrag(work: Path) -> str:
     assert event.event_id in text and "СМЕННЫЙ РАПОРТ НАЧАЛЬНИКА СМЕНЫ" in text
     assert "{{" not in text and "[S1]" in text
     assert all(source["source_id"] in text for source in payload["sources"])
-    return "4 отчёта RU/EN. DOCX скачан через Gateway, в документе 5 источников и ID инцидента."
+
+    # Verify RAG_NLI_ANCHOR_GUARD catches substituted/hallucinated numeric anchors in mock mode.
+    from services.doc_rag.map_reduce import check_anchors, mark_violations
+
+    units = [{"source_id": "S1", "text": "Прибор g-07 зафиксировал 9.4 МПа при уставке 9.0 МПа."}]
+    ok_guard = check_anchors("Прибор g-07 зафиксировал 9.4 МПа [S1].", units, enabled=True)
+    assert ok_guard["anchor_guard_passed"] is True and ok_guard["anchor_violations"] == []
+    bad_guard = check_anchors("Прибор g-07 зафиксировал 19.7 МПа [S1].", units, enabled=True)
+    assert bad_guard["anchor_guard_passed"] is False
+    assert any("19.7" in v for v in bad_guard["anchor_violations"])
+    marked = mark_violations("Прибор g-07 зафиксировал 19.7 МПа [S1].", bad_guard)
+    assert "Требуют сверки с источниками" in marked
+
+    return "4 отчёта RU/EN, DOCX (5 источников + ID инцидента) и RAG_NLI_ANCHOR_GUARD проверены."
 
 
 CASES = [
@@ -458,7 +629,7 @@ def results(request):
 
 @pytest.mark.parametrize(("number", "name", "check"), CASES, ids=[case[0] for case in CASES])
 def test_section_8(number, name, check, results):
-    with TemporaryDirectory(prefix=".stress-", dir=SCRIPTS) as temp:
+    with TemporaryDirectory(prefix=".stress-", dir=SCRIPTS, ignore_cleanup_errors=True) as temp:
         try:
             detail = check(Path(temp))
         except pytest.skip.Exception as exc:

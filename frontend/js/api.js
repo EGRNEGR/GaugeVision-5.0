@@ -4,7 +4,6 @@ import {
   DEMO_GAUGES,
   DEMO_INCIDENTS,
   DEMO_OPERATOR_FEED,
-  DEMO_RAG_RESPONSES,
 } from "./demo_data.js";
 
 const SESSION_KEY = "gv5_session";
@@ -220,24 +219,25 @@ export async function fetchGaugeHistory(instrumentId, limit = 120) {
   return { items: clone(found?.history || []), demo: true };
 }
 
-export async function patchGauge(instrumentId, payload) {
-  try {
-    const res = await apiFetch(ENDPOINTS.gaugeDetail(instrumentId), {
-      method: "PATCH",
-      body: JSON.stringify(payload),
-    });
-    if (res.ok) {
-      setServiceState("gauge_cv", "online");
-      return { item: await res.json(), demo: false };
-    }
-    const err = await res.json().catch(() => ({}));
-    if (res.status === 403) {
-      return { error: err.detail || "Недостаточно прав (требуется роль supervisor)", status: 403, demo: true };
-    }
-  } catch {
-    setServiceState("gauge_cv", "demo");
+async function requestJson(path, body, method = "POST", timeout = 15000) {
+  const response = await apiFetch(path, {
+    method, body: body === undefined ? undefined : JSON.stringify(body),
+  }, timeout);
+  const data = await response.json().catch(() => null);
+  if (!response.ok) {
+    const detail = typeof data?.detail === "string" ? data.detail : "Ошибка запроса";
+    throw Object.assign(new Error(`${detail} (${response.status})`), { status: response.status });
   }
-  return { item: { instrument_id: instrumentId, ...payload }, demo: true };
+  if (!data) throw new Error("Шлюз вернул пустой ответ");
+  return data;
+}
+
+export function patchGauge(instrumentId, payload) {
+  return requestJson(ENDPOINTS.gaugeDetail(instrumentId), payload, "PATCH");
+}
+
+export function testAlignment(payload) {
+  return requestJson(ENDPOINTS.ALIGNMENT_TEST, payload);
 }
 
 export async function fetchSafetyCameras() {
@@ -469,83 +469,52 @@ function emitLocalIncident(envelope) {
   }
 }
 
-export async function ragQuery(query, topK = 8) {
-  try {
-    const res = await apiFetch(
-      ENDPOINTS.RAG_QUERY,
-      {
-        method: "POST",
-        body: JSON.stringify({ query, top_k: topK }),
-      },
-      12000
-    );
-    if (res.ok) {
-      setServiceState("doc_rag", "online");
-      return { data: await res.json(), demo: false };
-    }
-    setServiceState("doc_rag", "demo");
-  } catch {
-    setServiceState("doc_rag", "demo");
-  }
-  const resp = clone(DEMO_RAG_RESPONSES.defaultQuery);
-  return {
-    data: {
-      ...resp,
-      answer: `По запросу «${query}»: ${resp.answer}`,
-    },
-    demo: true,
-  };
+export function fetchRagIncidents() {
+  return requestJson(ENDPOINTS.INCIDENTS + "?limit=500", undefined, "GET");
 }
 
-export async function ragSummarizeMulti(documentIds) {
+async function ragRequest(path, payload) {
   try {
-    const res = await apiFetch(
-      ENDPOINTS.RAG_SUMMARIZE_MULTI,
-      {
-        method: "POST",
-        body: JSON.stringify({ document_ids: documentIds }),
-      },
-      15000
-    );
-    if (res.ok) {
-      setServiceState("doc_rag", "online");
-      return { data: await res.json(), demo: false };
-    }
-    setServiceState("doc_rag", "demo");
-  } catch {
-    setServiceState("doc_rag", "demo");
-  }
-  return { data: clone(DEMO_RAG_RESPONSES.summary), demo: true };
-}
-
-export async function ragGenerateReport(documentIds, instructions) {
-  try {
-    const res = await apiFetch(
-      ENDPOINTS.RAG_GENERATE_REPORT,
-      {
-        method: "POST",
-        body: JSON.stringify({ document_ids: documentIds, instructions }),
-      },
-      20000
-    );
-    if (res.ok) {
-      setServiceState("doc_rag", "online");
-      return { data: await res.json(), demo: false };
-    }
-    const err = await res.json().catch(() => ({}));
-    if (res.status === 403) {
-      throw new Error(err.detail || "Генерация отчёта доступна ролям supervisor и admin");
-    }
-    setServiceState("doc_rag", "demo");
+    const data = await requestJson(path, payload, "POST", 60000);
+    setServiceState("doc_rag", "online");
+    return data;
   } catch (err) {
-    if (!(err instanceof TypeError || err.name === "AbortError")) {
-      throw err;
-    }
-    setServiceState("doc_rag", "demo");
+    setServiceState("doc_rag", "offline");
+    throw err;
   }
-  const rep = clone(DEMO_RAG_RESPONSES.report);
-  rep.report_markdown += `\n\n> Инструкции: ${instructions}\n> Документы: ${documentIds.join(", ")}\n`;
-  return { data: rep, demo: true };
+}
+
+export function ragQuery(query, topK = 8) {
+  return ragRequest(ENDPOINTS.RAG_QUERY, { query, top_k: topK });
+}
+
+export function ragSummarizeMulti(documentIds) {
+  return documentIds.length === 1
+    ? ragRequest(ENDPOINTS.RAG_SUMMARIZE, { document_id: documentIds[0] })
+    : ragRequest(ENDPOINTS.RAG_SUMMARIZE_MULTI, { document_ids: documentIds });
+}
+
+export function ragGenerateReport(documentIds, instructions, templateType) {
+  return ragRequest(ENDPOINTS.RAG_GENERATE_REPORT, {
+    document_ids: documentIds, instructions, template_type: templateType,
+  });
+}
+
+export async function downloadReport(url) {
+  if (typeof url !== "string" || !/^\/api\/v1\/rag\/reports\/[\w-]+\.docx$/.test(url)) {
+    throw new Error("Некорректная ссылка на отчёт");
+  }
+  const response = await apiFetch(url, { redirect: "error" }, 30000);
+  if (!response.ok) throw new Error("Не удалось скачать отчёт (HTTP " + response.status + ")");
+  const file = await response.blob();
+  if (!file.size || !file.type.includes("wordprocessingml.document")) {
+    throw new Error("Сервер не вернул документ Word");
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = url.split("/").pop();
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
 export function connectChannelWs(channelPath, onMessage, onState) {

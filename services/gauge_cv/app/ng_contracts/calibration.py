@@ -45,6 +45,7 @@ class CalibrationScale(NgModel):
     theta_max: float = 45.0
     direction: Literal["cw", "ccw"] = "cw"
     roi: dict[str, Any] | None = None
+    fiducials: list[dict[str, float]] | None = None
     points: list[ScalePoint] | None = None
     """Резерв (§ 4.4): ≥ 3 точек, монотонно по ходу стрелки. Текущий движок их не использует."""
 

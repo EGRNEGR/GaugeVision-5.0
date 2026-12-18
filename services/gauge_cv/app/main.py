@@ -78,13 +78,14 @@ from .ocr_calibration import suggest_scale_calibration
 from .prediction_events import PredictionEventTracker
 from .predictive_analytics import PredictiveAnalyzer
 from .quality_log import QualityIntervalTracker
-from .reduced_ui import classify_diagnostic_status, render_reduced_html
+from .reduced_ui import apply_freshness_contract, classify_diagnostic_status, render_reduced_html
 from .request_limits import RequestBodyLimitMiddleware
 from .scada_gateway import ScadaGateway
 from .security import (
     install_log_redaction,
     mask_url_credentials,
     sanitize_non_finite,
+    validate_device_source,
     validate_network_stream_url,
     validate_video_file_path,
 )
@@ -99,8 +100,9 @@ from .spec_generator import (
 )
 from .multigauge_service import MultiGaugeServiceMixin
 from .store_forward import StoreAndForwardBuffer
-from .stream_manager import EdgeStreamManager, FrameBroker, apply_signal_fault, encode_jpeg
+from .stream_manager import EdgeStreamManager, FrameBroker, apply_signal_fault, encode_jpeg, render_gauge_frame
 from .streamer import decode_frame_bytes
+from .vision_engine.alignment import AlignmentConfig, FrameAligner, STATUS_OK as ALIGN_STATUS_OK
 
 logger = logging.getLogger("gaugevision.main")
 
@@ -118,6 +120,73 @@ class RoiModel(BaseModel):
     cy: float = Field(0.5, ge=0.05, le=0.95)
     r: float = Field(0.45, ge=0.05, le=1.0)
 
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_xywh(cls, raw: Any) -> Any:
+        if not isinstance(raw, dict):
+            return raw
+        if {"x", "y", "w", "h"} <= set(raw.keys()) and not ({"cx", "cy", "r"} <= set(raw.keys())):
+            try:
+                x = float(raw["x"])
+                y = float(raw["y"])
+                w = float(raw["w"])
+                h = float(raw["h"])
+            except (TypeError, ValueError) as exc:
+                raise ValueError("ROI x/y/w/h должны быть числами") from exc
+            if not all(math.isfinite(v) for v in (x, y, w, h)) or w <= 0.0 or h <= 0.0:
+                raise ValueError("ROI w и h должны быть положительными конечными числами")
+            # Если координаты нормированы в [0, 1] и явно не заданы frame_width/frame_height
+            if raw.get("frame_width") is None and raw.get("frame_height") is None and max(abs(x + w), abs(y + h)) <= 1.0:
+                fw, fh = 1.0, 1.0
+            else:
+                fw = float(raw.get("frame_width") or max(640.0, x + w))
+                fh = float(raw.get("frame_height") or max(480.0, y + h))
+            if fw <= 0.0 or fh <= 0.0:
+                raise ValueError("Размеры кадра ROI должны быть положительными")
+            cx = max(0.05, min(0.95, (x + w / 2.0) / fw))
+            cy = max(0.05, min(0.95, (y + h / 2.0) / fh))
+            r = max(0.05, min(1.0, min(w / fw, h / fh) / 2.0))
+            return {"mode": raw.get("mode", "manual"), "cx": cx, "cy": cy, "r": r}
+        return raw
+
+
+def _normalize_fiducials(raw_list: Any) -> list[dict[str, float]] | None:
+    if raw_list is None:
+        return None
+    if not isinstance(raw_list, list):
+        raise ValueError("fiducials должен быть списком точек/областей")
+    out: list[dict[str, float]] = []
+    for item in raw_list:
+        if isinstance(item, dict):
+            x = item.get("x")
+            y = item.get("y")
+            if x is None or y is None:
+                raise ValueError("Каждый репер должен содержать x и y")
+            xf, yf = float(x), float(y)
+            if not (math.isfinite(xf) and math.isfinite(yf)):
+                raise ValueError("Координаты репера должны быть конечными числами")
+            entry: dict[str, float] = {"x": xf, "y": yf}
+            if item.get("w") is not None and item.get("h") is not None:
+                wf, hf = float(item["w"]), float(item["h"])
+                if not (math.isfinite(wf) and math.isfinite(hf)) or wf <= 0 or hf <= 0:
+                    raise ValueError("Размеры репера w/h должны быть положительными")
+                entry["w"] = wf
+                entry["h"] = hf
+            out.append(entry)
+        elif isinstance(item, (list, tuple)) and len(item) in (2, 4):
+            vals = [float(v) for v in item]
+            if not all(math.isfinite(v) for v in vals):
+                raise ValueError("Координаты репера должны быть конечными числами")
+            entry = {"x": vals[0], "y": vals[1]}
+            if len(vals) == 4:
+                if vals[2] <= 0 or vals[3] <= 0:
+                    raise ValueError("Размеры репера w/h должны быть положительными")
+                entry["w"], entry["h"] = vals[2], vals[3]
+            out.append(entry)
+        else:
+            raise ValueError("Некорректный формат репера")
+    return out
+
 
 class CalibrationModel(BaseModel):
     v_min: float = 0.0
@@ -126,6 +195,25 @@ class CalibrationModel(BaseModel):
     theta_max: float = 45.0
     direction: Literal["cw", "ccw"] = "cw"
     roi: RoiModel | None = None
+    fiducials: list[dict[str, float]] | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _coerce_scale_aliases(cls, raw: Any) -> Any:
+        if not isinstance(raw, dict):
+            return raw
+        data = dict(raw)
+        if "v_min" not in data and "scale_min" in data:
+            data["v_min"] = data.pop("scale_min")
+        else:
+            data.pop("scale_min", None)
+        if "v_max" not in data and "scale_max" in data:
+            data["v_max"] = data.pop("scale_max")
+        else:
+            data.pop("scale_max", None)
+        if "fiducials" in data and data["fiducials"] is not None:
+            data["fiducials"] = _normalize_fiducials(data["fiducials"])
+        return data
 
     @field_validator("v_min", "v_max")
     @classmethod
@@ -536,7 +624,10 @@ def _validate_unit(gauge_type: str, unit: str | None) -> str:
 def _validate_source(cam_type: str, url: str | None) -> str | None:
     url = (url or "").strip() or None
     if cam_type == "device":
-        return url or "0"
+        try:
+            return validate_device_source(url)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
     if cam_type == "phone_ws":
         return None
     if not url:
@@ -668,6 +759,7 @@ class GaugeService(MultiGaugeServiceMixin):
         )
         self._metrics_reading_counts: dict[str, int] = {"valid": 0, "stale": 0, "rejected": 0}
         self._metrics_frame_ts: collections.deque[float] = collections.deque(maxlen=120)
+        self._last_diag_event: dict[str, str | None] = {}
         self._mg_reset()
 
     def _broadcast_sse(self, event_name: str, payload: dict[str, Any]) -> None:
@@ -729,7 +821,16 @@ class GaugeService(MultiGaugeServiceMixin):
             coro.close()
             raise
         self._pending_io.add(task)
-        task.add_done_callback(self._pending_io.discard)
+
+        def _on_done(done_task: asyncio.Task) -> None:
+            self._pending_io.discard(done_task)
+            if done_task.cancelled():
+                return
+            exc = done_task.exception()
+            if exc is not None:
+                logger.error("Фоновая I/O-задача завершилась с ошибкой: %s", exc, exc_info=exc)
+
+        task.add_done_callback(_on_done)
 
     # -- жизненный цикл ------------------------------------------------------
     async def start(self) -> None:
@@ -748,6 +849,7 @@ class GaugeService(MultiGaugeServiceMixin):
         )
         self._metrics_reading_counts = {"valid": 0, "stale": 0, "rejected": 0}
         self._metrics_frame_ts.clear()
+        self._last_diag_event.clear()
         await db.init_db()
         await self.load_interval_calibrator()
         await auth.bootstrap_default_users()
@@ -1342,6 +1444,30 @@ class GaugeService(MultiGaugeServiceMixin):
                 if tick_n % 3 == 1:
                     await self._process_auto_spec_triggers(disp, events)
                 # Каждые 2 с кладём телеметрический пакет в Store-and-Forward (при обрыве — копится на диске!)
+                for inst in instruments:
+                    if inst.get("source_kind") == "simulated":
+                        continue
+                    iid = str(inst.get("instrument_id") or inst.get("id") or "")
+                    if not iid:
+                        continue
+                    if inst.get("meas_state") == "no_fresh_data":
+                        if self._last_diag_event.get(iid) != "GAUGE_STALE":
+                            self._last_diag_event[iid] = "GAUGE_STALE"
+                            rd_inst = inst.get("reading") or {}
+                            src_id = str(inst.get("camera_id") or inst.get("source_id") or iid)
+                            await self.store_forward.enqueue(
+                                channel_id=iid,
+                                payload_type="health",
+                                severity="warning",
+                                payload={
+                                    "event_type": "GAUGE_STALE",
+                                    "camera_id": src_id,
+                                    "instrument_id": iid,
+                                    "last_valid_ts": rd_inst.get("last_valid_ts"),
+                                    "text": "no_fresh_data",
+                                    "ts": db.utcnow_iso(),
+                                },
+                            )
                 crit_codes = [x["code"] for x in disp["instruments"] if x["level"] == "alert"]
                 warn_codes = [x["code"] for x in disp["instruments"] if x["level"] == "warning"]
                 pred_imminent = [
@@ -1775,6 +1901,30 @@ class GaugeService(MultiGaugeServiceMixin):
             calibration_rev=cal_rev, mono=time.monotonic()))
 
         # Переходы зон уставок фиксируются только по достоверному измерению CV
+        diag_ev_type = r.debug.get("event_type")
+        if r.valid:
+            self._last_diag_event.pop(cam_id, None)
+        elif diag_ev_type in ("CAMERA_SHIFTED", "REJECTED_RATE", "OCCLUDED"):
+            if self._last_diag_event.get(cam_id) != diag_ev_type:
+                self._last_diag_event[cam_id] = diag_ev_type
+                try:
+                    self._spawn_io(self.store_forward.enqueue(
+                        channel_id=cam_id,
+                        payload_type="alarm",
+                        severity="critical" if diag_ev_type == "CAMERA_SHIFTED" else "warning",
+                        payload={
+                            "event_type": diag_ev_type,
+                            "camera_id": source_id,
+                            "instrument_id": cam_id,
+                            "confidence": r.needle_confidence,
+                            "ts": ts,
+                            "event_payload": dict(r.debug.get("event_payload") or {}),
+                        },
+                        frame_blob=snap,
+                    ))
+                except RuntimeError:
+                    pass
+
         if r.valid and r.ema_value is not None:
             prev_valid_level = prev.get("last_valid_level") or "normal"
             if r.status_level != prev_valid_level:
@@ -1966,9 +2116,9 @@ class GaugeService(MultiGaugeServiceMixin):
     def public_camera(self, cam: dict[str, Any]) -> dict[str, Any]:
         cam_id = cam["id"]
         st_info = self.streams.info(cam_id)
-        rd = self.last.get(cam_id)
-        if rd is not None:
-            rd = {**rd, **demo.compute_live_states(cam, st_info, rd)}
+        rd_raw = self.last.get(cam_id)
+        states = demo.compute_live_states(cam, st_info, rd_raw)
+        rd, diag_status, inv_reason = apply_freshness_contract(cam, states, rd_raw)
         raw_cam = {
             **cam,
             "source_url": mask_url_credentials(cam.get("source_url")),
@@ -1980,6 +2130,8 @@ class GaugeService(MultiGaugeServiceMixin):
         pos = 1 if is_demo_primary else (list(self.cameras.keys()).index(cam_id) + 1 if cam_id in self.cameras else 1)
         out = demo.unify_camera(raw_cam, grid_pos=pos, is_primary_demo=is_demo_primary)
         out.update(self.instrument_fields(cam_id))
+        out["diagnostic_status"] = diag_status
+        out["invalid_reason"] = inv_reason
         return out
 
     def public_cameras(self) -> list[dict[str, Any]]:
@@ -2374,7 +2526,9 @@ async def favicon() -> Response:
 
 
 @app.get("/reduced", include_in_schema=False)
-async def page_reduced() -> HTMLResponse:
+async def page_reduced(
+    _user: dict[str, Any] = Depends(auth.require_role("operator")),
+) -> HTMLResponse:
     """Аварийный Reduced UI без тяжёлых JS-фреймворков (T-11)."""
     instruments = service.public_instruments()
     known_ids = {str(item.get("id")) for item in instruments}
@@ -2400,7 +2554,9 @@ async def page_reduced() -> HTMLResponse:
 
 
 @app.get("/metrics", include_in_schema=False)
-async def prometheus_metrics() -> Response:
+async def prometheus_metrics(
+    _user: dict[str, Any] = Depends(auth.require_role("admin")),
+) -> Response:
     """Метрики в текстовом формате Prometheus / OpenMetrics (T-11)."""
     snap = await service.collect_metrics_snapshot()
     body = render_prometheus_metrics(
@@ -2416,9 +2572,12 @@ async def prometheus_metrics() -> Response:
 
 
 @app.get("/api/v1/hard-cases")
-async def api_hard_cases_list(limit: int = Query(200, ge=1, le=1000)) -> dict[str, Any]:
+async def api_hard_cases_list(
+    limit: int = Query(200, ge=1, le=1000),
+    _user: dict[str, Any] = Depends(auth.require_role("engineer")),
+) -> dict[str, Any]:
     """Список накопленных трудных кропов (T-10)."""
-    items = service.hard_collector.list_cases(limit=limit)
+    items = await asyncio.to_thread(service.hard_collector.list_cases, limit=limit)
     return {
         "count": len(items),
         "max_items": service.hard_collector.max_items,
@@ -2427,9 +2586,14 @@ async def api_hard_cases_list(limit: int = Query(200, ge=1, le=1000)) -> dict[st
 
 
 @app.get("/api/v1/hard-cases/export.zip")
-async def api_hard_cases_export_zip() -> Response:
+async def api_hard_cases_export_zip(
+    _user: dict[str, Any] = Depends(auth.require_role("engineer")),
+) -> Response:
     """Экспорт всех накопленных трудных кропов и метаданных в ZIP (T-10)."""
-    zip_bytes = service.hard_collector.export_zip_bytes()
+    try:
+        zip_bytes = await asyncio.to_thread(service.hard_collector.export_zip_bytes)
+    except ValueError as exc:
+        raise HTTPException(413, str(exc)) from exc
     return Response(
         content=zip_bytes,
         media_type="application/zip",
@@ -2446,25 +2610,23 @@ async def api_edge_esp32_frame(
     gauge_id: str | None = Query(default=None),
 ) -> dict[str, Any]:
     """HTTP-приёмник снимков ESP32-CAM (multipart/form-data или raw image/jpeg, T-22)."""
+    token = request.headers.get("x-device-token") or request.query_params.get("device_token")
+    if not verify_device_token(token):
+        raise HTTPException(401, "Неверный или отсутствующий X-Device-Token")
+
     body = await request.body()
     content_type = request.headers.get("content-type", "")
     try:
-        image_bytes, form_fields = parse_multipart_or_raw_image(body, content_type)
+        image_bytes, form_fields = await asyncio.to_thread(
+            parse_multipart_or_raw_image, body, content_type
+        )
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from exc
-
-    token = (
-        request.headers.get("x-device-token")
-        or request.query_params.get("device_token")
-        or form_fields.get("device_token")
-    )
-    if not verify_device_token(token):
-        raise HTTPException(401, "Неверный или отсутствующий X-Device-Token")
 
     if not image_bytes:
         raise HTTPException(400, "Изображение не найдено в теле запроса")
 
-    frame = decode_jpeg_bytes(image_bytes)
+    frame = await asyncio.to_thread(decode_jpeg_bytes, image_bytes)
     if frame is None:
         raise HTTPException(400, "Не удалось декодировать JPEG/PNG-кадр")
 
@@ -2481,6 +2643,9 @@ async def api_edge_esp32_frame(
 
     pipeline = service.pipelines.get(gid)
     if pipeline is None:
+        dynamic_count = sum(1 for k in service.pipelines if k not in service.cameras and k not in service.bench_channels)
+        if dynamic_count >= config.MAX_DYNAMIC_EDGE_PIPELINES:
+            raise HTTPException(429, "Превышен лимит динамических ESP32-приборов")
         pipeline = vision.GaugePipeline(
             gid,
             hard_collector=service.hard_collector if config.HARD_CASES_ENABLED else None,
@@ -2502,10 +2667,199 @@ async def api_edge_esp32_frame(
     return result
 
 
+class AlignmentTestRequest(BaseModel):
+    instrument_id: str | None = None
+    camera_id: str | None = None
+    calibration: CalibrationModel | None = None
+    fiducials: list[Any] | None = None
+    reference_image_base64: str | None = None
+    frame_image_base64: str | None = None
+    test_shift_dx: float = Field(8.0, ge=-500.0, le=500.0)
+    test_shift_dy: float = Field(-6.0, ge=-500.0, le=500.0)
+    test_rotation_deg: float = Field(3.0, ge=-45.0, le=45.0)
+
+
+def _draw_test_fiducial(img: np.ndarray, x: int, y: int, w: int, h: int, seed: int) -> None:
+    cv2.rectangle(img, (x, y), (x + w, y + h), (235, 238, 242), -1)
+    cv2.rectangle(img, (x, y), (x + w, y + h), (15, 18, 22), 2)
+    cv2.rectangle(img, (x + 4, y + 4), (x + max(6, w // 2), y + max(6, h // 2)), (20, 20, 20), -1)
+    cv2.circle(img, (x + (3 * w) // 4, y + (3 * h) // 4), max(3, w // 6), (25, 25, 25), -1)
+    if seed % 2 == 0:
+        cv2.line(img, (x + 5, y + h - 5), (x + w - 5, y + 5), (30, 30, 30), 2)
+    else:
+        cv2.line(img, (x + 5, y + 5), (x + w - 5, y + h - 5), (30, 30, 30), 2)
+
+
+def _fiducials_to_boxes(
+    fiducials: list[dict[str, float]] | None, frame_shape: tuple[int, int]
+) -> list[tuple[int, int, int, int]] | None:
+    if not fiducials:
+        return None
+    h, w = frame_shape[:2]
+    boxes: list[tuple[int, int, int, int]] = []
+    for item in fiducials:
+        fw = int(round(item.get("w") or 48.0))
+        fh = int(round(item.get("h") or 48.0))
+        fw = max(16, min(fw, max(16, w // 3)))
+        fh = max(16, min(fh, max(16, h // 3)))
+        if "w" in item and "h" in item:
+            x = int(round(item["x"]))
+            y = int(round(item["y"]))
+        else:
+            x = int(round(item["x"] - fw / 2.0))
+            y = int(round(item["y"] - fh / 2.0))
+        x = max(0, min(w - fw, x))
+        y = max(0, min(h - fh, y))
+        boxes.append((x, y, fw, fh))
+    return boxes if len(boxes) >= 2 else None
+
+
+def _decode_b64_image(raw_b64: str) -> np.ndarray | None:
+    cleaned = raw_b64.split(",", 1)[1] if "," in raw_b64 else raw_b64
+    raw = base64.b64decode(cleaned, validate=True)
+    return decode_frame_bytes(raw)
+
+
+def _run_alignment_test(
+    *,
+    ref_frame: np.ndarray | None,
+    test_frame: np.ndarray | None,
+    calib: dict[str, Any],
+    thresholds: dict[str, Any],
+    unit: str,
+    fiducials: list[dict[str, float]] | None,
+    shift_dx: float,
+    shift_dy: float,
+    rotation_deg: float,
+) -> dict[str, Any]:
+    v_min = float(calib.get("v_min", 0.0))
+    v_max = float(calib.get("v_max", 10.0))
+    span = abs(v_max - v_min) or 10.0
+
+    if ref_frame is None:
+        ref_w, ref_h = 640, 480
+        mid_val = v_min + 0.4 * (v_max - v_min)
+        ref_frame = render_gauge_frame(
+            code="ALIGN", name="Alignment Test", unit=unit,
+            value=mid_val, v_min=v_min, v_max=v_max, width=ref_w, height=ref_h,
+        )
+        boxes = _fiducials_to_boxes(fiducials, (ref_h, ref_w)) or [(36, 36, 48, 48), (556, 40, 48, 48)]
+        for idx, (bx, by, bw, bh) in enumerate(boxes):
+            _draw_test_fiducial(ref_frame, bx, by, bw, bh, idx)
+    else:
+        boxes = _fiducials_to_boxes(fiducials, ref_frame.shape[:2])
+
+    if test_frame is None:
+        h, w = ref_frame.shape[:2]
+        mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), rotation_deg, 1.0)
+        mat[0, 2] += shift_dx
+        mat[1, 2] += shift_dy
+        test_frame = cv2.warpAffine(ref_frame, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    aligner = FrameAligner(AlignmentConfig.from_app_config())
+    aligner.set_reference(ref_frame, fiducials=boxes)
+    res = aligner.align(test_frame)
+
+    error_pct: float | None = None
+    if res.ok and res.aligned_frame is not None:
+        pipe = vision.GaugePipeline("align-test", alignment_enabled=False, postprocess_enabled=False)
+        cal_clean = {k: v for k, v in calib.items() if k != "fiducials"}
+        r_ref = pipe.process(ref_frame, cal_clean, thresholds, unit, with_overlay=False)
+        pipe.reset()
+        r_ali = pipe.process(res.aligned_frame, cal_clean, thresholds, unit, with_overlay=False)
+        if r_ref.valid and r_ali.valid and r_ref.value is not None and r_ali.value is not None:
+            error_pct = round(abs(float(r_ali.value) - float(r_ref.value)) / span * 100.0, 4)
+        else:
+            # Fallback geometric error estimate if needle wasn't readable on a custom image
+            geom_err = math.hypot(abs(res.dx) - abs(shift_dx), abs(res.dy) - abs(shift_dy))
+            error_pct = round(min(100.0, geom_err / max(1.0, min(ref_frame.shape[:2])) * 100.0), 4)
+
+    return {
+        "status": res.status,
+        "ok": res.ok,
+        "method": res.method,
+        "error_pct": error_pct,
+        "scale_error_pct": error_pct,
+        "dx": round(float(res.dx), 3),
+        "dy": round(float(res.dy), 3),
+        "shift_px": round(float(res.shift_px), 3),
+        "rotation_deg": round(float(res.rotation_deg), 3),
+        "scale": round(float(res.scale), 4),
+        "confidence": round(float(res.confidence), 4),
+        "reason": res.reason,
+        "fiducials_used": len(boxes) if boxes else 0,
+    }
+
+
+@app.post("/api/v1/alignment/test")
+async def api_alignment_test(
+    req: AlignmentTestRequest,
+    _user: dict[str, Any] = Depends(auth.require_role("operator")),
+) -> dict[str, Any]:
+    """Прогоняет реальный FrameAligner (cv/alignment.py) и возвращает ошибку шкалы и статус."""
+    target_id = req.instrument_id or req.camera_id
+    cam_meta: dict[str, Any] = {}
+    if target_id:
+        if target_id in service.cameras:
+            cam_meta = service.cameras[target_id]
+        elif target_id in service.instruments:
+            cam_meta = service.instrument_view(service.instruments[target_id])
+
+    calib = dict(cam_meta.get("calibration") or db.DEFAULT_CALIBRATION)
+    if req.calibration is not None:
+        req.calibration.check_geometry()
+        calib = {**calib, **req.calibration.model_dump(exclude_none=True)}
+    thresholds = dict(cam_meta.get("thresholds") or db.DEFAULT_THRESHOLDS)
+    unit = str(cam_meta.get("unit") or "МПа")
+
+    raw_fids = req.fiducials if req.fiducials is not None else calib.get("fiducials")
+    try:
+        fiducials = _normalize_fiducials(raw_fids) if raw_fids is not None else None
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+    ref_frame: np.ndarray | None = None
+    if req.reference_image_base64:
+        try:
+            ref_frame = await asyncio.to_thread(_decode_b64_image, req.reference_image_base64)
+        except Exception as exc:
+            raise HTTPException(400, "Невалидный reference_image_base64") from exc
+        if ref_frame is None:
+            raise HTTPException(400, "Не удалось декодировать reference_image_base64")
+    elif target_id:
+        src_id = (service.instruments.get(target_id) or {}).get("source_id") or target_id
+        live_frame, _ = service.broker.latest_frame(src_id)
+        if live_frame is not None:
+            ref_frame = live_frame.copy()
+
+    test_frame: np.ndarray | None = None
+    if req.frame_image_base64:
+        try:
+            test_frame = await asyncio.to_thread(_decode_b64_image, req.frame_image_base64)
+        except Exception as exc:
+            raise HTTPException(400, "Невалидный frame_image_base64") from exc
+        if test_frame is None:
+            raise HTTPException(400, "Не удалось декодировать frame_image_base64")
+
+    return await asyncio.to_thread(
+        _run_alignment_test,
+        ref_frame=ref_frame,
+        test_frame=test_frame,
+        calib=calib,
+        thresholds=thresholds,
+        unit=unit,
+        fiducials=fiducials,
+        shift_dx=req.test_shift_dx,
+        shift_dy=req.test_shift_dy,
+        rotation_deg=req.test_rotation_deg,
+    )
+
+
 @app.post("/api/v1/calibration/ocr-suggest")
 async def api_calibration_ocr_suggest(
     request: Request,
     ocr_text: str | None = Query(default=None),
+    _user: dict[str, Any] = Depends(auth.require_role("engineer")),
 ) -> dict[str, Any]:
     """Одноразовый OCR-помощник калибровки шкалы (T-22)."""
     body = await request.body()
@@ -2527,18 +2881,21 @@ async def api_calibration_ocr_suggest(
         if isinstance(img_b64, str) and img_b64.strip():
             raw_b64 = img_b64.split(",", 1)[1] if "," in img_b64 else img_b64
             try:
-                frame = decode_jpeg_bytes(base64.b64decode(raw_b64, validate=True))
+                raw_bytes = base64.b64decode(raw_b64, validate=True)
+                frame = await asyncio.to_thread(decode_jpeg_bytes, raw_bytes)
             except Exception as exc:
                 raise HTTPException(400, "Невалидный image_base64") from exc
     else:
         try:
-            image_bytes, form_fields = parse_multipart_or_raw_image(body, request.headers.get("content-type", ""))
+            image_bytes, form_fields = await asyncio.to_thread(
+                parse_multipart_or_raw_image, body, request.headers.get("content-type", "")
+            )
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
         if not text_candidate and form_fields.get("ocr_text"):
             text_candidate = form_fields["ocr_text"]
         if image_bytes:
-            frame = decode_jpeg_bytes(image_bytes)
+            frame = await asyncio.to_thread(decode_jpeg_bytes, image_bytes)
 
     if frame is None and not (text_candidate and text_candidate.strip()):
         raise HTTPException(400, "Передайте изображение манометра или ocr_text")
@@ -2945,9 +3302,10 @@ async def api_update_instrument(
             raise HTTPException(409, "Основной прибор источника нельзя отключить")
         cam_fields = data.model_dump(exclude_unset=True, include={"name", "gauge_type", "unit"})
         if data.calibration is not None:
-            # ручная ROI камеры сохраняется: шкала основного прибора меняется прежним путём
+            # ручная ROI камеры сохраняется, если новая калибровка её не передала
             cal = data.calibration.model_dump(exclude={"roi"})
-            cam_fields["calibration"] = CalibrationModel(**{**cal, "roi": cam["calibration"].get("roi")})
+            roi_val = data.calibration.roi if data.calibration.roi is not None else cam["calibration"].get("roi")
+            cam_fields["calibration"] = CalibrationModel(**{**cal, "roi": roi_val})
         if data.thresholds is not None:
             cam_fields["thresholds"] = data.thresholds
         if cam_fields:

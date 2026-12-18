@@ -36,9 +36,15 @@ def classify_diagnostic_status(instrument: dict[str, Any]) -> tuple[str, str, st
         return ("STALE", "E-STALE", "Нет свежих достоверных показаний")
 
     event_type = str(rd.get("event_type") or "").upper()
-    reason = str(rd.get("invalid_reason") or "").lower()
+    reason = str(rd.get("invalid_reason") or instrument.get("invalid_reason") or "").lower()
     valid = bool(rd.get("valid"))
     level = str(rd.get("level") or "").lower()
+    meas_state = str(instrument.get("meas_state") or rd.get("meas_state") or "").lower()
+    has_fresh = (
+        instrument.get("has_fresh_reading")
+        if "has_fresh_reading" in instrument
+        else rd.get("has_fresh_reading")
+    )
 
     if event_type == "CAMERA_SHIFTED" or reason == "camera_shifted":
         return ("CAMERA_SHIFTED", "E-SHIFT", "Сдвиг или поворот камеры выше допуска")
@@ -49,10 +55,43 @@ def classify_diagnostic_status(instrument: dict[str, Any]) -> tuple[str, str, st
         or reason in {"partial_occlusion", "occluded", "severe_glare", "unreadable_dial", "scale_not_visible"}
     ):
         return ("OCCLUDED", "E-OCCL", "Перекрытие циферблата или шкалы")
-    if not valid or level == "stale":
-        detail = f" ({reason})" if reason else ""
+    if (
+        meas_state in {"no_fresh_data", "no_data"}
+        or not valid
+        or level == "stale"
+        or rd.get("value") is None
+        or (has_fresh is False and meas_state != "hold")
+    ):
+        detail = f" ({reason or meas_state})" if (reason or meas_state) else ""
         return ("STALE", "E-STALE", f"Нет свежих достоверных показаний{detail}")
     return ("VALID", "OK", "Достоверное показание")
+
+
+def apply_freshness_contract(
+    inst_meta: dict[str, Any],
+    states: dict[str, Any],
+    rd: dict[str, Any] | None,
+) -> tuple[dict[str, Any] | None, str, str | None]:
+    """Гарантирует контракт свежести: при STALE (`no_fresh_data`/`no_data`) обнуляет value и выставляет valid=False."""
+    meas_state = str(states.get("meas_state") or "")
+    if rd is None:
+        return None, "STALE", meas_state or "no_data"
+
+    updated = {**rd, **states}
+    if meas_state in ("no_fresh_data", "no_data"):
+        if updated.get("last_valid_value") is None and updated.get("value") is not None:
+            updated["last_valid_value"] = updated["value"]
+        updated["value"] = None
+        updated["raw_value"] = None
+        updated["valid"] = False
+        updated["level"] = "stale"
+        updated["invalid_reason"] = updated.get("invalid_reason") or meas_state
+        updated["diagnostic_status"] = "STALE"
+    else:
+        diag_status, _, _ = classify_diagnostic_status({**inst_meta, **states, "reading": updated})
+        updated["diagnostic_status"] = diag_status
+        updated.setdefault("invalid_reason", None)
+    return updated, str(updated["diagnostic_status"]), updated.get("invalid_reason")
 
 
 def render_reduced_html(

@@ -29,9 +29,10 @@ from docx_generator import (
     IncidentRow,
     TemplateType,
 )
-from hybrid_retriever import HybridRetriever
+from hybrid_retriever import HybridRetriever, PayloadFilters
 from llm_backend import MockLLMBackend, create_llm_backend
-from map_reduce import run_map_reduce_summary
+from map_reduce import check_anchors, mark_violations, run_map_reduce_summary
+from summarization import SummarizationPipeline
 from prompts import detect_language, load_prompt
 from settings import RAGSettings
 
@@ -161,6 +162,7 @@ class RAGPipeline:
             raise ValueError("Specify either the legacy verifier facade or separate components")
         self._parser, self._retriever = parser, retriever
         self._generator, self._fact_verifier = generator, fact_verifier
+        self._summary: SummarizationPipeline | None = None
         self._legacy_verifier = verifier
         self._lock = threading.RLock()
         self._closed = False
@@ -249,7 +251,7 @@ class RAGPipeline:
             raise ValueError("Question contains an instruction-override pattern")
         return normalized
 
-    def query(self, question: str, *, top_k: int | None = None) -> RAGResponse:
+    def query(self, question: str, *, top_k: int | None = None, filters: PayloadFilters | None = None) -> RAGResponse:
         """Retrieve, generate and verify; scores describe raw claims before filtering."""
         question = self._question(question)
         with self._lock:
@@ -266,7 +268,7 @@ class RAGPipeline:
             init = time.perf_counter()
             retriever = self.retriever
             stats["model_init_ms"] += (time.perf_counter() - init) * 1000
-            results, timing, hybrid_ids, diagnostics = retriever.search_trace(question, top_k=top_k)
+            results, timing, hybrid_ids, diagnostics = retriever.search_trace(question, top_k=top_k, filters=filters)
             lists: dict[str, list[str]] = getattr(retriever, "candidate_lists", dict)()
             dense_ids, sparse_ids = lists.get("dense", []), lists.get("sparse", [])
             stats.update(timing)
@@ -397,6 +399,7 @@ class RAGPipeline:
         *,
         event_ids: list[str] | None = None,
         reports: list[str | dict[str, Any]] | None = None,
+        filters: PayloadFilters | None = None,
         limit: int = 24,
     ) -> tuple[
         dict[str, dict[str, Any]],
@@ -429,6 +432,8 @@ class RAGPipeline:
                     chunks = self.retriever.document_chunks(f"incident:{raw_id}")
 
             for chunk in chunks:
+                if filters and not filters.matches(chunk.metadata):
+                    continue
                 if idx > limit:
                     break
                 sid = f"S{idx}"
@@ -490,7 +495,7 @@ class RAGPipeline:
                 rep_source = f"reports/{rep_id}"
                 rep_incident_id = None
                 rep_meta = {}
-            if not rep_text:
+            if not rep_text or (filters and not filters.matches(rep_meta)):
                 continue
             sid = f"S{idx}"
             idx += 1
@@ -540,6 +545,22 @@ class RAGPipeline:
             self._generator = LocalLLMGenerator(self.settings)
         return getattr(self._generator, "_backend", None) or create_llm_backend(self.settings)
 
+    def summarize(self, document_id: str, *, filters: PayloadFilters | None = None) -> dict[str, Any]:
+        with self._lock:
+            self._ready()
+            if filters:
+                chunks = self.retriever.document_chunks(document_id)
+                if not all(filters.matches(chunk.metadata) for chunk in chunks):
+                    raise ValueError("Document excluded by filters")
+            if self._summary is None:
+                self._summary = SummarizationPipeline.for_index(self.settings, self.retriever)
+            result = self._summary.summarize(document_id).model_dump(mode="json")
+            for source in result["sources"]:
+                source["document_id"] = document_id
+            result.update(check_anchors(result["summary"], result["sources"], self.settings.nli_anchor_guard))
+            result["summary"] = mark_violations(result["summary"], result)
+            return result
+
     def summarize_multi(
         self,
         document_ids: list[str] | None = None,
@@ -547,6 +568,7 @@ class RAGPipeline:
         reports: list[str | dict[str, Any]] | None = None,
         event_ids: list[str] | None = None,
         language: str = "auto",
+        filters: PayloadFilters | None = None,
     ) -> dict[str, Any]:
         """Run 2-stage Map-Reduce summarization across 1..10 reports and/or indexed documents."""
         with self._lock:
@@ -555,6 +577,7 @@ class RAGPipeline:
                 document_ids,
                 event_ids=event_ids,
                 reports=reports,
+                filters=filters,
             )
             if not sources_map:
                 return {
@@ -574,8 +597,10 @@ class RAGPipeline:
             backend = self._active_backend()
             mr = run_map_reduce_summary(units, backend, language=language)
             summary_text = mr["summary"].strip() or REFUSAL
+            guard = check_anchors(summary_text, units, self.settings.nli_anchor_guard)
             return {
-                "summary": summary_text,
+                "summary": mark_violations(summary_text, guard),
+                **guard,
                 "sections": mr["sections"],
                 "map_results": mr["map_results"],
                 "report_count": mr["report_count"],
@@ -627,6 +652,7 @@ class RAGPipeline:
         metadata: dict[str, Any] | None = None,
         output_dir: Path | None = None,
         language: str = "auto",
+        filters: PayloadFilters | None = None,
     ) -> dict[str, Any]:
         """Generate a markdown report and optionally populate a corporate .docx template."""
         with self._lock:
@@ -635,6 +661,7 @@ class RAGPipeline:
                 document_ids,
                 event_ids=event_ids,
                 reports=reports,
+                filters=filters,
             )
             if not sources_map:
                 return {"report_markdown": REFUSAL, "sources": [], "citations": [], "refused": True}
@@ -662,8 +689,11 @@ class RAGPipeline:
                 reply = backend.complete(sys_prompt, prompt)
                 report_text = reply.text.strip() or REFUSAL
 
+            guard = check_anchors(report_text, units, self.settings.nli_anchor_guard)
+            report_text = mark_violations(report_text, guard)
             result: dict[str, Any] = {
                 "report_markdown": report_text,
+                **guard,
                 "sources": sources_out,
                 "citations": citations_out,
                 "refused": report_text == REFUSAL,
@@ -705,7 +735,7 @@ class RAGPipeline:
                     crop_path=effective_crop,
                     crop_caption=str(meta.get("crop_caption") or ""),
                 )
-                target_dir = output_dir or (self.settings.document_root / "generated_reports")
+                target_dir = output_dir or self.settings.reports_dir
                 generator = DocxReportGenerator(document_root=self.settings.document_root)
                 generated = generator.render(docx_payload, output_dir=target_dir)
                 result.update(
@@ -729,6 +759,7 @@ class RAGPipeline:
             self._closed = True
             errors = []
             for component in (
+                self._summary,
                 self._legacy_verifier,
                 self._generator,
                 self._fact_verifier,

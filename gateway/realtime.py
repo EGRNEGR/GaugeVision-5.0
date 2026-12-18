@@ -24,7 +24,7 @@ class Hub:
         self.channels: dict[str, set[Subscriber]] = {INCIDENTS: set(), OPERATOR: set()}
 
     def publish(self, channel: str, message: Message, *, operators_only: bool = False, recipient: str | None = None) -> None:
-        for subscriber in self.channels[channel]:
+        for subscriber in tuple(self.channels[channel]):
             if operators_only and subscriber.session.role != Role.OPERATOR:
                 continue
             if recipient is not None and subscriber.session.username != recipient:
@@ -44,18 +44,21 @@ async def _receive_until_disconnect(socket: WebSocket) -> None:
 
 
 async def _send_messages(socket: WebSocket, subscriber: Subscriber, sessions: Sessions) -> None:
-    while sessions.is_active(subscriber.session):
-        try:
-            message = await asyncio.wait_for(subscriber.messages.get(), timeout=0.5)
-        except TimeoutError:
-            continue
-        if not sessions.is_active(subscriber.session):
-            break
-        if message is None:
-            await socket.close(code=1013)
-            return
-        await socket.send_json(message)
-    await socket.close(code=4401)
+    try:
+        while sessions.is_active(subscriber.session):
+            try:
+                message = await asyncio.wait_for(subscriber.messages.get(), timeout=0.5)
+            except TimeoutError:
+                continue
+            if not sessions.is_active(subscriber.session):
+                break
+            if message is None:
+                await socket.close(code=1013)
+                return
+            await socket.send_json(message)
+        await socket.close(code=4401)
+    except (WebSocketDisconnect, OSError, RuntimeError):
+        return
 
 
 async def _serve(socket: WebSocket, channel: str) -> None:
@@ -84,7 +87,7 @@ async def _serve(socket: WebSocket, channel: str) -> None:
         done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
         for task in done:
             task.result()
-    except (WebSocketDisconnect, OSError):
+    except (WebSocketDisconnect, OSError, RuntimeError):
         pass
     finally:
         channel_members.discard(subscriber)

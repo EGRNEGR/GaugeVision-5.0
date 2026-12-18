@@ -1,0 +1,45 @@
+# Optional GPU reservation override for 2x RTX 4090 hosts (NVIDIA Container Toolkit).
+# Usage:
+#   docker compose -f docker-compose.yml -f infra/docker/docker-compose.gpu.yml --profile apps --profile gpu-llm up -d
+services:
+  llm_server:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]
+
+  gauge_cv:
+    environment:
+      GAUGEVISION_DEVICE: cuda:0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1"]
+              capabilities: [gpu]
+
+  safety_cv:
+    environment:
+      SAFETY_CV_DEVICE: cuda:0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1"]
+              capabilities: [gpu]
+
+  doc_rag:
+    environment:
+      RAG_MODEL_DEVICE: cuda:0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["1"]
+              capabilities: [gpu]

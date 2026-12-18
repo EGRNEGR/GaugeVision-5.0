@@ -18,7 +18,9 @@ from typing import Any
 import cv2
 import numpy as np
 
+from . import auth
 from .reduced_ui import classify_diagnostic_status
+from .streamer import decode_frame_bytes
 
 MAX_EDGE_FRAME_BYTES: int = 10 * 1024 * 1024
 _GAUGE_ID_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,128}$")
@@ -51,14 +53,21 @@ def validate_gauge_id(raw: str | None) -> str:
     return value
 
 
-def verify_device_token(provided: str | None, expected: str | None = None) -> bool:
+def verify_device_token(
+    provided: str | None,
+    expected: str | None = None,
+    *,
+    auth_required: bool | None = None,
+) -> bool:
     exp = (
         os.environ.get("GAUGEVISION_ESP32_DEVICE_TOKEN", "").strip()
         if expected is None
         else expected.strip()
     )
+    req_auth = auth.is_auth_required() if auth_required is None else bool(auth_required)
     if not exp:
-        return True
+        # Fail-closed при включённой аутентификации: без заданного токена устройства доступ запрещён
+        return not req_auth
     if not provided:
         return False
     return hmac.compare_digest(provided.strip().encode("utf-8"), exp.encode("utf-8"))
@@ -110,13 +119,10 @@ def parse_multipart_or_raw_image(
 
 
 def decode_jpeg_bytes(image_bytes: bytes) -> np.ndarray | None:
+    """Декодирует JPEG/PNG/WebP с проверкой заголовка и защитой от decompression bomb."""
     if not image_bytes:
         return None
-    arr = np.frombuffer(image_bytes, dtype=np.uint8)
-    frame = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    if frame is None or frame.size == 0:
-        return None
-    return frame
+    return decode_frame_bytes(image_bytes)
 
 
 def process_esp32_frame(

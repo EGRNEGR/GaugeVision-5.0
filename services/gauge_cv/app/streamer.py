@@ -34,7 +34,7 @@ import numpy as np
 
 from . import config
 from .db import utcnow_iso
-from .security import mask_url_credentials, validate_network_stream_url
+from .security import mask_url_credentials, validate_device_source, validate_network_stream_url
 
 logger = logging.getLogger("gaugevision.streamer")
 
@@ -318,11 +318,14 @@ class CaptureWorker(BaseWorker):
         cap: cv2.VideoCapture | None = None
         try:
             if self.cam_type == "device":
-                # source_url — индекс локальной камеры ("0", "1", …) или путь устройства
+                # Строгий allowlist: только числовой индекс устройства или /dev/videoN
                 try:
-                    src: int | str = int(url) if url else 0
-                except ValueError:
-                    src = url
+                    safe_dev = validate_device_source(url)
+                except ValueError as exc:
+                    self.last_error = f"источник устройства отклонён политикой безопасности: {exc}"
+                    logger.warning("[%s] %s", self.cam_id[:8], self.last_error)
+                    return None
+                src: int | str = int(safe_dev) if safe_dev.isdigit() else safe_dev
                 backend = cv2.CAP_DSHOW if sys.platform.startswith("win") else (
                     cv2.CAP_V4L2 if sys.platform.startswith("linux") else cv2.CAP_ANY)
                 cap = cv2.VideoCapture(src, backend)

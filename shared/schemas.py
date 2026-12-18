@@ -171,7 +171,7 @@ class EventEnvelope(_ContractModel):
             segments = re.split(r"[/\\]", value)
             if (
                 not segments[0]
-                or ":" in segments[0]
+                or any(":" in segment for segment in segments)
                 or "\0" in value
                 or any(segment in {".", ".."} for segment in segments)
             ):

@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import re
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
@@ -158,23 +159,27 @@ class DocxReportGenerator:
         document_root: Path | None = None,
     ) -> None:
         self.templates_dir = templates_dir or TEMPLATES_DIR
-        self.document_root = document_root or Path(__file__).resolve().parent
+        self.document_root = document_root or Path(os.getenv("RAG_DOCUMENT_ROOT") or "data/documents")
+        self.crop_root = Path(os.getenv("CROP_ROOT") or self.document_root / "crops").resolve()
 
     def resolve_crop_path(self, crop_path: str | None) -> Path | None:
-        """Resolve an existing image path safely (supporting temp paths and document_root)."""
+        """Accept gateway paths and legacy crops/... only inside the configured root."""
         if not crop_path or not crop_path.strip():
             return None
         candidate = Path(crop_path.strip())
-        if candidate.is_absolute():
-            return candidate if candidate.is_file() else None
         if ".." in candidate.parts:
-            raise ValueError("Relative crop_path must not contain parent '..' segments")
-        roots = [self.document_root.resolve(), Path(__file__).resolve().parent.resolve()]
-        for root in roots:
-            resolved = (root / candidate).resolve()
-            if resolved.is_relative_to(root) and resolved.is_file():
-                return resolved
-        return None
+            raise ValueError("Parent segments are forbidden in crop_path")
+        if not candidate.is_absolute() and candidate.parts[:1] == ("crops",):
+            candidate = Path(*candidate.parts[1:])
+        path = self.crop_root / candidate
+        if not path.is_relative_to(self.crop_root):
+            raise ValueError("crop_path escapes CROP_ROOT")
+        resolved = path.resolve()
+        if not resolved.is_relative_to(self.crop_root):
+            raise ValueError("crop_path escapes CROP_ROOT")
+        if resolved.suffix.lower() not in {".jpg", ".jpeg", ".png"}:
+            raise ValueError("Expected a JPEG or PNG crop")
+        return resolved if resolved.is_file() else None
 
     @staticmethod
     def _is_valid_image(path: Path) -> bool:

@@ -79,7 +79,7 @@ def main() -> None:
                         help="принудительно отключить демонстрационный профиль")
     parser.add_argument("--db", default=None,
                         help="путь к файлу SQLite-базы (переопределяет GAUGEVISION_DB)")
-    parser.add_argument("--device", default=None, choices=["auto", "cpu", "cuda:0"],
+    parser.add_argument("--device", default=None, choices=["auto", "cpu", "cuda", "cuda:0"],
                         help="устройство инференса YOLOv8 (по умолчанию из GAUGEVISION_DEVICE или auto)")
     parser.add_argument("--log-level", default="info", choices=["debug", "info", "warning", "error"])
     args = parser.parse_args()

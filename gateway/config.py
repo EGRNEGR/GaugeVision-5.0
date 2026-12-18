@@ -35,16 +35,25 @@ class Settings:
     mqtt_host: str | None
     mqtt_port: int
     mqtt_prefix: str
+    safety_cv_token: str | None = None
+    doc_rag_token: str | None = None
+    login_rate_limit_max: int = 10
+    login_rate_limit_window_s: float = 60.0
+    max_request_body_bytes: int = 16 * 1024 * 1024
 
     @classmethod
     def from_env(cls) -> "Settings":
         db_path = Path(os.getenv("SQLITE_DB_PATH", str(Path(__file__).parent / "data" / "incidents.db")))
+        allow_defaults = os.getenv("GATEWAY_ALLOW_DEFAULT_PASSWORDS", "").strip().lower() in {"1", "true", "yes"}
         accounts = {}
         for role in Role:
             prefix = f"GATEWAY_{role.name}"
             username = os.getenv(f"{prefix}_USERNAME", role.value)
-            password = os.getenv(f"{prefix}_PASSWORD", role.value)
-            if not username.strip() or not password or username in accounts:
+            raw_password = os.getenv(f"{prefix}_PASSWORD")
+            password = raw_password if raw_password else (role.value if allow_defaults else None)
+            if password is None:
+                continue
+            if not username.strip() or username in accounts:
                 raise ValueError("Gateway accounts require unique usernames and nonempty passwords")
             accounts[username] = Account(role, password)
         secret = os.getenv("JWT_SECRET") or secrets.token_urlsafe(48)
@@ -53,6 +62,15 @@ class Settings:
         ttl = int(os.getenv("JWT_TTL_SECONDS", "3600"))
         if ttl <= 0:
             raise ValueError("JWT_TTL_SECONDS must be positive")
+        login_rate_limit_max = int(os.getenv("GATEWAY_LOGIN_RATE_LIMIT", "10"))
+        if login_rate_limit_max <= 0:
+            raise ValueError("GATEWAY_LOGIN_RATE_LIMIT must be positive")
+        login_rate_limit_window_s = float(os.getenv("GATEWAY_LOGIN_RATE_WINDOW_SECONDS", "60"))
+        if login_rate_limit_window_s <= 0:
+            raise ValueError("GATEWAY_LOGIN_RATE_WINDOW_SECONDS must be positive")
+        max_request_body_bytes = int(os.getenv("GATEWAY_MAX_BODY_BYTES", str(16 * 1024 * 1024)))
+        if max_request_body_bytes <= 0:
+            raise ValueError("GATEWAY_MAX_BODY_BYTES must be positive")
         origins = tuple(origin.strip().rstrip("/") for origin in os.getenv(
             "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
         ).split(",") if origin.strip())
@@ -61,7 +79,7 @@ class Settings:
 
         return cls(
             db_path=db_path,
-            crop_root=Path(os.getenv("CROP_ROOT", str(db_path.parent))),
+            crop_root=Path(os.getenv("CROP_ROOT", str(db_path.parent / "crops"))),
             jwt_secret=secret,
             session_ttl_s=ttl,
             accounts=accounts,
@@ -76,4 +94,9 @@ class Settings:
             mqtt_host=os.getenv("MQTT_HOST") or None,
             mqtt_port=int(os.getenv("MQTT_PORT", "1883")),
             mqtt_prefix=os.getenv("MQTT_TOPIC_PREFIX", "gaugevision/v1").strip("/"),
+            safety_cv_token=os.getenv("SAFETY_CV_API_TOKEN") or None,
+            doc_rag_token=os.getenv("DOC_RAG_API_TOKEN") or None,
+            login_rate_limit_max=login_rate_limit_max,
+            login_rate_limit_window_s=login_rate_limit_window_s,
+            max_request_body_bytes=max_request_body_bytes,
         )

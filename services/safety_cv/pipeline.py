@@ -42,11 +42,13 @@ from .detectors import (
     FallDetectorConfig,
     FireSmokeDetector,
     FrameQualityResult,
+    HaarFaceDetector,
     PolygonZoneChecker,
     PoseObservation,
     VLMVerifier,
     VLMVerifierConfig,
     anonymize_faces,
+    anonymize_frame_fail_closed,
     evaluate_frame_quality,
 )
 
@@ -91,9 +93,18 @@ def load_weights_manifest(manifest_path: Path | None = None) -> list[dict[str, A
             }
         )
 
+    repo_root = _SAFETY_CV_DIR.parents[1]
     for entry in raw.get("local_discovered", []):
         p_str = entry.get("path", "")
-        resolved = Path(p_str).resolve() if p_str else Path("")
+        if p_str:
+            raw_path = Path(p_str)
+            resolved = (
+                raw_path.resolve()
+                if raw_path.is_absolute()
+                else (repo_root / raw_path).resolve()
+            )
+        else:
+            resolved = Path("")
         exists = bool(p_str) and resolved.is_file()
         items.append(
             {
@@ -123,6 +134,7 @@ class SafetyPipelineConfig:
     crop_root: Path = _DEFAULT_CROP_ROOT
     default_cameras: tuple[str, ...] = ("cam-01",)
     max_recent_events: int = 500
+    max_stored_crops: int = 1000
     save_crops: bool = True
 
     @classmethod
@@ -154,6 +166,12 @@ class SafetyPipelineConfig:
         cams_raw = os.getenv("SAFETY_CV_CAMERAS", "cam-01")
         default_cameras = tuple(c.strip() for c in cams_raw.split(",") if c.strip()) or ("cam-01",)
 
+        max_stored_crops_raw = os.getenv("SAFETY_MAX_STORED_CROPS", "1000").strip()
+        try:
+            max_stored_crops = max(1, int(max_stored_crops_raw))
+        except ValueError:
+            max_stored_crops = 1000
+
         return cls(
             detector_mode=mode,
             device=device,
@@ -161,6 +179,7 @@ class SafetyPipelineConfig:
             weights_pose=pose_path,
             crop_root=crop_root,
             default_cameras=default_cameras,
+            max_stored_crops=max_stored_crops,
         )
 
 
@@ -232,6 +251,9 @@ class SafetyPipeline:
         self.fire_detector = fire_detector or FireSmokeDetector()
         self.vlm_verifier = vlm_verifier or VLMVerifier(VLMVerifierConfig.from_env())
         self.checkpoint_gate = checkpoint_gate or CheckpointGateEvaluator()
+        self.face_detector = HaarFaceDetector()
+        self._pose_model: Any = None
+        self._pose_model_attempted: bool = False
 
         self._zone_checkers: dict[str, PolygonZoneChecker] = {}
         self._cameras: dict[str, CameraTelemetry] = {
@@ -287,11 +309,130 @@ class SafetyPipeline:
             available=frame_det.available,
         )
 
+    def _get_pose_model(self) -> Any:
+        """Lazily load YOLO pose model only when active_detector_mode == 'yolo'."""
+        if self._pose_model_attempted:
+            return self._pose_model
+        self._pose_model_attempted = True
+        if (
+            self.active_detector_mode != "yolo"
+            or not self.ultralytics_available
+            or self.config.weights_pose is None
+            or not self.config.weights_pose.is_file()
+        ):
+            return None
+        try:
+            from ultralytics import YOLO
+
+            self._pose_model = YOLO(str(self.config.weights_pose))
+        except Exception as exc:
+            logger.warning("Failed to load YOLO pose model %s: %s", self.config.weights_pose, exc)
+            self._pose_model = None
+        return self._pose_model
+
+    def _extract_pose_observations(self, frame: np.ndarray, ts_s: float) -> list[PoseObservation]:
+        """Extract PoseObservation list from yolo11n-pose keypoints (0=nose, 5/6=shoulders, 11/12=hips)."""
+        model = self._get_pose_model()
+        if model is None:
+            return []
+        try:
+            results = model.predict(frame, device=self.config.device, verbose=False)
+        except Exception as exc:
+            logger.warning("YOLO pose inference failed: %s", exc)
+            return []
+
+        observations: list[PoseObservation] = []
+        for res in results or ():
+            keypoints = getattr(res, "keypoints", None)
+            boxes = getattr(res, "boxes", None)
+            if keypoints is None or getattr(keypoints, "xy", None) is None:
+                continue
+            xy_tensor = keypoints.xy
+            conf_tensor = getattr(keypoints, "conf", None)
+            n_people = len(xy_tensor)
+            for idx in range(n_people):
+                pts = xy_tensor[idx]
+                kp_confs = conf_tensor[idx] if conf_tensor is not None else None
+
+                def _kp(k_idx: int) -> tuple[float, float] | None:
+                    if k_idx >= len(pts):
+                        return None
+                    px, py = float(pts[k_idx][0]), float(pts[k_idx][1])
+                    if px <= 0.0 and py <= 0.0:
+                        return None
+                    if kp_confs is not None and float(kp_confs[k_idx]) < 0.25:
+                        return None
+                    return (px, py)
+
+                bbox: tuple[float, float, float, float] | None = None
+                conf = 1.0
+                if boxes is not None and getattr(boxes, "xyxy", None) is not None and idx < len(boxes.xyxy):
+                    b = boxes.xyxy[idx]
+                    bbox = (float(b[0]), float(b[1]), float(b[2]), float(b[3]))
+                if boxes is not None and getattr(boxes, "conf", None) is not None and idx < len(boxes.conf):
+                    conf = float(boxes.conf[idx])
+
+                nose = _kp(0)
+                observations.append(
+                    PoseObservation(
+                        track_id=f"pose-{idx + 1}",
+                        timestamp=ts_s,
+                        left_shoulder=_kp(5),
+                        right_shoulder=_kp(6),
+                        left_hip=_kp(11),
+                        right_hip=_kp(12),
+                        bbox=bbox,
+                        confidence=conf,
+                        nose=nose,
+                        head_center=nose,
+                    )
+                )
+        return observations
+
+    @staticmethod
+    def _extract_face_observations(
+        frame_det: FrameDetections,
+        haar_boxes: Sequence[tuple[float, float, float, float]],
+        explicit_faces: Sequence[Sequence[float]] | None,
+        ts_s: float,
+        profile: CameraProfile,
+    ) -> list[FaceObservation]:
+        """Auto-extract Profile B FaceObservation objects when caller did not pass face_observations."""
+        if profile != CameraProfile.PROFILE_B_CLOSEUP:
+            return []
+        candidate_boxes: list[tuple[float, float, float, float]] = []
+        if explicit_faces:
+            for b in explicit_faces:
+                if len(b) == 4:
+                    candidate_boxes.append((float(b[0]), float(b[1]), float(b[2]), float(b[3])))
+        for b in haar_boxes:
+            if len(b) == 4:
+                candidate_boxes.append((float(b[0]), float(b[1]), float(b[2]), float(b[3])))
+        for det in frame_det.detections:
+            if det.label in {"head", "face"}:
+                candidate_boxes.append((det.bbox.x1, det.bbox.y1, det.bbox.x2, det.bbox.y2))
+        for person in frame_det.people:
+            if person.head is not None:
+                candidate_boxes.append(
+                    (person.head.x1, person.head.y1, person.head.x2, person.head.y2)
+                )
+        return [
+            FaceObservation(
+                track_id=f"face-{idx + 1}",
+                timestamp=ts_s,
+                face_bbox=box,
+                camera_profile="B",
+            )
+            for idx, box in enumerate(candidate_boxes)
+        ]
+
     @staticmethod
     def _collect_face_boxes(
         frame_det: FrameDetections,
         explicit_faces: Sequence[Sequence[float]] | None,
         face_observations: Sequence[FaceObservation],
+        pose_observations: Sequence[PoseObservation] = (),
+        haar_boxes: Sequence[Sequence[float]] = (),
     ) -> list[tuple[float, float, float, float]]:
         boxes: list[tuple[float, float, float, float]] = []
         if explicit_faces:
@@ -301,24 +442,71 @@ class SafetyPipeline:
         for obs in face_observations:
             if obs.face_bbox is not None:
                 boxes.append(tuple(float(v) for v in obs.face_bbox))  # type: ignore[arg-type]
+        for pose in pose_observations:
+            bw = 0.0
+            bh = 0.0
+            if pose.bbox is not None:
+                x1, y1, x2, y2 = (float(v) for v in pose.bbox)
+                bw = max(0.0, x2 - x1)
+                bh = max(0.0, y2 - y1)
+                if bw > bh and bw > 0.0 and bh > 0.0:
+                    # Horizontal person (e.g. FALL_DETECTED): cover both horizontal ends.
+                    boxes.append((x1, y1, x1 + 0.25 * bw, y2))
+                    boxes.append((x2 - 0.25 * bw, y1, x2, y2))
+            head_pt = pose.head_center or pose.nose
+            if head_pt is not None:
+                r = max(16.0, 0.15 * max(bw, bh)) if (bw > 0.0 or bh > 0.0) else 24.0
+                boxes.append((head_pt[0] - r, head_pt[1] - r, head_pt[0] + r, head_pt[1] + r))
         for person in frame_det.people:
             if person.head is not None:
                 boxes.append((person.head.x1, person.head.y1, person.head.x2, person.head.y2))
             else:
-                # Fallback: anonymize top 25% of person bbox so no unblurred face is saved.
+                bw = person.bbox.width
                 bh = person.bbox.height
-                boxes.append(
-                    (
-                        person.bbox.x1,
-                        person.bbox.y1,
-                        person.bbox.x2,
-                        person.bbox.y1 + 0.25 * bh,
+                if bw > bh:
+                    # Horizontal person: anonymize both horizontal ends.
+                    boxes.append(
+                        (person.bbox.x1, person.bbox.y1, person.bbox.x1 + 0.25 * bw, person.bbox.y2)
                     )
-                )
+                    boxes.append(
+                        (person.bbox.x2 - 0.25 * bw, person.bbox.y1, person.bbox.x2, person.bbox.y2)
+                    )
+                else:
+                    # Vertical/standing fallback: anonymize top 25% of person bbox.
+                    boxes.append(
+                        (
+                            person.bbox.x1,
+                            person.bbox.y1,
+                            person.bbox.x2,
+                            person.bbox.y1 + 0.25 * bh,
+                        )
+                    )
         for det in frame_det.detections:
             if det.label in {"head", "face"}:
                 boxes.append((det.bbox.x1, det.bbox.y1, det.bbox.x2, det.bbox.y2))
+        for hb in haar_boxes:
+            if len(hb) == 4:
+                boxes.append((float(hb[0]), float(hb[1]), float(hb[2]), float(hb[3])))
         return boxes
+
+    def _enforce_crop_quota(self) -> None:
+        """Delete oldest crop files when stored crops exceed config.max_stored_crops."""
+        limit = self.config.max_stored_crops
+        if limit <= 0:
+            return
+        crops_dir = self.config.crop_root / "crops"
+        if not crops_dir.is_dir():
+            return
+        files = [p for p in crops_dir.rglob("*") if p.is_file()]
+        if len(files) <= limit:
+            return
+        files.sort(key=lambda p: (p.stat().st_mtime_ns, str(p)))
+        excess = len(files) - limit
+        for old_file in files[:excess]:
+            try:
+                old_file.unlink(missing_ok=True)
+            except OSError as exc:
+                logger.warning("Failed to remove old crop %s: %s", old_file, exc)
 
     def _save_anonymized_crop(
         self,
@@ -326,10 +514,20 @@ class SafetyPipeline:
         camera_id: str,
         event_id: str,
         face_boxes: Sequence[Sequence[float]],
+        *,
+        already_anonymized: bool = False,
     ) -> str | None:
         if not self.config.save_crops or frame is None or frame.size == 0:
             return None
-        safe_frame = anonymize_faces(frame, face_boxes) if face_boxes else frame.copy()
+        if already_anonymized:
+            safe_frame = frame
+        else:
+            safe_frame = anonymize_frame_fail_closed(
+                frame,
+                face_boxes,
+                padding_ratio=0.15,
+                force_fallback_blur=not bool(face_boxes),
+            )
         rel_path = f"crops/{camera_id}/{event_id}.jpg"
         dest = self.config.crop_root / "crops" / camera_id / f"{event_id}.jpg"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -337,6 +535,7 @@ class SafetyPipeline:
         if not ok:
             return None
         dest.write_bytes(encoded.tobytes())
+        self._enforce_crop_quota()
         return rel_path
 
     def _record_event(self, event: EventEnvelope) -> None:
@@ -371,6 +570,9 @@ class SafetyPipeline:
         quality = evaluate_frame_quality(frame)
         candidates: list[tuple[EventType, dict[str, Any], float, Severity | None]] = []
         frame_det = FrameDetections(camera_id=camera_id, timestamp_s=ts_s, profile=profile)
+        effective_poses: Sequence[PoseObservation] = pose_observations
+        effective_faces: Sequence[FaceObservation] = face_observations
+        haar_boxes: list[tuple[float, float, float, float]] = []
 
         if not quality.ok:
             cam.degraded = True
@@ -429,7 +631,9 @@ class SafetyPipeline:
                         )
 
             # 3. 3-factor fall detection
-            for pose in pose_observations:
+            if not pose_observations:
+                effective_poses = self._extract_pose_observations(frame, ts_s)
+            for pose in effective_poses:
                 fall_res = self.fall_detector.update(pose)
                 if fall_res.event_type == "FALL_DETECTED":
                     candidates.append(
@@ -442,7 +646,12 @@ class SafetyPipeline:
                     )
 
             # 4. Profile B drowsiness monitoring
-            for face_obs in face_observations:
+            haar_boxes = self.face_detector.detect(frame)
+            if not face_observations and profile == CameraProfile.PROFILE_B_CLOSEUP:
+                effective_faces = self._extract_face_observations(
+                    frame_det, haar_boxes, face_bboxes, ts_s, profile
+                )
+            for face_obs in effective_faces:
                 drowsy_res = self.drowsiness_detector.process(frame, face_obs)
                 if drowsy_res.event_type == "DROWSINESS_ALERT":
                     candidates.append(
@@ -469,8 +678,35 @@ class SafetyPipeline:
                         )
                     )
 
-        # VLM verification + mandatory face anonymization before saving crops
-        face_boxes = self._collect_face_boxes(frame_det, face_bboxes, face_observations)
+        # Mandatory face anonymization STRICTLY BEFORE VLM verification and crop saving
+        face_boxes = self._collect_face_boxes(
+            frame_det,
+            face_bboxes,
+            effective_faces,
+            pose_observations=effective_poses,
+            haar_boxes=haar_boxes,
+        )
+        candidate_types = {ev_type for ev_type, _, _, _ in candidates}
+        force_fallback_blur = (not face_boxes) and (
+            not quality.ok
+            or not self.face_detector.available
+            or not run_ppe_detector
+            or not frame_det.available
+            or bool(
+                candidate_types
+                & {
+                    EventType.FALL_DETECTED,
+                    EventType.FIRE_SMOKE,
+                    EventType.LOW_LIGHT_DEGRADED,
+                }
+            )
+        )
+        safe_frame = anonymize_frame_fail_closed(
+            frame,
+            face_boxes,
+            padding_ratio=0.15,
+            force_fallback_blur=force_fallback_blur,
+        )
         emitted_events: list[EventEnvelope] = []
         vlm_verifications: list[dict[str, Any]] = []
         crop_paths: list[str] = []
@@ -484,7 +720,7 @@ class SafetyPipeline:
                         confidence=conf,
                         camera_id=camera_id,
                         payload=payload,
-                        frame=frame,
+                        frame=safe_frame,
                     )
                 )
                 vlm_verifications.append(
@@ -513,7 +749,11 @@ class SafetyPipeline:
                 crop_path=None,
             )
             crop_rel = self._save_anonymized_crop(
-                frame, camera_id, envelope.event_id, face_boxes
+                safe_frame,
+                camera_id,
+                envelope.event_id,
+                face_boxes,
+                already_anonymized=True,
             )
             if crop_rel is not None:
                 envelope = envelope.model_copy(update={"crop_path": crop_rel})

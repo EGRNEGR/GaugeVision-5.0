@@ -109,7 +109,11 @@ class MQTTTransport:
         except ImportError as exc:
             raise DeliveryError("Optional aiomqtt dependency is unavailable") from exc
         try:
-            async with aiomqtt.Client(self.host, port=self.port, timeout=self.timeout) as client:
+            async with aiomqtt.Client(
+                self.host, port=self.port, timeout=self.timeout,
+                username=os.getenv("MQTT_USERNAME") or None,
+                password=os.getenv("MQTT_PASSWORD") or None,
+            ) as client:
                 await client.publish(topic, payload, qos=qos, retain=retain)
         except (aiomqtt.MqttError, OSError) as exc:
             raise DeliveryError("MQTT broker did not acknowledge the event") from exc
@@ -135,11 +139,13 @@ class EventConnector:
     def __init__(
         self,
         db_path: str | Path,
-        gateway: GatewayTransport,
+        gateway: GatewayTransport | None = None,
         *,
         mqtt: MQTTPublisher | None = None,
         mqtt_prefix: str | None = None,
     ) -> None:
+        if gateway is None and mqtt is None:
+            raise ValueError("EventConnector requires at least one transport (gateway or mqtt)")
         self.db_path = Path(db_path)
         self.gateway = gateway
         self.mqtt = mqtt
@@ -168,8 +174,13 @@ class EventConnector:
             raise ValueError("The outbox only accepts new safety_cv events")
         async with self._lock, self._connect() as connection:
             await connection.execute(
-                "INSERT OR IGNORE INTO safety_outbox VALUES (?, ?, 1, ?)",
-                (event.event_id, event.model_dump_json(), int(self.mqtt is not None)),
+                "INSERT OR IGNORE INTO safety_outbox VALUES (?, ?, ?, ?)",
+                (
+                    event.event_id,
+                    event.model_dump_json(),
+                    int(self.gateway is not None),
+                    int(self.mqtt is not None),
+                ),
             )
             row = await self._queued_event(connection, event.event_id)
             if row is None:
@@ -212,7 +223,7 @@ class EventConnector:
     ) -> bool:
         gateway_pending = bool(row["gateway_pending"])
         mqtt_pending = bool(row["mqtt_pending"])
-        if gateway_pending:
+        if gateway_pending and self.gateway is not None:
             try:
                 await self.gateway.send(event)
             except (httpx.HTTPError, DeliveryError, OSError) as exc:

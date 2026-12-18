@@ -1,7 +1,10 @@
 import hmac
+from collections import defaultdict, deque
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from time import time
+import time
+from time import time as wall_time
 from typing import Annotated
 from uuid import uuid4
 
@@ -40,6 +43,29 @@ class Session:
         return SessionResponse(username=self.username, role=self.role, expires_at=datetime.fromtimestamp(self.expires, UTC))
 
 
+class LoginRateLimiter:
+    def __init__(
+        self, max_attempts: int = 10, window_s: float = 60.0, clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.max_attempts = max_attempts
+        self.window_s = window_s
+        self._clock = clock
+        self._attempts: dict[str, deque[float]] = defaultdict(deque)
+
+    def check(self, key: str) -> None:
+        now = self._clock()
+        cutoff = now - self.window_s
+        attempts = self._attempts[key]
+        while attempts and attempts[0] <= cutoff:
+            attempts.popleft()
+        if len(attempts) >= self.max_attempts:
+            raise HTTPException(429, "Too many login attempts")
+        attempts.append(now)
+
+    def reset(self) -> None:
+        self._attempts.clear()
+
+
 class Sessions:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
@@ -49,7 +75,7 @@ class Sessions:
         account = self.settings.accounts.get(username)
         if account is None or not hmac.compare_digest(account.password.encode(), password.encode()):
             raise HTTPException(401, "Invalid username or password")
-        now = int(time())
+        now = int(wall_time())
         self.active = {key: value for key, value in self.active.items() if value.expires > now}
         session = Session(username, account.role, now + self.settings.session_ttl_s, uuid4().hex)
         token = jwt.encode(
@@ -62,7 +88,7 @@ class Sessions:
         return session, token
 
     def is_active(self, session: Session) -> bool:
-        return session.expires > time() and session.session_id in self.active
+        return session.expires > wall_time() and session.session_id in self.active
 
     def resolve(self, token: str | None) -> Session | None:
         if not token:
@@ -102,9 +128,14 @@ Admin = Annotated[Session, Depends(require_role(Role.ADMIN))]
 
 @router.post("/login")
 async def login(body: LoginRequest, request: Request, response: Response) -> SessionResponse:
+    client_ip = request.client.host if request.client else "unknown"
+    limiter = getattr(request.app.state, "login_limiter", None)
+    if limiter is not None:
+        limiter.check(client_ip)
     sessions: Sessions = request.app.state.sessions
     session, token = sessions.login(body.username, body.password)
-    response.set_cookie(COOKIE, token, max_age=sessions.settings.session_ttl_s, httponly=True, secure=True, samesite="strict")
+    is_secure = request.url.scheme == "https"
+    response.set_cookie(COOKIE, token, max_age=sessions.settings.session_ttl_s, httponly=True, secure=is_secure, samesite="strict")
     return session.response()
 
 
@@ -116,6 +147,14 @@ async def me(session: Operator) -> SessionResponse:
 @router.post("/logout", status_code=204)
 async def logout(request: Request, session: Operator) -> Response:
     request.app.state.sessions.revoke(session)
+    ptt = getattr(request.app.state, "ptt", None)
+    if ptt is not None:
+        if hasattr(ptt, "release_by_holder"):
+            ptt.release_by_holder(session.session_id)
+        else:
+            for camera_id in tuple(ptt.active_locks()):
+                ptt.release(camera_id, session.session_id)
+    is_secure = request.url.scheme == "https"
     response = Response(status_code=204)
-    response.delete_cookie(COOKIE, secure=True, httponly=True, samesite="strict")
+    response.delete_cookie(COOKIE, secure=is_secure, httponly=True, samesite="strict")
     return response

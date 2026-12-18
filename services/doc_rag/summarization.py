@@ -25,6 +25,7 @@ from generator_verifier import (
 )
 from hybrid_retriever import Encoder, HybridRetriever, document_complete, heading_only
 from settings import RAGSettings
+from llm_backend import create_llm_backend
 
 SUMMARY_PROMPT = """Ты — строгий технический аналитик. На основе предоставленных разрозненных
 фрагментов составь исчерпывающее краткое содержание доступной выборки документа.
@@ -255,6 +256,13 @@ class SummarizationPipeline:
         result._lock = lock
         return result
 
+    @classmethod
+    def for_index(cls, settings: RAGSettings, retriever: HybridRetriever) -> Self:
+        result = cls(settings)
+        result._retriever = retriever
+        result._owns_retriever = False
+        return result
+
     def summarize(self, document_id: str) -> SummaryResponse:
         if not document_id.strip() or len(document_id) > 256:
             raise ValueError("Invalid document ID")
@@ -333,6 +341,18 @@ class SummarizationPipeline:
                 if text:
                     cleaned_sources.append(source.model_copy(update={"text": text}))
             sources = cleaned_sources
+            if self.settings.llm_backend == "mock":
+                summary = "\n".join(
+                    f"{sentences[0]} [{s.source_id}]" for s in sources
+                    if (sentences := segment_claims(s.text))
+                )
+                return SummaryResponse(
+                    document_id=document_id, summary=summary or REFUSAL, raw_summary=summary,
+                    refused=not summary, sources=sources, pool_chunk_ids=[c.chunk_id for c in pool],
+                    document_chunks=len(chunks), claims=[], generation_calls=0,
+                    execution_stats={"total_ms": (time.perf_counter() - started) * 1000},
+                    policy="Mock: extractive MMR summary without NLI.",
+                )
             windows = [(s.source_id, text) for s in sources for text in evidence_windows(s.text)]
             window_vectors = encoder.encode([text for _, text in windows])
             if len(window_vectors) != len(windows):
@@ -345,7 +365,8 @@ class SummarizationPipeline:
                     }
                 )
                 self._chat = (
-                    _HTTPBackend(config)
+                    create_llm_backend(config) if config.llm_backend in {"openai_compat", "local"}
+                    else _HTTPBackend(config)
                     if config.llm_api_base is not None
                     else _LlamaBackend(config)
                 )
