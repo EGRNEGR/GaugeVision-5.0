@@ -1,5 +1,10 @@
-# Конфигурация go2rtc для GaugeVision 5.0 (WebRTC, Two-Way Audio, Browser Ingest, TTS)
+# Конфигурация go2rtc v1.11.0 для GaugeVision 5.0 (WebRTC, Two-Way Audio, Browser Ingest, TTS)
 # Смонтировано в контейнер как /config:ro (docker-compose.yml).
+# Совместимость с v1.11.0:
+# - именованные потоки ffmpeg (cam-01, cam-onvif-01) используют NUT over pipes по умолчанию
+#   (при несовместимости на стенде добавьте #input=rtsp и/или #output=rtsp);
+# - exec:ffmpeg для alert_no_helmet явно пишет -f rtsp в {output}; exec backchannel и #killtimeout не используются;
+# - консольные логи пишутся в stderr (для stderr от exec нужен level: trace).
 
 api:
   listen: ":1984"

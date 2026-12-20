@@ -242,7 +242,9 @@ services:
       start_period: 5s
 
   go2rtc:
-    image: alexxit/go2rtc
+    # Стандартная (не slim) сборка go2rtc v1.11.0 — сохраняет FFmpeg для TTS.
+    # В v1.11.0 консольные логи пишутся в stderr; healthcheck использует HTTP API.
+    image: ${GO2RTC_IMAGE:-alexxit/go2rtc:1.11.0}
     networks: [gaugevision]
     ports:
       - "127.0.0.1:${GO2RTC_API_PORT:-1984}:1984"
